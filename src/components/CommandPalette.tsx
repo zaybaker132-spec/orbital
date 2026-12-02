@@ -78,6 +78,7 @@ export function CommandPalette() {
     { id: "health", label: "Knowledge health and cleanup", group: "Actions", icon: HeartPulse, keywords: "maintenance cleanup duplicates conflicts outdated tidy health", run: go("/maintenance") },
     { id: "voice", label: "Talk to Orbital", group: "Actions", icon: Mic, keywords: "voice speak talk microphone", run: go("/?voice=1") },
     { id: "project", label: "New project", group: "Actions", icon: FolderKanban, keywords: "create project", run: go("/projects?new=1") },
+    { id: "school", label: "Import assignments from school", group: "Actions", icon: GraduationCap, keywords: "google classroom canvas moodle schoology outlook calendar ics homework assignments school class", run: go("/projects?import=school") },
     { id: "meeting-new", label: "Start a meeting", group: "Actions", icon: Video, keywords: "call video zoom meet",
       run: async () => { try { const r = await api.post("/meetings", {}); navigate(`/m/${r.code}`); } catch (e) { toastError(e); } close(); } },
     { id: "meeting-join", label: q.trim().match(/[a-z]{3}-?[a-z]{4}-?[a-z]{3}/i) ? `Join meeting ${q.trim()}` : "Join a meeting…", group: "Actions", icon: Video, keywords: "call video join code",

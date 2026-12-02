@@ -118,6 +118,28 @@ Files are checked by their actual bytes, not just their extension, and parsed on
 
 Each one can become a reminder for tomorrow, be snoozed for 3 days, or be dismissed.
 
+## Import from school
+
+**Projects → Import from school** (or `⌘K` → "Import assignments from school") brings in assignments from Google Classroom, Canvas, Moodle, Schoology or Outlook, through their calendars:
+
+- **What you give it:**
+  - a **calendar link** (iCal/ICS; `https://` or `webcal://`), which can stay in sync
+  - or a **.ics file**, or the **.zip** that Google Calendar's Settings → Import & export → Export downloads (each class's calendar inside becomes its own project)
+- **What it does:**
+  - Each class becomes a **project**.
+  - Each assignment becomes a **task**, with its due date, the assignment's text and a link back to it (the ↗ icon).
+  - Optionally, a **reminder the evening before** (6 PM, or 8 AM on the day if that has passed).
+  - Repeating events (class timetables) are left out.
+  - By default only assignments that aren't due yet are added.
+- **Kept in sync:**
+  - Links are checked every 6 hours.
+  - New assignments are added, moved ones updated, and cancelled ones removed (unless you've ticked them off).
+  - The project shows when it last synced, with **Sync now** and **Stop syncing**.
+  - The link itself is kept only on this computer and isn't shown back in the app.
+- **Times:** UTC times are converted to your time zone, so something due at 11:59 PM isn't shown on the next day.
+- **"Where do I find it?"** in the import window has step-by-step help for each platform. Google Classroom puts each class's due dates in a Google Calendar. Schools can hide a calendar's private iCal address; the Export .zip is the fallback.
+- **Not included:** Google Classroom's own export (Takeout), and a direct "Sign in with Google" connection. The first needs a sample of Google's undocumented format; the second needs Google's app review and each school's approval.
+
 ## Web clipper
 
 - Paste a link in **Knowledge → Clip a page**.

@@ -1964,3 +1964,48 @@
 4984|Orbital {v} ist bereit · Neu starten
 4985|Orbital {v} ist verfügbar · Herunterladen
 4986|Später
+4987|Ein neues Projekt pro Kurs
+4988|Ein neues Projekt: {name}
+4989|{n} Aufgabe hinzugefügt
+4990|{n} Aufgaben hinzugefügt
+4991|Zurück
+4992|Hol deine Aufgaben aus Google Classroom, Canvas, Moodle, Schoology oder Outlook. Jeder Kurs wird ein Projekt und jede Aufgabe eine Aufgabe mit Abgabedatum und Link.
+4993|Kalenderdatei
+4994|Kalenderlink
+4995|Kalender prüfen
+4996|Auswählen
+4997|Wähle eine .ics-Datei (oder die .zip aus Google Kalender)
+4998|Schulaufgaben importieren
+4999|Aus der Schule importieren
+5000|Synchron halten (neue und geänderte Aufgaben alle paar Stunden)
+5001|Nur Aufgaben, die noch nicht fällig sind
+5002|Aufgabe öffnen
+5003|Füge den iCal-/ICS-Link des Kalenders ein
+5004|Ablegen in
+5005|Mich am Abend vorher erinnern
+5006|Nicht mehr synchronisieren
+5007|Jetzt synchronisieren
+5008|Synchronisiert mit {host}
+5009|Synchronisiert: {a} neu, {u} geändert
+5010|Wo finde ich das?
+5011|{n} Kurs
+5012|{n} Kurse
+5013|{n} Datei
+5014|{n} Dateien
+5015|{n} insgesamt
+5016|{n} wiederkehrender Unterrichtstermin ausgelassen
+5017|{n} wiederkehrende Unterrichtstermine ausgelassen
+5018|{n} anstehende Aufgabe
+5019|{n} anstehende Aufgaben
+5020|=
+5021|=
+5022|=
+5023|=
+5024|=
+5025|Öffne calendar.google.com am Computer (Classroom legt dort die Abgabetermine jedes Kurses in einen Kalender).
+5026|Einstellungen (Zahnrad) → links den Kalender des Kurses anklicken → Kalender integrieren → „Privatadresse im iCal-Format“ kopieren.
+5027|Nicht zu sehen? Deine Schule blendet es vielleicht aus. Nutze Einstellungen → Importieren & Exportieren → Exportieren und wähle hier die heruntergeladene .zip.
+5028|Kalender → „Calendar Feed“ (unten rechts) → Link kopieren.
+5029|Kalender → Kalender importieren oder exportieren → Kalender exportieren → Inhalt wählen → „Kalender-URL abrufen“ oder Exportieren für eine Datei.
+5030|Kalender → oben die Export- oder iCal-Option → Link kopieren.
+5031|Einstellungen → Kalender → Freigegebene Kalender → Kalender veröffentlichen → ICS-Link kopieren.

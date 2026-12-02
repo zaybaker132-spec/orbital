@@ -1964,3 +1964,48 @@
 4984|Orbital {v} está listo · Reiniciar
 4985|Orbital {v} disponible · Descargar
 4986|Más tarde
+4987|Un proyecto nuevo para cada clase
+4988|Un proyecto nuevo: {name}
+4989|Se añadió {n} tarea
+4990|Se añadieron {n} tareas
+4991|Atrás
+4992|Trae tus tareas de Google Classroom, Canvas, Moodle, Schoology u Outlook. Cada clase se convierte en un proyecto, y cada tarea en una tarea con su fecha de entrega y un enlace a ella.
+4993|Archivo de calendario
+4994|Enlace del calendario
+4995|Revisar calendario
+4996|Elegir
+4997|Elige un archivo .ics (o el .zip que exporta Google Calendar)
+4998|Importar tareas de la escuela
+4999|Importar de la escuela
+5000|Mantener sincronizado (tareas nuevas y cambiadas cada pocas horas)
+5001|Solo tareas que aún no vencen
+5002|Abrir la tarea
+5003|Pega el enlace iCal / ICS del calendario
+5004|Ponerlo en
+5005|Recordármelo la noche anterior a cada una
+5006|Dejar de sincronizar
+5007|Sincronizar ahora
+5008|Sincronizado con {host}
+5009|Sincronizado: {a} nuevas, {u} cambiadas
+5010|¿Dónde lo encuentro?
+5011|{n} clase
+5012|{n} clases
+5013|{n} archivo
+5014|{n} archivos
+5015|{n} en total
+5016|{n} horario de clase repetido omitido
+5017|{n} horarios de clase repetidos omitidos
+5018|{n} tarea próxima
+5019|{n} tareas próximas
+5020|=
+5021|=
+5022|=
+5023|=
+5024|=
+5025|Abre calendar.google.com en un ordenador (Classroom pone las fechas de entrega de cada clase en un calendario allí).
+5026|Configuración (engranaje) → a la izquierda, haz clic en el calendario de la clase → Integrar el calendario → copia la “Dirección secreta en formato iCal”.
+5027|¿No lo ves? Tu escuela puede ocultarlo. Usa Configuración → Importar y exportar → Exportar, y elige aquí el .zip que se descarga.
+5028|Calendario → “Calendar Feed” (abajo a la derecha) → copia el enlace.
+5029|Calendario → Importar o exportar calendarios → Exportar calendario → elige qué incluir → “Obtener URL del calendario”, o Exportar para descargar un archivo.
+5030|Calendario → la opción de exportar o iCal arriba → copia el enlace.
+5031|Configuración → Calendario → Calendarios compartidos → Publicar un calendario → copia el enlace ICS.

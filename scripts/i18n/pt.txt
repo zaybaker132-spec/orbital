@@ -1964,3 +1964,48 @@
 4984|Orbital {v} está pronto · Reiniciar
 4985|Orbital {v} disponível · Baixar
 4986|Mais tarde
+4987|Um projeto novo para cada turma
+4988|Um projeto novo: {name}
+4989|{n} tarefa adicionada
+4990|{n} tarefas adicionadas
+4991|Voltar
+4992|Traga suas tarefas do Google Classroom, Canvas, Moodle, Schoology ou Outlook. Cada turma vira um projeto, e cada tarefa uma tarefa com prazo e um link para ela.
+4993|Arquivo de calendário
+4994|Link do calendário
+4995|Verificar calendário
+4996|Escolher
+4997|Escolha um arquivo .ics (ou o .zip que o Google Agenda exporta)
+4998|Importar tarefas da escola
+4999|Importar da escola
+5000|Manter sincronizado (tarefas novas e alteradas a cada poucas horas)
+5001|Só tarefas que ainda não venceram
+5002|Abrir a tarefa
+5003|Cole o link iCal / ICS do calendário
+5004|Colocar em
+5005|Lembrar na noite anterior a cada uma
+5006|Parar de sincronizar
+5007|Sincronizar agora
+5008|Sincronizado com {host}
+5009|Sincronizado: {a} novas, {u} alteradas
+5010|Onde encontro?
+5011|{n} turma
+5012|{n} turmas
+5013|{n} arquivo
+5014|{n} arquivos
+5015|{n} no total
+5016|{n} horário de aula repetido deixado de fora
+5017|{n} horários de aula repetidos deixados de fora
+5018|{n} tarefa futura
+5019|{n} tarefas futuras
+5020|=
+5021|=
+5022|=
+5023|=
+5024|=
+5025|Abra calendar.google.com em um computador (o Classroom coloca os prazos de cada turma em uma agenda lá).
+5026|Configurações (engrenagem) → à esquerda, clique na agenda da turma → Integrar agenda → copie o “Endereço secreto no formato iCal”.
+5027|Não aparece? Sua escola pode ocultar. Use Configurações → Importar e exportar → Exportar e escolha aqui o .zip baixado.
+5028|Calendário → “Calendar Feed” (canto inferior direito) → copie o link.
+5029|Calendário → Importar ou exportar calendários → Exportar calendário → escolha o que incluir → “Obter URL do calendário”, ou Exportar para baixar um arquivo.
+5030|Calendário → a opção de exportar ou iCal no topo → copie o link.
+5031|Configurações → Calendário → Calendários compartilhados → Publicar um calendário → copie o link ICS.

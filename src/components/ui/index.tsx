@@ -125,13 +125,14 @@ export function Dialog({ open, onClose, title, children, width = "max-w-lg" }: {
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 p-4 pt-[12vh] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-          <motion.div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={cx("w-full rounded-xl border border-line-strong bg-ink-1 shadow-2xl", width)}
+          <motion.div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={cx("flex max-h-[84vh] w-full flex-col rounded-xl border border-line-strong bg-ink-1 shadow-2xl", width)}
             initial={{ y: 8, scale: 0.985 }} animate={{ y: 0, scale: 1 }} exit={{ y: 6, opacity: 0 }} transition={{ duration: 0.16 }}>
             <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
               <h2 className="text-[0.95rem] font-normal">{title}</h2>
               <IconButton label={tx("Close")} onClick={onClose} data-close><X size={15} /></IconButton>
             </div>
-            <div className="p-5">{children}</div>
+            {/* Taller than the screen: the window scrolls inside, so its buttons stay reachable. */}
+            <div className="min-h-0 overflow-y-auto p-5">{children}</div>
           </motion.div>
         </motion.div>
       )}

@@ -33,6 +33,8 @@ import { weather } from "./routes/weather.js";
 import { trail } from "./routes/trail.js";
 import { media } from "./routes/media.js";
 import { plan } from "./routes/plan.js";
+import { schoolCalendar } from "./routes/schoolCalendar.js";
+import { startCalendarFeeds } from "./engines/schoolCalendar.js";
 
 export async function createApp(opts: { jobs?: boolean } = {}) {
   const database = await getDb();
@@ -111,6 +113,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", trail);
   app.use("/api", media);
   app.use("/api", plan);
+  app.use("/api", schoolCalendar);
   app.use("/api", (_req, _res, next) => next(new HttpError(404, "Not found", "not_found")));
 
   const dist = config.staticDir;
@@ -144,6 +147,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
     startHousekeeping();
     startAutomations();
     startReminders();
+    startCalendarFeeds();
     startFreshnessChecks();
     startMaintenance();
   }

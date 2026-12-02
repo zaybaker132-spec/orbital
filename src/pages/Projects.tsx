@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Plus, Trash2, Compass, MessageSquarePlus, FileText, Check, Flag, Target, CalendarClock } from "lucide-react";
+import { Plus, Trash2, Compass, MessageSquarePlus, FileText, Check, Flag, Target, CalendarClock, ExternalLink } from "lucide-react";
 import { api } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
 import { usePanel, toast, toastError } from "@/state/ui";
@@ -10,6 +10,7 @@ import { Section } from "@/components/RightPanel";
 import { label, timeAgo } from "@/lib/format";
 import { localToday } from "@/lib/when";
 import { RemindMenu } from "@/components/RemindMenu";
+import { CalendarFeedStatus, SchoolCalendarButton } from "@/components/SchoolCalendarImport";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { NotFoundPage } from "./NotFound";
 import { locale, tn, tx } from "@/i18n";
@@ -37,7 +38,7 @@ function ProjectList() {
   useEffect(() => { if (params.get("new")) setOpen(true); }, [params]);
   return (
     <div className="h-full overflow-y-auto">
-      <PageHeader title={tx("Projects")} subtitle={tx("Orbital keeps each project's context so you can pick up where you left off.")} actions={can.write ? <Button variant="primary" icon={<Plus size={14} />} onClick={() => setOpen(true)}>{tx("New project")}</Button> : undefined} />
+      <PageHeader title={tx("Projects")} subtitle={tx("Orbital keeps each project's context so you can pick up where you left off.")} actions={can.write ? <div className="flex gap-2"><SchoolCalendarButton /><Button variant="primary" icon={<Plus size={14} />} onClick={() => setOpen(true)}>{tx("New project")}</Button></div> : undefined} />
       <div className="px-8 pb-12">
         {loading && <div className="py-10 text-center"><Pulse /></div>}
         {data?.length === 0 && <Empty title={tx("No projects yet")} action={<Button variant="primary" onClick={() => setOpen(true)}>{tx("Create a project")}</Button>}>{tx("A project gathers its goals, tasks, notes, research and conversations — and gives Orbital the context to help you continue.")}</Empty>}
@@ -127,6 +128,7 @@ function ProjectDetail({ id }: { id: string }) {
             <h1 className="text-[1.45rem] font-light tracking-[-0.015em]">{p.name}</h1>
             {!edit && p.description && <p className="mt-1.5 text-[0.9rem] leading-relaxed text-mute-bright">{tx(p.description)}</p>}
             {!edit && p.goals && <p className="mt-2 text-[0.86rem] text-mute"><span className="text-white/70">{tx("Goals ·")} </span>{p.goals}</p>}
+            <CalendarFeedStatus projectId={id} onChange={reload} />
           </div>
           <div className="flex shrink-0 items-center gap-1">
             <RemindMenu itemType="project" itemId={id} />
@@ -174,7 +176,8 @@ function ProjectDetail({ id }: { id: string }) {
                 {tasks.map((t: any) => (
                   <li key={t.id} className="group flex items-center gap-3 py-1.5">
                     <button aria-label={t.done ? tx("Mark incomplete") : tx("Mark complete")} onClick={() => toggle(t)} className={cx("flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors", t.done ? "border-white bg-white text-black" : "border-white/30 hover:border-white/70")}>{t.done && <Check size={11} />}</button>
-                    <span className={cx("flex-1 text-[0.88rem]", t.done ? "text-mute line-through" : "text-white/90")}>{t.title}</span>
+                    <span className={cx("flex-1 text-[0.88rem]", t.done ? "text-mute line-through" : "text-white/90")} title={t.details ?? undefined}>{t.title}</span>
+                    {t.link && <a href={t.link} target="_blank" rel="noreferrer noopener" aria-label={tx("Open the assignment")} title={tx("Open the assignment")} className="text-mute hover:text-white"><ExternalLink size={12} /></a>}
                     <DateChip value={t.due_date} done={t.done} label={tx("Due date")} onChange={async (v) => { await api.patch(`/tasks/${t.id}`, { dueDate: v }).catch(toastError); reload(); }} />
                     {!t.done && <RemindMenu itemType="task" itemId={t.id} size={12} className="opacity-0 group-hover:opacity-100 focus-within:opacity-100" />}
                     <IconButton label={tx("Delete task")} className="h-6 w-6 opacity-0 group-hover:opacity-100 focus:opacity-100" onClick={async () => { await api.del(`/tasks/${t.id}`); reload(); }}><Trash2 size={12} /></IconButton>
