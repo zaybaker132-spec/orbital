@@ -32,7 +32,9 @@ questions are answered from your own knowledge. For AI chat, research and writin
 - **A new look for Connections:** your knowledge as an orbital network, with ideas at the centre, sources at the edge, and the core fed by streams of data.
 - **Fixes:** saving only a note's text no longer resets its title and tags; changing a project's status no longer clears its description and goals.
 - **Import from school:** bring in assignments from Google Classroom, Canvas, Moodle, Schoology or Outlook (Projects → Import from school). Each class becomes a project, each assignment a task with its due date and a reminder the evening before; calendar links stay in sync.
-- **Updates from now on:** Orbital tells you when a new version is out. On Windows it downloads in the background and installs when you restart Orbital; on Mac, "Download" takes you to the new version. This is the last version you need to download by hand.
+- **Updates from now on:** when a new version is out, Orbital asks **Update now** or **Later**. On Windows it has already downloaded in the background, so Update now just restarts into it, and Later installs it the next time you quit. On Mac, **Download** takes you to the new version. This is the last version you need to download by hand.
+- **Neural Core is now just Core.**
+- **More reliable background work:** work that can never succeed stops instead of retrying, and shutting Orbital down mid-task no longer causes errors.
 
 New in 0.3.9:
 
