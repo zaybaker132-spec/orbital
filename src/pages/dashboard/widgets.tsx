@@ -85,7 +85,7 @@ function Ask() {
 }
 
 function Core() {
-  return <NeuralCore framing="head" interactive={false} className="h-56 w-full overflow-hidden rounded-lg" label={tx("Neural Core")} />;
+  return <NeuralCore framing="head" interactive={false} className="h-56 w-full overflow-hidden rounded-lg" label={tx("Core")} />;
 }
 
 function QuickNote() {

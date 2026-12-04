@@ -17,7 +17,7 @@ Eight features for daily use, on top of the five engines. Each one runs on Orbit
 ## Voice
 
 - **Dictation.** The mic in the chat box turns speech into text in the message box, so you can check it before sending.
-- **Talk.** The waveform button opens a voice conversation with the Neural Core full screen. Orbital listens, answers, reads the answer aloud, then listens again.
+- **Talk.** The waveform button opens a voice conversation with the Core full screen. Orbital listens, answers, reads the answer aloud, then listens again.
   - Space interrupts it while it's speaking.
   - Esc ends the conversation.
   - Answers are read without code blocks, links or citation markers.
@@ -82,7 +82,7 @@ Files are checked by their actual bytes, not just their extension, and parsed on
 
 **Activity grid.** Like a GitHub contribution graph: one square per day for the last year, in your own time zone.
 - The **project page** shows the grid for that project. So does an **opportunity** you've turned into a project with **Track progress**.
-- The **Neural Core** page shows it for everything you do.
+- The **Core** page shows it for everything you do.
 - Each day takes the colour of the work that led it:
   - green for build (tasks, milestones, focus)
   - cyan for knowledge (notes, files, clips, memories)
@@ -207,7 +207,7 @@ The Focus page shows this week's focused time and recent sessions.
 
 ## Knowledge maintenance
 
-**Knowledge health** (`/maintenance`, linked from Knowledge, the Neural Core page and `⌘K`). Orbital checks your knowledge once a day, or whenever you press **Check now**. It looks for:
+**Knowledge health** (`/maintenance`, linked from Knowledge, the Core page and `⌘K`). Orbital checks your knowledge once a day, or whenever you press **Check now**. It looks for:
 
 | Issue | How it's found | Suggested fix |
 |---|---|---|

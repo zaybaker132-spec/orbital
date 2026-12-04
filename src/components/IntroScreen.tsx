@@ -3,7 +3,7 @@ import { tx } from "@/i18n";
 import { isLight } from "@/lib/theme";
 
 /**
- * The opening screen: the wordmark assembling itself. Specks in the Neural Core's colours stream in and
+ * The opening screen: the wordmark assembling itself. Specks in the Core's colours stream in and
  * settle into the "o" (the brand's particle o), "rbital" fades in beside it, then a line of text, and the
  * whole screen dissolves into the app. Same palette and colour bands as the orb and the brand images.
  */

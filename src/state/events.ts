@@ -12,7 +12,7 @@ type DocListener = (e: { type: string; docId?: string; [k: string]: any }) => vo
 const docListeners = new Set<DocListener>();
 export const onDocEvent = (fn: DocListener) => { docListeners.add(fn); return () => { docListeners.delete(fn); }; };
 
-/** Subscribe to the server's live event stream. Every Neural Core state here reflects real work. */
+/** Subscribe to the server's live event stream. Every Core state here reflects real work. */
 export function useLiveEvents(enabled: boolean, workspaceId?: string) {
   useEffect(() => {
     if (!enabled) return;

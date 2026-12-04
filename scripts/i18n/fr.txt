@@ -252,7 +252,7 @@
 251|Entrez en orbite.
 252|Entrée…
 253|Évaluer le modèle, la difficulté, les ressources et les risques
-254|Chaque conversation, note, document et session de recherche que vous ajoutez en fait partie. Le Noyau neuronal devient plus dense à mesure.
+254|Chaque conversation, note, document et session de recherche que vous ajoutez en fait partie. Le Noyau devient plus dense à mesure.
 255|Chaque conversation, note, fichier, capture web et rapport de recherche. Utilisez
 256|Chaque décision figure dans le journal d'audit
 257|Chaque fait est encore dans sa durée de validité
@@ -441,7 +441,7 @@
 440|Nom — par ex. Lancer mon SaaS
 441|Nom, par ex. #ops sur Slack
 442|À traiter
-443|Noyau neuronal
+443|Noyau
 444|Activité neuronale
 445|Nouvelle automatisation
 446|Nouvel espace entreprise
@@ -580,7 +580,7 @@
 579|Orbital recherche chaque jour les doublons, les conflits, les connaissances obsolètes ou isolées. Rien ne change tant que vous n'avez pas choisi.
 580|Orbital vérifie chaque jour de lui-même. Vous pouvez aussi lancer une vérification maintenant.
 581|Orbital récupère la page et conserve le texte de l'article, pour qu'il soit consultable et rejoigne votre graphe de connaissances.
-582|Orbital est conçu en noir, la couleur étant réservée au Noyau neuronal.
+582|Orbital est conçu en noir, la couleur étant réservée au Noyau.
 583|Orbital réfléchit
 584|Orbital garde le contexte de chaque projet pour que vous repreniez là où vous en étiez.
 585|Orbital cherche les doublons, les conflits, les informations obsolètes et les idées isolées. Il suggère ; vous décidez. Chaque modification peut être annulée.
@@ -595,7 +595,7 @@
 594|Orbital travaille pour l'entreprise selon un planning — synthèses, veille et agent d'opérations — et vous approuvez tout ce qui sort du système.
 595|Orbital {v0} · vos données ne vivent que sur cet ordinateur.
 596|L'IA d'Orbital tourne sur votre serveur. Les clés d'API sont dans les variables d'environnement du serveur (ou le trousseau de l'app de bureau) et ne sont jamais envoyées au navigateur.
-597|Le Noyau neuronal d'Orbital : un graphe de connaissances qui se rassemble en sphère quand vous rejoignez
+597|Le Noyau d'Orbital : un graphe de connaissances qui se rassemble en sphère quand vous rejoignez
 598|Recherche d'origine
 599|Autres tâches
 600|Suivi des résultats
@@ -855,7 +855,7 @@
 854|Test…
 855|L'export est un fichier JSON de cet espace : conversations, souvenirs, notes et texte des fichiers, recherches avec leurs sources, hypothèses, connaissances extraites, projets, opportunités, le graphe de connaissances, ainsi que vos propres rappels, sessions de concentration et préférences.
 856|La première vérification aura lieu sous peu.
-857|La formation sera rejouée la prochaine fois que le Noyau neuronal s'ouvrira
+857|La formation sera rejouée la prochaine fois que le Noyau s'ouvrira
 858|L'organisateur a mis fin à la réunion
 859|L'organisateur a verrouillé cette réunion.
 860|Le lien est peut-être mal saisi, ou la page a été déplacée.
@@ -1707,7 +1707,7 @@
 4714|Déplacer après
 4715|Monter
 4716|Mon Orbital
-4717|Couleurs du Neural Core
+4717|Couleurs du Noyau
 4718|Nouveau tableau de bord
 4719|Pas encore de projet actif.
 4720|Pas encore de notes.

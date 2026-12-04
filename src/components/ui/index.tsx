@@ -57,7 +57,7 @@ export function Spinner({ className }: { className?: string }) {
   return <span className={cx("inline-block h-3.5 w-3.5 animate-spin rounded-full border border-white/20 border-t-white/80", className)} aria-hidden />;
 }
 
-/** Dots that breathe — the app's loading signature, echoing the Neural Core. */
+/** Dots that breathe — the app's loading signature, echoing the Core. */
 export function Pulse({ label = "Loading" }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-1" role="status" aria-label={tx(label)}>

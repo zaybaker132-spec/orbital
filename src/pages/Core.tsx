@@ -41,7 +41,7 @@ export function CorePage() {
       <div className="relative h-[72vh] min-h-[460px]">
         <NeuralCore framing="full" className="absolute inset-0" />
         <div className="pointer-events-none absolute left-8 top-6">
-          <div className="label">{tx("Neural Core")}</div>
+          <div className="label">{tx("Core")}</div>
           <div className="mt-1.5 text-[1.05rem] font-light text-white">{state === "idle" ? tx("Idle") : state[0].toUpperCase() + state.slice(1)}</div>
           <p className="mt-1 max-w-xs text-[0.8rem] leading-relaxed text-mute">{tx(STATE_COPY[state])}{detail && state !== "idle" ? ` — ${detail.slice(0, 80)}` : ""}</p>
         </div>
@@ -64,7 +64,7 @@ function Dashboard({ data }: { data: any }) {
   if (isEmpty) {
     return (
       <Empty title={tx("Your knowledge universe is empty")} action={<div className="flex gap-2"><Link to="/"><Button variant="primary">{tx("Start a conversation")}</Button></Link><Link to="/knowledge"><Button>{tx("Add a note")}</Button></Link></div>}>
-        {tx("Every conversation, note, document and research session you add becomes part of it. The Neural Core grows denser as it does.")}
+        {tx("Every conversation, note, document and research session you add becomes part of it. The Core grows denser as it does.")}
       </Empty>
     );
   }

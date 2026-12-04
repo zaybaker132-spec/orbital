@@ -16,7 +16,7 @@ export interface WidgetMeta { type: WidgetType; title: string; description: stri
 export const WIDGETS: WidgetMeta[] = [
   { type: "today", title: "Today", description: "A greeting, the date and what's due today.", size: "l" },
   { type: "ask", title: "Ask Orbital", description: "Start a conversation from anywhere.", size: "m" },
-  { type: "core", title: "Neural Core", description: "Your living orb, growing with what you know.", size: "m" },
+  { type: "core", title: "Core", description: "Your living orb, growing with what you know.", size: "m" },
   { type: "quick-note", title: "Quick note", description: "Capture a thought in one line.", size: "m" },
   { type: "tasks", title: "Upcoming tasks", description: "Open tasks across your projects, soonest first.", size: "m" },
   { type: "projects", title: "Projects", description: "Active projects and how far along they are.", size: "m" },
@@ -66,7 +66,7 @@ export const ACCENT_HEX: Record<Accent, [string, string]> = {
 
 export const CORE_PALETTES = ["spectrum", "aurora", "ember", "ocean", "mono"] as const;
 export type CorePalette = (typeof CORE_PALETTES)[number];
-/** Colour stops each Neural Core palette maps the original spectrum onto (spectrum = unchanged). */
+/** Colour stops each Core palette maps the original spectrum onto (spectrum = unchanged). */
 export const CORE_PALETTE_STOPS: Record<Exclude<CorePalette, "spectrum">, string[]> = {
   aurora: ["#2cff7a", "#1fd0ff", "#7a2cff", "#b02bff", "#2cffd1"],
   ember: ["#ff1f2e", "#ff5a1f", "#ff9a1a", "#ffd23a", "#ff2b6b"],

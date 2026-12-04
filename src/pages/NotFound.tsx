@@ -6,7 +6,7 @@ import { cx } from "@/components/ui";
 import { tx } from "@/i18n";
 import { Wordmark } from "@/components/Wordmark";
 
-/** Orbital's palette, the same colours the Neural Core's clusters use. */
+/** Orbital's palette, the same colours the Core's clusters use. */
 const PALETTE = ["#ff1f2e", "#ff5a1f", "#ff9a1a", "#ffd23a", "#a6ff2e", "#2cff7a", "#1fd0ff", "#2f7dff", "#7a2cff", "#b02bff", "#ff2bd6"];
 
 /**

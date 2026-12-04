@@ -11,7 +11,7 @@ import { LanguagePicker } from "@/components/LanguagePicker";
 import { Wordmark } from "@/components/Wordmark";
 
 /**
- * Public waitlist. While you answer, the Neural Core holds its knowledge-graph form and orbits;
+ * Public waitlist. While you answer, the Core holds its knowledge-graph form and orbits;
  * every choice makes it flicker. Joining pulls it into Orbital's orb.
  */
 interface Form {
@@ -83,7 +83,7 @@ export function WaitlistPage() {
     <div className="flex h-full flex-col bg-black lg:flex-row">
       {/* The orbiting graph */}
       <div className="relative h-[42vh] shrink-0 lg:sticky lg:top-0 lg:h-full lg:w-[48%]">
-        <NeuralCore framing="head" holdGraph={!joined} className="absolute inset-0" label={tx("Orbital's Neural Core: a knowledge graph that pulls into an orb when you join")} />
+        <NeuralCore framing="head" holdGraph={!joined} className="absolute inset-0" label={tx("Orbital's Core: a knowledge graph that pulls into an orb when you join")} />
         <a href="/login" className="absolute right-6 top-5 z-10 rounded-full border border-white/20 px-4 py-1.5 text-[0.75rem] uppercase tracking-[0.16em] text-white/85 transition-colors hover:border-white hover:text-white lg:hidden">{tx("Sign in")}</a>
         <div className="pointer-events-none absolute left-6 top-6 flex items-center gap-2.5 lg:left-10 lg:top-9">
           <OrbitalMark size={20} />

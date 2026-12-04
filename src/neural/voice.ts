@@ -1,5 +1,5 @@
 /**
- * Voice → orb uniforms, shared by the app's Neural Core and the standalone one (website, preview).
+ * Voice → orb uniforms, shared by the app's Core and the standalone one (website, preview).
  * The mic level rises fast and falls slowly so the orb breathes rather than flickers; each spoken
  * word kicks a pulse that decays. Browsers that don't report words while speaking get a gentle,
  * speech-like rhythm instead.

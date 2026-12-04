@@ -84,7 +84,7 @@ export function CommandPalette() {
     { id: "meeting-join", label: q.trim().match(/[a-z]{3}-?[a-z]{4}-?[a-z]{3}/i) ? `Join meeting ${q.trim()}` : "Join a meeting…", group: "Actions", icon: Video, keywords: "call video join code",
       run: () => { const m = q.trim().toLowerCase().match(/([a-z]{3})-?([a-z]{4})-?([a-z]{3})/); navigate(m ? `/m/${m[1]}-${m[2]}-${m[3]}` : "/meetings"); close(); } },
     { id: "discover", label: "Discover opportunities", group: "Actions", icon: Sparkles, keywords: "opportunity engine business", run: go("/opportunities?discover=1") },
-    { id: "nav-core", label: "Neural Core", hint: "g n", group: "Go to", icon: Brain, run: go("/core") },
+    { id: "nav-core", label: "Core", hint: "g n", group: "Go to", icon: Brain, run: go("/core") },
     { id: "nav-research", label: "Research", hint: "g r", group: "Go to", icon: Compass, run: go("/research") },
     { id: "nav-papers", label: "Papers", hint: "g d", group: "Go to", icon: FileText, keywords: "papers docs documents write word", run: go("/papers") },
     { id: "nav-knowledge", label: "Knowledge", hint: "g k", group: "Go to", icon: BookOpen, run: go("/knowledge") },

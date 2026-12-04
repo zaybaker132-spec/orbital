@@ -252,7 +252,7 @@
 251|Tritt in den Orbit ein.
 252|Wird betreten…
 253|Modell, Schwierigkeit, Ressourcen und Risiken bewerten
-254|Jedes Gespräch, jede Notiz, jedes Dokument und jede Recherche, die du hinzufügst, wird Teil davon. Der Neural Core wird dabei immer dichter.
+254|Jedes Gespräch, jede Notiz, jedes Dokument und jede Recherche, die du hinzufügst, wird Teil davon. Der Core wird dabei immer dichter.
 255|Jedes Gespräch, jede Notiz, Datei, jeder Webausschnitt und Recherchebericht. Nutze
 256|Jede Entscheidung steht im Audit-Log
 257|Alle Fakten sind noch aktuell
@@ -441,7 +441,7 @@
 440|Name – z. B. Mein SaaS starten
 441|Name, z. B. #ops in Slack
 442|Braucht Aufmerksamkeit
-443|Neural Core
+443|Core
 444|Neuronale Aktivität
 445|Neue Automatisierung
 446|Neuer Unternehmensbereich
@@ -580,7 +580,7 @@
 579|Orbital prüft täglich auf Duplikate, Konflikte, veraltetes und isoliertes Wissen. Nichts ändert sich, bevor du entscheidest.
 580|Orbital prüft jeden Tag von selbst. Du kannst auch jetzt eine Prüfung starten.
 581|Orbital ruft die Seite ab und behält den Artikeltext, damit er durchsuchbar ist und in deinen Wissensgraphen einfließt.
-582|Orbital ist in Schwarz gestaltet, Farbe bleibt dem Neural Core vorbehalten.
+582|Orbital ist in Schwarz gestaltet, Farbe bleibt dem Core vorbehalten.
 583|Orbital denkt nach
 584|Orbital behält den Kontext jedes Projekts, damit du dort weitermachen kannst, wo du aufgehört hast.
 585|Orbital sucht nach Duplikaten, Konflikten, veralteten Informationen und isolierten Ideen. Es schlägt vor; du entscheidest. Jede Änderung lässt sich rückgängig machen.
@@ -595,7 +595,7 @@
 594|Orbital arbeitet nach Zeitplan für das Unternehmen – Briefings, Monitoring und ein Operations-Agent, und du gibst alles frei, was das System verlässt.
 595|Orbital {v0} · deine Daten liegen nur auf diesem Computer.
 596|Die KI von Orbital läuft auf deinem Server. API-Schlüssel liegen in Umgebungsvariablen des Servers (oder im Schlüsselbund der Desktop-App) und werden nie an den Browser gesendet.
-597|Der Neural Core von Orbital: ein Wissensgraph, der sich zu einer Kugel zusammenzieht, wenn du beitrittst
+597|Der Core von Orbital: ein Wissensgraph, der sich zu einer Kugel zusammenzieht, wenn du beitrittst
 598|Ursprüngliche Recherche
 599|Weitere Aufgaben
 600|Ergebnisverfolgung
@@ -855,7 +855,7 @@
 854|Wird getestet…
 855|Der Export ist eine JSON-Datei dieses Bereichs: Gespräche, Erinnerungen, Notizen und Dateitexte, Recherchen mit Quellen, Hypothesen, extrahiertes Wissen, Projekte, Chancen, der Wissensgraph sowie deine eigenen Erinnerungen, Fokus-Sitzungen und Einstellungen.
 856|Die erste Prüfung startet in Kürze.
-857|Die Formation wird beim nächsten Öffnen des Neural Core abgespielt
+857|Die Formation wird beim nächsten Öffnen des Core abgespielt
 858|Der Gastgeber hat das Meeting beendet
 859|Der Gastgeber hat dieses Meeting gesperrt.
 860|Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.
@@ -1707,7 +1707,7 @@
 4714|Nach hinten
 4715|Nach oben
 4716|Mein Orbital
-4717|Farben des Neural Core
+4717|Farben des Core
 4718|Neues Dashboard
 4719|Noch keine aktiven Projekte.
 4720|Noch keine Notizen.

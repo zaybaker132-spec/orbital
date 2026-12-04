@@ -23,7 +23,7 @@ const getCloud = (d: Density, palette: CorePalette = "spectrum") => {
 };
 
 /**
- * A Neural Core colour scheme (Settings → Your environment): each speck keeps its brightness and how
+ * A Core colour scheme (Settings → Your environment): each speck keeps its brightness and how
  * saturated it is, and its hue is mapped onto the scheme's colours, so the orb's structure stays the same.
  */
 function recolour(src: Float32Array, palette: Exclude<CorePalette, "spectrum">) {
@@ -119,7 +119,7 @@ function initialDensity(pref: string): Density {
 /** `holdGraph`: stay in knowledge-graph form (slowly orbiting) until it turns false, then form the brain. */
 interface Props { framing?: Framing; className?: string; interactive?: boolean; label?: string; holdGraph?: boolean }
 
-export function NeuralCore({ framing = "full", className = "", interactive = true, label = "Neural Core: a particle orb that grows with your knowledge", holdGraph = false }: Props) {
+export function NeuralCore({ framing = "full", className = "", interactive = true, label = "Core: a particle orb that grows with your knowledge", holdGraph = false }: Props) {
   const { reducedMotion, density: densityPref } = useMotionPrefs();
   const [supported] = useState(webglAvailable);
   const [density, setDensity] = useState<Density>(() => initialDensity(densityPref));

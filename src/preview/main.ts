@@ -1,4 +1,4 @@
-// Standalone Neural Core for the public preview page: the same geometry and shaders as the app,
+// Standalone Core for the public preview page: the same geometry and shaders as the app,
 // driven without React. Built with scripts/build-preview.mjs into one script file.
 import * as THREE from "three";
 import { BRAIN_CENTER, buildPointCloud, CLUSTER_CENTROIDS, type PointCloud } from "../neural/geometry";

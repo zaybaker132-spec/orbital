@@ -24,7 +24,7 @@ import { BookmarkButton, SidebarTrail, useTrackViews } from "./Trail";
 
 export const NAV: { id: NavKey; to: string; label: string; icon: typeof Brain; key: string }[] = [
   { id: "dashboard", to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, key: "h" },
-  { id: "core", to: "/core", label: "Neural Core", icon: Brain, key: "n" },
+  { id: "core", to: "/core", label: "Core", icon: Brain, key: "n" },
   { id: "research", to: "/research", label: "Research", icon: Compass, key: "r" },
   { id: "papers", to: "/papers", label: "Papers", icon: FileText, key: "d" },
   { id: "media", to: "/media", label: "Media", icon: Clapperboard, key: "v" },

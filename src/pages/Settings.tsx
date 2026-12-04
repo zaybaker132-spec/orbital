@@ -102,7 +102,7 @@ export function SettingsPage() {
               <Select label={tx("Particle density")} value={prefs.particleDensity ?? "auto"} onChange={(v) => save({ particleDensity: v })} className="w-72"
                 options={[{ value: "auto", label: "Automatic (adapts to frame rate)" }, { value: "low", label: "Low" }, { value: "medium", label: "Medium" }, { value: "high", label: "High" }]} />
             </Row>
-            <Row label={tx("Intro animation")}><Button size="sm" variant="ghost" onClick={() => { try { sessionStorage.removeItem("orbital.intro"); } catch { /* ignore */ } toast(tx("The formation will play next time the Neural Core opens")); }}>{tx("Replay it next time")}</Button></Row>
+            <Row label={tx("Intro animation")}><Button size="sm" variant="ghost" onClick={() => { try { sessionStorage.removeItem("orbital.intro"); } catch { /* ignore */ } toast(tx("The formation will play next time the Core opens")); }}>{tx("Replay it next time")}</Button></Row>
           </Group>
 
           <EnvironmentGroup />
@@ -130,7 +130,7 @@ export function SettingsPage() {
               {[
                 ["Command palette: search, navigate, act", `${modKey} K`], ["New conversation", "⌥ N"], ["Toggle sidebar", `${modKey} \\`], ["Toggle context panel", `${modKey} .`],
                 ["Focus message box", "/"], ["Send · new line", "Enter · Shift Enter"],
-                ["Go to Neural Core · Research · Knowledge · Connections", "g n · g r · g k · g g"],
+                ["Go to Core · Research · Knowledge · Connections", "g n · g r · g k · g g"],
                 ["Go to Projects · Reminders · Focus · Opportunities", "g p · g t · g f · g o"],
                 ["Go to Meetings · Operations · Chat · Settings", "g m · g w · g c · g s"],
                 ["In a meeting: mute · camera", `${modKey} D · ${modKey} E`],
@@ -342,8 +342,8 @@ function EnvironmentGroup() {
           ))}
         </div>
       </Row>
-      <Row label={tx("Neural Core colours")}>
-        <div role="radiogroup" aria-label={tx("Neural Core colours")} className="flex flex-wrap gap-2">
+      <Row label={tx("Core colours")}>
+        <div role="radiogroup" aria-label={tx("Core colours")} className="flex flex-wrap gap-2">
           {CORE_PALETTES.map((p) => (
             <button key={p} role="radio" aria-checked={env.corePalette === p} onClick={() => set({ corePalette: p })}
               className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[0.8rem] ${env.corePalette === p ? "border-white/60 text-white" : "border-line text-mute hover:text-white"}`}>

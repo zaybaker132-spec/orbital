@@ -252,7 +252,7 @@
 251|Entra en la órbita.
 252|Entrando…
 253|Evaluar modelo, dificultad, recursos y riesgos
-254|Cada conversación, nota, documento y sesión de investigación que añades pasa a formar parte de él. El Núcleo Neural se vuelve más denso a medida que crece.
+254|Cada conversación, nota, documento y sesión de investigación que añades pasa a formar parte de él. El Núcleo se vuelve más denso a medida que crece.
 255|Cada conversación, nota, archivo, recorte web e informe de investigación. Usa
 256|Cada decisión queda en el registro de auditoría
 257|Todos los datos están dentro de su vida útil
@@ -441,7 +441,7 @@
 440|Nombre, p. ej. Lanzar mi SaaS
 441|Nombre, p. ej. #ops en Slack
 442|Requiere atención
-443|Núcleo Neural
+443|Núcleo
 444|Actividad neural
 445|Nueva automatización
 446|Nuevo espacio de empresa
@@ -580,7 +580,7 @@
 579|Orbital revisa a diario duplicados, conflictos, conocimiento desactualizado y desconectado. Nada cambia hasta que tú decidas.
 580|Orbital lo revisa cada día por su cuenta. También puedes revisarlo ahora.
 581|Orbital obtiene la página y guarda el texto del artículo, para que se pueda buscar y se sume a tu grafo de conocimiento.
-582|Orbital está diseñado en negro, con el color reservado para el Núcleo Neural.
+582|Orbital está diseñado en negro, con el color reservado para el Núcleo.
 583|Orbital está pensando
 584|Orbital guarda el contexto de cada proyecto para que puedas retomarlo donde lo dejaste.
 585|Orbital busca duplicados, conflictos, información desactualizada e ideas desconectadas. Sugiere; tú decides. Cada cambio se puede deshacer.
@@ -595,7 +595,7 @@
 594|Orbital trabajando para el negocio según un horario: informes, seguimiento y un agente de operaciones, y tú apruebas todo lo que sale del sistema.
 595|Orbital {v0} · tus datos viven solo en este ordenador.
 596|La IA de Orbital se ejecuta en tu servidor. Las claves de API viven en variables de entorno del servidor (o en el llavero de la app de escritorio) y nunca se envían al navegador.
-597|El Núcleo Neural de Orbital: un grafo de conocimiento que se convierte en una esfera cuando te unes
+597|El Núcleo de Orbital: un grafo de conocimiento que se convierte en una esfera cuando te unes
 598|Investigación original
 599|Otras tareas
 600|Seguimiento de resultados
@@ -855,7 +855,7 @@
 854|Probando…
 855|La exportación es un archivo JSON de este espacio: conversaciones, recuerdos, notas y el texto de los archivos, investigación con fuentes, hipótesis, conocimiento extraído, proyectos, oportunidades, el grafo de conocimiento, y tus propios recordatorios, sesiones de enfoque y preferencias.
 856|La primera revisión se ejecutará en breve.
-857|La formación se reproducirá la próxima vez que se abra el Núcleo Neural
+857|La formación se reproducirá la próxima vez que se abra el Núcleo
 858|El anfitrión terminó la reunión
 859|El anfitrión bloqueó esta reunión.
 860|Puede que el enlace esté mal escrito o que la página se haya movido.
@@ -1707,7 +1707,7 @@
 4714|Mover después
 4715|Subir
 4716|Mi Orbital
-4717|Colores del Neural Core
+4717|Colores del Núcleo
 4718|Nuevo panel
 4719|Aún no hay proyectos activos.
 4720|Aún no hay notas.
