@@ -406,7 +406,14 @@ const newer = (a, b) => {
   return false;
 };
 function announceUpdate(u) {
+  const isNew = !update || update.version !== u.version || update.state !== u.state;
   update = u;
+  // Running in the background with the window closed: say so once, with a system notification.
+  if (isNew && Notification.isSupported() && !(win && win.isVisible() && !win.isMinimized())) {
+    const note = new Notification({ title: "Update available", body: u.state === "ready" ? `Orbital ${u.version} is ready. Open Orbital to update now or later.` : `Orbital ${u.version} is out. Open Orbital to download it.`, silent: true });
+    note.on("click", () => showWindow());
+    note.show();
+  }
   if (win && !win.isDestroyed()) win.webContents.send("orbital:update", update);
   updateTray();
 }

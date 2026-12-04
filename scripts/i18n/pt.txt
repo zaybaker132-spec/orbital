@@ -2071,3 +2071,9 @@
 5091|Extraindo conhecimento de um documento
 5092|Procurando oportunidades
 5093|Executando uma automação
+5094|Se escolher Mais tarde, ela será instalada sozinha na próxima vez que você fechar o Orbital.
+5095|O Orbital {v} foi lançado. Baixe-o no site e substitua esta cópia; seu trabalho continua onde está.
+5096|O Orbital {v} está pronto para instalar. A atualização leva alguns segundos e reabre o Orbital; seu trabalho está salvo.
+5097|Orbital {v} pronto · Atualizar agora
+5098|Atualização disponível
+5099|Atualizar agora

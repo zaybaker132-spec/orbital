@@ -19,7 +19,7 @@ import { navVisible, useEnvironment } from "@/state/environment";
 import type { NavKey } from "../../shared/environment";
 import { ClockWeather } from "./ClockWeather";
 import { PlanBadge } from "./Plan";
-import { UpdateBanner } from "./UpdateBanner";
+import { UpdateBanner, UpdatePrompt } from "./UpdateBanner";
 import { BookmarkButton, SidebarTrail, useTrackViews } from "./Trail";
 
 export const NAV: { id: NavKey; to: string; label: string; icon: typeof Brain; key: string }[] = [
@@ -90,6 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </AnimatePresence>
       <CommandPalette />
       <Toaster />
+      <UpdatePrompt />
     </div>
   );
 }
