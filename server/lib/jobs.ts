@@ -86,7 +86,14 @@ export async function requeueStale() {
   if (r.rows.length) log.warn("requeued interrupted jobs", { count: r.rows.length });
 }
 let sweeper: NodeJS.Timeout | null = null;
-async function tick() {
+/**
+ * Look for queued work. Never throws: during shutdown the database can close under a running job or a
+ * scheduled check, and that must be logged, not left as an unhandled error that crashes the process.
+ */
+function tick() {
+  void claimAndRun().catch((e) => { if (!stopped) log.warn("job queue check failed", { err: e }); });
+}
+async function claimAndRun() {
   while (running < MAX_CONCURRENCY && !stopped) {
     const r = await db().query<{ id: string; workspace_id: string; type: string; payload: any; attempts: number }>(
       // SKIP LOCKED + the status check: with several server instances, each job is claimed exactly once.
@@ -103,7 +110,7 @@ async function tick() {
       const beat = setInterval(() => void db().query("UPDATE jobs SET updated_at=now() WHERE id=$1 AND status='running'", [job.id]).catch(() => {}), HEARTBEAT_MS);
       beat.unref();
       try {
-        if (!handler) throw new Error(`No handler for job type ${job.type}`);
+        if (!handler) throw Object.assign(new Error(`No handler for job type ${job.type}`), { noRetry: true }); // retrying can never help
         const started = Date.now();
         await db().query("UPDATE jobs SET started_at=COALESCE(started_at, now()) WHERE id=$1", [job.id]);
         await currentJob.run({ id: job.id }, () => runInContext({ requestId: `job-${job.id.slice(0, 8)}`, workspaceId: job.workspace_id, userId: typeof job.payload?._user === "string" ? job.payload._user : undefined, feature: `job:${job.type}` }, () =>
@@ -119,6 +126,18 @@ async function tick() {
         }).catch(() => {});
         await db().query("UPDATE jobs SET status='done', finished_at=now(), updated_at=now() WHERE id=$1", [job.id]);
       } catch (e: any) {
+        try { await recordFailure(job, e); } catch (err) { log.warn("couldn't record a job failure", { type: job.type, job: job.id, err }); }
+      } finally {
+        clearInterval(beat);
+        running--;
+        setImmediate(tick);
+      }
+    })().catch((err) => log.warn("job bookkeeping failed", { type: job.type, job: job.id, err }));
+  }
+}
+
+async function recordFailure(job: { id: string; type: string; attempts: number }, e: any) {
+  {
         const retry = job.attempts < 2 && !e?.noRetry;
         (retry ? log.warn : log.error)(retry ? "job failed, will retry" : "job failed", { type: job.type, job: job.id, attempt: job.attempts, error: String(e?.message ?? e).slice(0, 300) });
         // Retries back off (30 s, then 2 min) so a rate limit or brief outage has time to clear.
@@ -128,12 +147,6 @@ async function tick() {
           const at = s.find((r) => r.status === "processing")?.stage ?? "processing"; // where it stopped
           return s.map((r) => r.stage === at ? { ...r, status: "failed", finished_at: new Date().toISOString() } : r);
         }).catch(() => {});
-      } finally {
-        clearInterval(beat);
-        running--;
-        setImmediate(tick);
-      }
-    })();
   }
 }
 

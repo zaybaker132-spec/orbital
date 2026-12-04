@@ -177,6 +177,8 @@ business.delete("/connectors/:id", requireRole("admin"), ah(async (req, res) => 
   res.json({ ok: true });
 }));
 business.post("/connectors/:id/test", requireRole("admin"), rateLimit({ windowMs: 60_000, max: 10, key: "user", name: "connector-test" }), ah(async (req, res) => {
+  const exists = await db().query("SELECT 1 FROM connectors WHERE id=$1 AND workspace_id=$2", [idParam(req), ws(req)]);
+  if (!exists.rows.length) throw notFound("Connector"); // not a delivery failure
   try {
     const r = await deliver(ws(req), idParam(req), { title: "Orbital connector test", text: `Sent by ${req.user!.email} from ${req.workspace!.name}.` });
     res.json({ ok: true, ...r });
