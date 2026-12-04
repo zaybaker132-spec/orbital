@@ -3,7 +3,7 @@ import { db } from "../db/client.js";
 import { describeAiError, getLLM } from "../ai/provider.js";
 import { emit } from "../lib/events.js";
 import { logActivity } from "../lib/activity.js";
-import { registerJob, enqueue } from "../lib/jobs.js";
+import { registerJob, enqueue, jobStage, jobStageFailed, type Stage } from "../lib/jobs.js";
 import { gatherSources, type Source } from "../research/sources.js";
 import { retrieveContext } from "./retrieval.js";
 import { upsertNode } from "./graph.js";
@@ -172,7 +172,16 @@ async function step(workspaceId: string, id: string, label: string, detail?: str
   emit(workspaceId, { type: "research", id, status: "running", step: { label, detail } });
 }
 
+/** Research status → Data Flow stage (lib/jobs.ts). */
+const RESEARCH_STAGE: Record<string, [Stage, string]> = {
+  planning: ["extraction", "Understanding the question"],
+  searching: ["processing", "Searching for sources"],
+  synthesizing: ["classification", "Extracting findings and comparing perspectives"],
+};
 async function setStatus(workspaceId: string, id: string, status: string, extra: Record<string, unknown> = {}) {
+  if (RESEARCH_STAGE[status]) await jobStage(...RESEARCH_STAGE[status]);
+  if (status === "completed") { await jobStage("storage", "Report saved"); await jobStage("retrieval", "Findable in search and chat"); }
+  if (status === "failed") await jobStageFailed(typeof extra.error === "string" ? extra.error : undefined);
   const sets = ["status=$3"];
   const params: unknown[] = [id, workspaceId, status];
   for (const [k, v] of Object.entries(extra)) {
@@ -191,7 +200,7 @@ export async function startResearch(workspaceId: string, question: string, opts:
   if (opts.projectId) {
     await db().query("INSERT INTO project_links(project_id, workspace_id, item_type, item_id) VALUES ($1,$2,'research',$3) ON CONFLICT DO NOTHING", [opts.projectId, workspaceId, r.rows[0].id]);
   }
-  await enqueue(workspaceId, "research.run", { researchId: r.rows[0].id });
+  await enqueue(workspaceId, "research.run", { researchId: r.rows[0].id, _label: question.trim().slice(0, 200) });
   return r.rows[0].id;
 }
 

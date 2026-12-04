@@ -2009,3 +2009,65 @@
 5029|Calendrier → Importer ou exporter des calendriers → Exporter le calendrier → choisissez quoi inclure → « Obtenir l'URL du calendrier », ou Exporter pour télécharger un fichier.
 5030|Calendrier → l'option d'export ou iCal en haut → copiez le lien.
 5031|Paramètres → Calendrier → Calendriers partagés → Publier un calendrier → copiez le lien ICS.
+5032|À mesure que vos notes, recherches et questions s'étoffent, Orbital repère les sujets récurrents, les liens que vous n'avez pas faits, les anciennes notes utiles au travail récent, les désaccords et les suites à donner.
+5033|Flux de données
+5034|Flux de données : {n} éléments sur sept étapes
+5035|Désaccord
+5036|Découvertes
+5037|Tout ce que vous ajoutez passe par sept étapes. Chaque point est un élément réel traité par Orbital ; rien n'est simulé.
+5038|Trouvable
+5039|Suite à donner
+5040|En cours
+5041|Son texte a été lu
+5042|Parcours
+5043|Relié à ce que vous savez déjà
+5044|Chercher à nouveau
+5045|Remettre dans Nouveaux
+5046|Nouveaux
+5047|Inutile
+5048|Rien n'est encore passé
+5049|Rien de nouveau pour l'instant
+5050|Rien d'enregistré
+5051|Rien à signaler pour l'instant
+5052|Rien avec ce statut.
+5053|Orbital l'a reçu
+5054|Les motifs qu'Orbital a repérés dans vos notes, recherches et questions, avec la raison de chacun et les éléments concernés.
+5055|Lien possible
+5056|Traité
+5057|Lu
+5058|Prêt à être trouvé dans la recherche et le chat
+5059|Reçu
+5060|Travail récent
+5061|Sujet récurrent
+5062|Rechercher
+5063|Réinitialiser la vue
+5064|Enregistrez une découverte pour la garder ici.
+5065|Enregistré dans vos connaissances
+5066|Classé
+5067|Classé : type, tags et sujets
+5068|Découpé en passages et transformé en vecteurs de recherche
+5069|Arrêté
+5070|Arrêté ici
+5071|Enregistré
+5072|Nouvel essai
+5073|En attente
+5074|À revoir
+5075|Écrivez une note, importez un fichier ou lancez une recherche, et suivez son parcours ici, étape par étape.
+5076|Zoom avant
+5077|Zoom arrière
+5078|terminé
+5079|chaque point est un élément réel · les fils montrent les chemins
+5080|en cours
+5081|7 derniers jours
+5082|arrêté
+5083|a pris {t}
+5084|en attente
+5085|{n} en cours
+5086|{n} nouvelles découvertes
+5087|Indexation d'une note
+5088|Mise à jour d'une recherche
+5089|Apprentissage d'une conversation
+5090|Repérage des questions ouvertes
+5091|Extraction de connaissances d'un document
+5092|Recherche d'opportunités
+5093|Exécution d'une automatisation

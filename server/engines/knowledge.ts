@@ -2,7 +2,7 @@ import { db, toVector } from "../db/client.js";
 import { embed, embeddingModelId } from "../ai/embeddings.js";
 import { linkWikiBacklinks, linkWikiReferences, upsertNode, deleteNodeByRef } from "./graph.js";
 import { logActivity } from "../lib/activity.js";
-import { registerJob, enqueue } from "../lib/jobs.js";
+import { registerJob, enqueue, jobStage } from "../lib/jobs.js";
 
 /** Knowledge management: documents become searchable chunks and graph nodes. */
 
@@ -30,8 +30,20 @@ const docKind = (kind: string) => (kind === "note" ? "note" : "document") as "no
 export async function indexDocument(workspaceId: string, docId: string) {
   const d = (await db().query<any>("SELECT id, title, body, kind, tags FROM documents WHERE id=$1 AND workspace_id=$2", [docId, workspaceId])).rows[0];
   if (!d) return;
+  // Data Flow stages (see lib/jobs.ts), in the order they happen.
+  await jobStage("extraction", `${d.body.length.toLocaleString("en")} characters of text`);
   const chunks = chunkText(`${d.title}\n\n${d.body}`);
+  await jobStage("processing", `${chunks.length} passage${chunks.length === 1 ? "" : "s"} · ${embeddingModelId()}`);
   const vectors = await embed(chunks);
+  await jobStage("classification", d.tags?.length ? `Tagged ${d.tags.slice(0, 4).map((t: string) => `#${t}`).join(" ")}` : `A ${docKind(d.kind)}`);
+  const nodeId = await upsertNode(workspaceId, {
+    kind: docKind(d.kind), title: d.title, summary: d.body.replace(/\s+/g, " ").slice(0, 1200),
+    category: d.tags?.[0] ?? "", refType: "document", refId: docId,
+  });
+  await jobStage("relationships");
+  await linkWikiReferences(workspaceId, nodeId, d.body);
+  await linkWikiBacklinks(workspaceId, nodeId, d.title);
+  await jobStage("storage", "Saved to your knowledge");
   await db().tx(async (q) => {
     await q.query("DELETE FROM document_chunks WHERE document_id=$1 AND workspace_id=$2", [docId, workspaceId]);
     for (let i = 0; i < chunks.length; i++) {
@@ -39,12 +51,7 @@ export async function indexDocument(workspaceId: string, docId: string) {
         [docId, workspaceId, i, chunks[i], toVector(vectors[i]), embeddingModelId()]);
     }
   });
-  const nodeId = await upsertNode(workspaceId, {
-    kind: docKind(d.kind), title: d.title, summary: d.body.replace(/\s+/g, " ").slice(0, 1200),
-    category: d.tags?.[0] ?? "", refType: "document", refId: docId,
-  });
-  await linkWikiReferences(workspaceId, nodeId, d.body);
-  await linkWikiBacklinks(workspaceId, nodeId, d.title);
+  await jobStage("retrieval", "Findable in search and chat");
 }
 
 registerJob("document.index", async ({ workspaceId, payload }) => indexDocument(workspaceId, payload.documentId));
@@ -59,7 +66,7 @@ export async function createDocument(workspaceId: string, input: { title: string
   const doc = r.rows[0];
   if (input.projectId) await db().query("INSERT INTO project_links(project_id, workspace_id, item_type, item_id) VALUES ($1,$2,'document',$3) ON CONFLICT DO NOTHING", [input.projectId, workspaceId, doc.id]);
   await logActivity(workspaceId, input.kind === "web_clip" ? "document.clipped" : input.fileName ? "document.imported" : "document.created", doc.title, { type: "document", id: doc.id });
-  await enqueue(workspaceId, "document.index", { documentId: doc.id });
+  await enqueue(workspaceId, "document.index", { documentId: doc.id, _label: doc.title });
   return doc;
 }
 
@@ -74,7 +81,7 @@ export async function updateDocument(workspaceId: string, id: string, patch: { t
     [id, workspaceId, patch.title ?? cur.title, patch.body ?? cur.body, (patch.tags ?? cur.tags).map(cleanTag).filter(Boolean),
      patch.folderId !== undefined ? patch.folderId : cur.folder_id, patch.projectId !== undefined ? patch.projectId : cur.project_id],
   );
-  if (patch.title !== undefined || patch.body !== undefined || patch.tags !== undefined) await enqueue(workspaceId, "document.index", { documentId: id });
+  if (patch.title !== undefined || patch.body !== undefined || patch.tags !== undefined) await enqueue(workspaceId, "document.index", { documentId: id, _label: r.rows[0]?.title ?? cur.title });
   return r.rows[0];
 }
 

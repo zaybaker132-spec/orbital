@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Video, Brain, Compass, FileText, FolderKanban, Lightbulb, MessageSquare, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, StickyNote, Sparkles, BookOpen, Upload, Scissors, Target, Bell, Mic, GraduationCap, Scale, FlaskConical, HeartPulse } from "lucide-react";
+import { Video, Brain, Compass, FileText, FolderKanban, Lightbulb, MessageSquare, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, StickyNote, Sparkles, BookOpen, Upload, Scissors, Target, Bell, Mic, GraduationCap, Scale, FlaskConical, HeartPulse, Workflow } from "lucide-react";
 import { useApp } from "@/state/app";
 import { api } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
@@ -93,6 +93,8 @@ export function CommandPalette() {
     { id: "nav-projects", label: "Projects", hint: "g p", group: "Go to", icon: FolderKanban, run: go("/projects") },
     { id: "nav-opps", label: "Opportunities", hint: "g o", group: "Go to", icon: Lightbulb, run: go("/opportunities") },
     { id: "nav-reminders", label: "Reminders", hint: "g t", group: "Go to", icon: Bell, run: go("/reminders") },
+    { id: "nav-discover", label: "Discoveries", hint: "g i", group: "Go to", icon: Sparkles, keywords: "discover patterns insights suggestions", run: go("/discover") },
+    { id: "nav-flow", label: "Data flow", hint: "g l", group: "Go to", icon: Workflow, keywords: "pipeline processing jobs stages flow", run: go("/flow") },
     { id: "nav-focus", label: "Focus", hint: "g f", group: "Go to", icon: Target, run: go("/focus") },
     { id: "nav-settings", label: "Settings", hint: "g s", group: "Go to", icon: Settings, run: go("/settings") },
     { id: "toggle-sidebar", label: "Toggle sidebar", hint: `${modKey} \\`, group: "View", icon: PanelLeft, run: () => { toggleSidebar(); close(); } },

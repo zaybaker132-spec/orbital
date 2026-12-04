@@ -118,6 +118,26 @@ Files are checked by their actual bytes, not just their extension, and parsed on
 
 Each one can become a reminder for tomorrow, be snoozed for 3 days, or be dismissed.
 
+## Discoveries
+
+**Discoveries** (sidebar, `g i`) shows patterns found in your own knowledge. It's built from data already in Orbital and doesn't need AI:
+- **Recurring topic:** a concept linked to 3 or more items, or a tag used on 3 or more notes in the last two months.
+- **Possible connection:** a link Orbital suggested (55% confident or more) that you haven't confirmed or rejected.
+- **Worth revisiting:** a note untouched for over a month that's close to something you added this week.
+- **Open question:** a question from Learning or research that's still open after two days.
+- **Disagreement:** items marked as contradicting each other, or memories that Knowledge health found in conflict.
+- **Follow-up:** a next question a research report suggested that you haven't researched yet.
+
+Each discovery says why it was suggested and links to the items behind it. You can **Save** it, **Dismiss** it (it stays dismissed) or **Research this**. A pattern that no longer holds (for example, you confirmed the link) goes away by itself. The list refreshes when you open it, at most every 5 minutes, or with **Look again**.
+
+## Data flow
+
+**Data flow** (sidebar, `g l`) shows everything Orbital worked on in the background over the last 7 days: indexing notes, research, learning from conversations and so on.
+- Each item moves through seven stages: **Received → Read → Processed → Sorted → Connected → Stored → Findable**.
+- Points on the strings are real items: grey are waiting, amber are in progress, white are done and pink have stopped. The strings themselves are only decoration.
+- Click an item to see its journey: what each stage did and how long it took. A stage that wasn't needed shows "Not needed". Something that stopped shows where, why, and a **Try again** button.
+- Jobs record their real stages as they go, so nothing is simulated.
+
 ## Import from school
 
 **Projects → Import from school** (or `⌘K` → "Import assignments from school") brings in assignments from Google Classroom, Canvas, Moodle, Schoology or Outlook, through their calendars:

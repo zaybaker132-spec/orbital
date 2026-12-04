@@ -3,6 +3,45 @@ import { config } from "../config.js";
 import { currentLanguage, runInLanguage } from "./language.js";
 import { currentContext, runInContext } from "./context.js";
 import { log } from "./log.js";
+import { AsyncLocalStorage } from "node:async_hooks";
+
+/**
+ * Data Flow: the seven stages a piece of work can pass through. Jobs record the stages they really
+ * reach (handlers call jobStage); stages a job never needed are marked "skipped", never "completed".
+ */
+export const STAGES = ["input", "extraction", "processing", "classification", "relationships", "storage", "retrieval"] as const;
+export type Stage = (typeof STAGES)[number];
+interface StageRec { stage: Stage; status: "pending" | "processing" | "completed" | "skipped" | "failed"; started_at?: string; finished_at?: string; detail?: string }
+const currentJob = new AsyncLocalStorage<{ id: string }>();
+const emptyStages = (): StageRec[] => STAGES.map((stage) => stage === "input"
+  ? { stage, status: "completed", started_at: new Date().toISOString(), finished_at: new Date().toISOString() }
+  : { stage, status: "pending" });
+
+async function updateStages(id: string, fn: (s: StageRec[]) => StageRec[]) {
+  const r = await db().query<{ stages: StageRec[] }>("SELECT stages FROM jobs WHERE id=$1", [id]);
+  const cur = r.rows[0]?.stages?.length ? r.rows[0].stages : emptyStages();
+  await db().query("UPDATE jobs SET stages=$2 WHERE id=$1", [id, JSON.stringify(fn(cur))]);
+}
+/** Inside a job: the work stopped at the current stage (it handled the error itself, e.g. research that failed). */
+export async function jobStageFailed(detail?: string) {
+  const job = currentJob.getStore();
+  if (!job) return;
+  await updateStages(job.id, (s) => {
+    const at = s.find((r) => r.status === "processing")?.stage ?? "processing";
+    return s.map((r) => r.stage === at ? { ...r, status: "failed", finished_at: new Date().toISOString(), ...(detail ? { detail: detail.slice(0, 300) } : {}) } : r);
+  }).catch(() => {});
+}
+/** Inside a job: it has moved on to `stage` (the previous one finished). Outside a job: does nothing. */
+export async function jobStage(stage: Stage, detail?: string) {
+  const job = currentJob.getStore();
+  if (!job) return;
+  const now = new Date().toISOString();
+  await updateStages(job.id, (s) => s.map((r) => {
+    if (r.status === "processing" && r.stage !== stage) return { ...r, status: "completed", finished_at: now };
+    if (r.stage === stage) return { ...r, status: "processing", started_at: r.started_at ?? now, ...(detail ? { detail: detail.slice(0, 300) } : {}) };
+    return r;
+  })).catch(() => { /* bookkeeping only */ });
+}
 
 /**
  * Durable in-process job queue backed by the `jobs` table. Jobs survive restarts
@@ -24,7 +63,9 @@ export async function enqueue(workspaceId: string, type: string, payload: Record
   // …and who it's for, so AI usage from background work is attributed to them.
   const by = currentContext()?.userId;
   if (by && payload._user === undefined) payload = { ...payload, _user: by };
-  const r = await db().query<{ id: string }>("INSERT INTO jobs(workspace_id, type, payload) VALUES ($1,$2,$3) RETURNING id", [workspaceId, type, JSON.stringify(payload)]);
+  const label = typeof payload._label === "string" ? payload._label.slice(0, 300) : "";
+  const r = await db().query<{ id: string }>("INSERT INTO jobs(workspace_id, type, payload, label, stages) VALUES ($1,$2,$3,$4,$5) RETURNING id",
+    [workspaceId, type, JSON.stringify(payload), label, JSON.stringify(emptyStages())]);
   setImmediate(tick);
   return r.rows[0].id;
 }
@@ -64,16 +105,29 @@ async function tick() {
       try {
         if (!handler) throw new Error(`No handler for job type ${job.type}`);
         const started = Date.now();
-        await runInContext({ requestId: `job-${job.id.slice(0, 8)}`, workspaceId: job.workspace_id, userId: typeof job.payload?._user === "string" ? job.payload._user : undefined, feature: `job:${job.type}` }, () =>
-          runInLanguage(job.payload?._lang, () => handler({ id: job.id, workspaceId: job.workspace_id, payload: job.payload })));
+        await db().query("UPDATE jobs SET started_at=COALESCE(started_at, now()) WHERE id=$1", [job.id]);
+        await currentJob.run({ id: job.id }, () => runInContext({ requestId: `job-${job.id.slice(0, 8)}`, workspaceId: job.workspace_id, userId: typeof job.payload?._user === "string" ? job.payload._user : undefined, feature: `job:${job.type}` }, () =>
+          runInLanguage(job.payload?._lang, () => handler({ id: job.id, workspaceId: job.workspace_id, payload: job.payload }))));
         if (Date.now() - started > 60_000) log.info("long job finished", { type: job.type, ms: Date.now() - started });
-        await db().query("UPDATE jobs SET status='done', updated_at=now() WHERE id=$1", [job.id]);
+        // Finished: the stage in progress completes; a job that never reported stages did its work in one
+        // step ("processing"); anything it never reached is skipped.
+        const now = new Date().toISOString();
+        await updateStages(job.id, (s) => {
+          const reported = s.some((r) => r.stage !== "input" && r.status !== "pending");
+          return s.map((r) => r.status === "processing" ? { ...r, status: "completed", finished_at: now }
+            : r.status === "pending" ? (!reported && r.stage === "processing" ? { ...r, status: "completed", started_at: now, finished_at: now } : { ...r, status: "skipped" }) : r);
+        }).catch(() => {});
+        await db().query("UPDATE jobs SET status='done', finished_at=now(), updated_at=now() WHERE id=$1", [job.id]);
       } catch (e: any) {
         const retry = job.attempts < 2 && !e?.noRetry;
         (retry ? log.warn : log.error)(retry ? "job failed, will retry" : "job failed", { type: job.type, job: job.id, attempt: job.attempts, error: String(e?.message ?? e).slice(0, 300) });
         // Retries back off (30 s, then 2 min) so a rate limit or brief outage has time to clear.
-        await db().query("UPDATE jobs SET status=$2, error=$3, run_after=$4, updated_at=now() WHERE id=$1",
+        await db().query("UPDATE jobs SET status=$2, error=$3, run_after=$4, updated_at=now(), finished_at=CASE WHEN $2='failed' THEN now() END WHERE id=$1",
           [job.id, retry ? "queued" : "failed", String(e?.message ?? e).slice(0, 2000), retry ? new Date(Date.now() + (job.attempts === 1 ? 30_000 : 120_000)) : null]);
+        if (!retry) await updateStages(job.id, (s) => {
+          const at = s.find((r) => r.status === "processing")?.stage ?? "processing"; // where it stopped
+          return s.map((r) => r.stage === at ? { ...r, status: "failed", finished_at: new Date().toISOString() } : r);
+        }).catch(() => {});
       } finally {
         clearInterval(beat);
         running--;
@@ -108,3 +162,5 @@ export async function stopJobs(ms = 25_000) {
 }
 
 export const jobsRunning = () => running;
+/** Look for queued work now (after re-queueing something by hand). */
+export const setImmediateTick = () => { setImmediate(tick); };

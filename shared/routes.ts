@@ -6,7 +6,7 @@
 const SEG = "[^/]+";
 export const APP_ROUTES: RegExp[] = [
   "/", "/login", "/reset-password", "/waitlist", "/clip", "/core", "/connections", "/opportunities", "/operations", "/team",
-  "/meetings", "/reminders", "/dashboard", "/focus", "/search", "/settings", "/maintenance",
+  "/meetings", "/reminders", "/dashboard", "/focus", "/search", "/settings", "/maintenance", "/discover", "/flow",
   `/c/${SEG}`, `/m/${SEG}`, `/invite/${SEG}`,
   `/research(/${SEG})?`, `/papers(/${SEG})?`, `/media(/${SEG})?`, `/docs(/${SEG})?`, `/knowledge(/${SEG})?`, `/projects(/${SEG})?`, `/hypotheses(/${SEG})?`,
 ].map((p) => new RegExp(`^${p}/?$`));

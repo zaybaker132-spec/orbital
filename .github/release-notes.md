@@ -27,6 +27,10 @@ questions are answered from your own knowledge. For AI chat, research and writin
 
 ## What's new in 0.4.0
 
+- **Discoveries:** Orbital points out patterns in your own knowledge, such as topics you keep coming back to, links you haven't made, older notes that fit new work, open questions, disagreements and follow-up research. Each one says why and links to the items behind it. Save, dismiss or research them.
+- **Data flow:** watch everything Orbital works on in the background travel through seven stages, from received to findable. Every point is a real item; click one to see its journey.
+- **A new look for Connections:** your knowledge as an orbital network, with ideas at the centre, sources at the edge, and the core fed by streams of data.
+- **Fixes:** saving only a note's text no longer resets its title and tags; changing a project's status no longer clears its description and goals.
 - **Import from school:** bring in assignments from Google Classroom, Canvas, Moodle, Schoology or Outlook (Projects → Import from school). Each class becomes a project, each assignment a task with its due date and a reminder the evening before; calendar links stay in sync.
 - **Updates from now on:** Orbital tells you when a new version is out. On Windows it downloads in the background and installs when you restart Orbital; on Mac, "Download" takes you to the new version. This is the last version you need to download by hand.
 

@@ -3,6 +3,8 @@ import { IntroScreen, type IntroKind } from "./components/IntroScreen";
 import { EnvironmentEffects, resolveEnvironment } from "./state/environment";
 import { useResource } from "./lib/resource";
 import { UpgradeDialog } from "./components/Plan";
+import { DiscoverPage } from "./pages/Discover";
+import { FlowPage } from "./pages/Flow";
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "./state/app";
@@ -125,6 +127,8 @@ function AppRoutes() {
               <Route path="/search" element={<SearchPage />} />
               <Route path="/hypotheses" element={<HypothesesPage />} />
               <Route path="/maintenance" element={<MaintenancePage />} />
+              <Route path="/discover" element={<DiscoverPage />} />
+              <Route path="/flow" element={<FlowPage />} />
               <Route path="/hypotheses/:id" element={<HypothesesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />

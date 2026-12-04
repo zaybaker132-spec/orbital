@@ -2009,3 +2009,65 @@
 5029|Calendário → Importar ou exportar calendários → Exportar calendário → escolha o que incluir → “Obter URL do calendário”, ou Exportar para baixar um arquivo.
 5030|Calendário → a opção de exportar ou iCal no topo → copie o link.
 5031|Configurações → Calendário → Calendários compartilhados → Publicar um calendário → copie o link ICS.
+5032|Conforme suas notas, pesquisas e perguntas crescem, o Orbital procura temas recorrentes, ligações que você não fez, notas antigas que combinam com trabalho novo, divergências e próximos passos.
+5033|Fluxo de dados
+5034|Fluxo de dados: {n} itens em sete etapas
+5035|Divergência
+5036|Descobertas
+5037|Tudo o que você adiciona passa por sete etapas. Cada ponto é um item real em que o Orbital trabalhou; nada é simulado.
+5038|Encontrável
+5039|Próximo passo
+5040|Em andamento
+5041|O texto foi lido
+5042|Percurso
+5043|Ligado ao que você já sabe
+5044|Procurar de novo
+5045|Voltar para Novos
+5046|Novos
+5047|Não necessário
+5048|Nada passou ainda
+5049|Nada de novo agora
+5050|Nada salvo
+5051|Nada a apontar ainda
+5052|Nada com este status.
+5053|O Orbital recebeu
+5054|Padrões que o Orbital encontrou nas suas notas, pesquisas e perguntas, com o motivo de cada um e os itens por trás.
+5055|Possível ligação
+5056|Processado
+5057|Lido
+5058|Pronto para encontrar na busca e no chat
+5059|Recebido
+5060|Trabalho recente
+5061|Tema recorrente
+5062|Pesquisar isto
+5063|Redefinir vista
+5064|Salve uma descoberta para mantê-la aqui.
+5065|Salvo no seu conhecimento
+5066|Classificado
+5067|Classificado: tipo, tags e temas
+5068|Dividido em trechos e transformado em vetores de busca
+5069|Parado
+5070|Parou aqui
+5071|Armazenado
+5072|Tentando de novo
+5073|Aguardando
+5074|Vale revisitar
+5075|Escreva uma nota, importe um arquivo ou comece uma pesquisa e acompanhe o percurso aqui, etapa por etapa.
+5076|Aproximar
+5077|Afastar
+5078|feito
+5079|cada ponto é um item real · os fios mostram os caminhos
+5080|em andamento
+5081|últimos 7 dias
+5082|parado
+5083|levou {t}
+5084|aguardando
+5085|{n} em andamento
+5086|{n} novas descobertas
+5087|Indexando uma nota
+5088|Atualizando pesquisa
+5089|Aprendendo com uma conversa
+5090|Identificando perguntas em aberto
+5091|Extraindo conhecimento de um documento
+5092|Procurando oportunidades
+5093|Executando uma automação

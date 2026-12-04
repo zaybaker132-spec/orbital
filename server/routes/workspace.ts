@@ -115,8 +115,16 @@ workspace.get("/documents/:id", ah(async (req, res) => {
   res.json(d);
 }));
 
+// Edits change only what's sent (no defaults: a text-only edit must not reset the title or tags).
+const DocPatch = z.object({
+  title: z.string().trim().max(300).optional(),
+  body: z.string().max(2_000_000).optional(),
+  tags: z.array(z.string().max(40)).max(30).optional(),
+  folderId: z.uuid().nullish(),
+  projectId: z.uuid().nullish(),
+});
 workspace.patch("/documents/:id", ah(async (req, res) => {
-  const b = parse(DocInput.partial(), req.body);
+  const b = parse(DocPatch, req.body);
   if (b.projectId) await ownProject(ws(req), b.projectId);
   if (b.folderId) await ownFolder(ws(req), b.folderId);
   const d = await updateDocument(ws(req), idParam(req), b);
@@ -298,8 +306,10 @@ workspace.get("/projects/:id", ah(async (req, res) => {
   });
 }));
 
+// Edits change only what's sent (no defaults: changing the status must not clear the description and goals).
+const ProjectPatch = z.object({ name: z.string().trim().min(1).max(200).optional(), description: z.string().max(5000).optional(), goals: z.string().max(5000).optional(), status: z.enum(["active", "paused", "completed", "archived"]).optional(), deadline: z.iso.date().nullish() });
 workspace.patch("/projects/:id", ah(async (req, res) => {
-  const b = parse(ProjectInput.partial(), req.body);
+  const b = parse(ProjectPatch, req.body);
   const r = await db().query<any>(
     `UPDATE projects SET name=COALESCE($3,name), description=COALESCE($4,description), goals=COALESCE($5,goals), status=COALESCE($6,status),
        deadline = CASE WHEN $7 THEN $8::date ELSE deadline END, updated_at=now() WHERE id=$1 AND workspace_id=$2 RETURNING *`,

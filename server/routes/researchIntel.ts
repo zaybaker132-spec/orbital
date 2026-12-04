@@ -97,7 +97,7 @@ researchIntel.get("/hypotheses/:id", ah(async (req, res) => {
 }));
 
 researchIntel.patch("/hypotheses/:id", ah(async (req, res) => {
-  const b = parse(HypothesisInput.partial(), req.body);
+  const b = parse(z.object({ statement: z.string().trim().min(8).max(1000).optional(), rationale: z.string().max(4000).optional(), projectId: z.uuid().nullish() }), req.body); // only what's sent
   if (b.projectId) await ownProject(ws(req), b.projectId);
   const r = await db().query<any>(
     `UPDATE hypotheses SET statement=COALESCE($3,statement), rationale=COALESCE($4,rationale), project_id=CASE WHEN $5 THEN $6::uuid ELSE project_id END, updated_at=now()

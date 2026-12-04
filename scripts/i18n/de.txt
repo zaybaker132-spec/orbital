@@ -2009,3 +2009,65 @@
 5029|Kalender → Kalender importieren oder exportieren → Kalender exportieren → Inhalt wählen → „Kalender-URL abrufen“ oder Exportieren für eine Datei.
 5030|Kalender → oben die Export- oder iCal-Option → Link kopieren.
 5031|Einstellungen → Kalender → Freigegebene Kalender → Kalender veröffentlichen → ICS-Link kopieren.
+5032|Wenn deine Notizen, Recherchen und Fragen wachsen, sucht Orbital nach wiederkehrenden Themen, fehlenden Verbindungen, älteren Notizen, die zu neuer Arbeit passen, Widersprüchen und nächsten Schritten.
+5033|Datenfluss
+5034|Datenfluss: {n} Elemente in sieben Stufen
+5035|Widerspruch
+5036|Entdeckungen
+5037|Alles, was du hinzufügst, durchläuft sieben Stufen. Jeder Punkt ist ein echtes Element, an dem Orbital gearbeitet hat; nichts ist simuliert.
+5038|Auffindbar
+5039|Nächster Schritt
+5040|In Arbeit
+5041|Der Text wurde gelesen
+5042|Weg
+5043|Mit deinem Wissen verknüpft
+5044|Erneut suchen
+5045|Zurück zu Neu
+5046|Neu
+5047|Nicht nötig
+5048|Noch nichts durchgelaufen
+5049|Gerade nichts Neues
+5050|Nichts gespeichert
+5051|Noch nichts aufgefallen
+5052|Nichts mit diesem Status.
+5053|Orbital hat es erhalten
+5054|Muster, die Orbital in deinen Notizen, Recherchen und Fragen gefunden hat, jeweils mit Grund und den zugehörigen Elementen.
+5055|Mögliche Verbindung
+5056|Verarbeitet
+5057|Gelesen
+5058|Bereit für Suche und Chat
+5059|Erhalten
+5060|Letzte Arbeit
+5061|Wiederkehrendes Thema
+5062|Recherchieren
+5063|Ansicht zurücksetzen
+5064|Speichere eine Entdeckung, um sie hier zu behalten.
+5065|In deinem Wissen gespeichert
+5066|Eingeordnet
+5067|Eingeordnet: Art, Tags und Themen
+5068|In Abschnitte geteilt und in Suchvektoren umgewandelt
+5069|Gestoppt
+5070|Hier gestoppt
+5071|Gespeichert
+5072|Neuer Versuch
+5073|Wartet
+5074|Lohnt einen zweiten Blick
+5075|Schreib eine Notiz, importiere eine Datei oder starte eine Recherche und verfolge hier ihren Weg, Stufe für Stufe.
+5076|Vergrößern
+5077|Verkleinern
+5078|fertig
+5079|jeder Punkt ist ein echtes Element · die Fäden zeigen die Wege
+5080|in Arbeit
+5081|letzte 7 Tage
+5082|gestoppt
+5083|dauerte {t}
+5084|wartet
+5085|{n} in Arbeit
+5086|{n} neue Entdeckungen
+5087|Notiz wird indexiert
+5088|Recherche wird aktualisiert
+5089|Lernt aus einem Gespräch
+5090|Sucht offene Fragen
+5091|Wissen aus einem Dokument gewinnen
+5092|Sucht Chancen
+5093|Führt eine Automatisierung aus

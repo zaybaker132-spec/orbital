@@ -2009,3 +2009,65 @@
 5029|Calendario → Importar o exportar calendarios → Exportar calendario → elige qué incluir → “Obtener URL del calendario”, o Exportar para descargar un archivo.
 5030|Calendario → la opción de exportar o iCal arriba → copia el enlace.
 5031|Configuración → Calendario → Calendarios compartidos → Publicar un calendario → copia el enlace ICS.
+5032|A medida que crecen tus notas, investigaciones y preguntas, Orbital busca temas recurrentes, conexiones que no has hecho, notas antiguas que encajan con trabajo nuevo, desacuerdos y seguimientos.
+5033|Flujo de datos
+5034|Flujo de datos: {n} elementos en siete etapas
+5035|Desacuerdo
+5036|Descubrimientos
+5037|Todo lo que añades pasa por siete etapas. Cada punto es un elemento real en el que trabajó Orbital; nada es simulado.
+5038|Localizable
+5039|Seguimiento
+5040|En curso
+5041|Se leyó su texto
+5042|Recorrido
+5043|Enlazado con lo que ya sabes
+5044|Buscar de nuevo
+5045|Volver a Nuevos
+5046|Nuevos
+5047|No necesario
+5048|Todavía no ha pasado nada
+5049|Nada nuevo por ahora
+5050|Nada guardado
+5051|Nada que señalar todavía
+5052|Nada con este estado.
+5053|Orbital lo recibió
+5054|Patrones que Orbital encontró en tus notas, investigaciones y preguntas, con el motivo de cada uno y los elementos detrás.
+5055|Posible conexión
+5056|Procesado
+5057|Leído
+5058|Listo para encontrar en la búsqueda y el chat
+5059|Recibido
+5060|Trabajo reciente
+5061|Tema recurrente
+5062|Investigar esto
+5063|Restablecer vista
+5064|Guarda un descubrimiento para tenerlo aquí.
+5065|Guardado en tu conocimiento
+5066|Clasificado
+5067|Clasificado: tipo, etiquetas y temas
+5068|Dividido en fragmentos y convertido en vectores de búsqueda
+5069|Detenido
+5070|Se detuvo aquí
+5071|Guardado
+5072|Intentando de nuevo
+5073|En espera
+5074|Vale la pena revisar
+5075|Escribe una nota, importa un archivo o empieza una investigación, y mira su recorrido aquí, etapa por etapa.
+5076|Acercar
+5077|Alejar
+5078|hecho
+5079|cada punto es un elemento real · los hilos muestran los caminos
+5080|en curso
+5081|últimos 7 días
+5082|detenido
+5083|tardó {t}
+5084|en espera
+5085|{n} en curso
+5086|{n} descubrimientos nuevos
+5087|Indexando una nota
+5088|Actualizando una investigación
+5089|Aprendiendo de una conversación
+5090|Detectando preguntas abiertas
+5091|Extrayendo conocimiento de un documento
+5092|Buscando oportunidades
+5093|Ejecutando una automatización
