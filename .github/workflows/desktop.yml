@@ -2,6 +2,7 @@
 # Publish a release on GitHub (Releases -> Draft a new release -> tag v0.2.0 -> Publish) and this
 # workflow builds the installers and attaches them to it. Or run it manually from the Actions tab
 # to get installers as downloadable artifacts without publishing.
+# While a new release builds, the previous one stays "latest", so download links never hit an empty release.
 name: Desktop builds
 
 on:
@@ -22,6 +23,21 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+
+  hold:
+    # A newly published release has no installers until the builds below finish. Until then, keep the
+    # previous release as "latest" so the website's download buttons (releases/latest/download/...) and
+    # the in-app update check keep working, instead of pointing at an empty release.
+    if: ${{ github.event_name == 'release' }}
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", TAG: "${{ github.event.release.tag_name }}" }
+    steps:
+      - name: Keep the previous release as latest while building
+        run: |
+          prev=$(gh api "repos/$REPO/releases?per_page=30" --jq "[.[] | select(.draft|not) | select(.prerelease|not) | select(.tag_name != \"$TAG\") | select((.assets|length) > 0)][0].id")
+          if [ -n "$prev" ] && [ "$prev" != "null" ]; then
+            gh api -X PATCH "repos/$REPO/releases/$prev" -f make_latest=true --jq '"latest stays " + .tag_name + " until " + env.TAG + " is ready"'
+          else echo "no earlier release with files"; fi
 
   build:
     needs: test
@@ -96,3 +112,11 @@ jobs:
         with:
           tag_name: ${{ github.event.release.tag_name }}
           files: artifacts/*
+      - name: Make this release the latest now that its files are attached
+        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", TAG: "${{ github.event.release.tag_name }}" }
+        run: |
+          if [ -z "$(ls artifacts/Orbital-Windows.exe artifacts/Orbital-Mac-AppleChip.dmg 2>/dev/null)" ]; then
+            echo "::warning::Windows and Mac installers are missing, so the previous release stays latest."; exit 0
+          fi
+          id=$(gh api "repos/$REPO/releases/tags/$TAG" --jq .id)
+          gh api -X PATCH "repos/$REPO/releases/$id" -f make_latest=true --jq '"latest is now " + .tag_name'
