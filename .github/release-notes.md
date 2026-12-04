@@ -4,10 +4,10 @@ Orbital for Mac, Windows and Linux. Everything stays on your computer in Orbital
 
 | Your computer | File |
 |---|---|
-| Mac with Apple chip (M1–M4) | `Orbital-0.4.0-arm64.dmg` |
-| Mac with Intel chip | `Orbital-0.4.0.dmg` |
+| Mac with Apple chip (M1–M4) | `Orbital-0.4.1-arm64.dmg` |
+| Mac with Intel chip | `Orbital-0.4.1.dmg` |
 | Windows | `Orbital-Setup-0.4.0.exe` |
-| Linux | `Orbital-0.4.0.AppImage` or `orbital_0.4.0_amd64.deb` |
+| Linux | `Orbital-0.4.1.AppImage` or `orbital_0.4.1_amd64.deb` |
 
 Not sure which Mac you have? Apple menu → About This Mac → "Chip".
 
@@ -25,11 +25,12 @@ Orbital works without an AI key: notes, Papers, projects, search, reminders, foc
 questions are answered from your own knowledge. For AI chat, research and writing help, add your own key in
 **Settings → AI & research**. It stays on your computer.
 
-## What's new in 0.4.0
+## What's new in 0.4.1
 
-- **Discoveries:** Orbital points out patterns in your own knowledge, such as topics you keep coming back to, links you haven't made, older notes that fit new work, open questions, disagreements and follow-up research. Each one says why and links to the items behind it. Save, dismiss or research them.
-- **Data flow:** watch everything Orbital works on in the background travel through seven stages, from received to findable. Every point is a real item; click one to see its journey.
-- **A new look for Connections:** your knowledge as an orbital network, with ideas at the centre, sources at the edge, and the core fed by streams of data.
+- **Simpler sidebar:** Discoveries and Data flow are gone, and Connections is back to its earlier graph view. Nothing you saved is affected.
+
+New in 0.4.0:
+
 - **Fixes:** saving only a note's text no longer resets its title and tags; changing a project's status no longer clears its description and goals.
 - **Import from school:** bring in assignments from Google Classroom, Canvas, Moodle, Schoology or Outlook (Projects → Import from school). Each class becomes a project, each assignment a task with its due date and a reminder the evening before; calendar links stay in sync.
 - **Updates from now on:** when a new version is out, Orbital asks **Update now** or **Later**. On Windows it has already downloaded in the background, so Update now just restarts into it, and Later installs it the next time you quit. On Mac, **Download** takes you to the new version. This is the last version you need to download by hand.

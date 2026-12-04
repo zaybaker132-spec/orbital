@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { NetworkCanvas, type GEdge, type GNode } from "@/components/flow/NetworkCanvas";
+import { forceCenter, forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type Simulation } from "d3-force";
 import { Search, Plus, List, Network as NetIcon, Trash2, Sparkles } from "lucide-react";
 import { api } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
@@ -8,7 +8,7 @@ import { usePanel, toast, toastError } from "@/state/ui";
 import { Button, Dialog, Empty, IconButton, Input, Pulse, Select, Textarea, cx } from "@/components/ui";
 import { Section } from "@/components/RightPanel";
 import { label, pct } from "@/lib/format";
-import { useCan } from "@/state/app";
+import { useCan, useMotionPrefs } from "@/state/app";
 import { tn, tx } from "@/i18n";
 
 const KIND_COLOR: Record<string, string> = {
@@ -94,7 +94,7 @@ export function ConnectionsPage() {
           </Empty>
         )}
         {graph && graph.nodes.length > 0 && (view === "graph"
-          ? <NetworkView graph={graph} selected={selected} matches={matches} q={q} onSelect={select} />
+          ? <GraphCanvas graph={graph} selected={selected} matches={matches} onSelect={select} />
           : <GraphList graph={graph} onSelect={select} selected={selected} q={q} />)}
       </div>
       <AddConcept open={adding} onClose={() => setAdding(false)} onCreated={select} />
@@ -102,18 +102,165 @@ export function ConnectionsPage() {
   );
 }
 
-/** The knowledge network in the orbital look: ideas at the centre, sources at the edge, the core orb fed by data strings. */
-function NetworkView({ graph, selected, matches, q, onSelect }: { graph: { nodes: N[]; edges: E[] }; selected: string | null; matches: Set<string>; q: string; onSelect: (id: string | null) => void }) {
-  const navigate = useNavigate();
-  // Stable copies (the layout keeps node positions on them), rebuilt only when the graph changes.
-  const data = useMemo(() => ({
-    nodes: graph.nodes.map((n) => ({ id: n.id, kind: n.kind, ref_id: n.ref_id, label: n.title, degree: n.degree, summary: n.summary, ref_type: n.ref_type })) as (GNode & { ref_type: string | null })[],
-    edges: graph.edges.map((e) => ({ id: e.id, kind: e.relation, weight: e.confidence, reason: "", provenance: {}, status: e.status, source: e.source_id, target: e.target_id })) as GEdge[],
-  }), [graph]);
+function GraphCanvas({ graph, selected, matches, onSelect }: { graph: { nodes: N[]; edges: E[] }; selected: string | null; matches: Set<string>; onSelect: (id: string | null) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const simRef = useRef<Simulation<N, E> | null>(null);
+  const view = useRef({ x: 0, y: 0, k: 1 });
+  const hover = useRef<N | null>(null);
+  const drag = useRef<{ node: N | null; panning: boolean; sx: number; sy: number; moved: boolean }>({ node: null, panning: false, sx: 0, sy: 0, moved: false });
+  const { reducedMotion } = useMotionPrefs();
+  const state = useRef({ selected, matches });
+  state.current = { selected, matches };
+  const [tip, setTip] = useState<{ x: number; y: number; n: N } | null>(null);
+
+  // Preserve positions across re-renders of the same nodes.
+  const positions = useRef(new Map<string, { x: number; y: number }>());
+
+  useEffect(() => {
+    const nodes = graph.nodes.map((n) => ({ ...n, ...(positions.current.get(n.id) ?? {}) }));
+    const edges = graph.edges.map((e) => ({ ...e }));
+    const sim = forceSimulation<N>(nodes)
+      .force("link", forceLink<N, E>(edges).id((d) => d.id).distance((e) => (e.status === "confirmed" ? 55 : 80)).strength((e) => (e.status === "confirmed" ? 0.5 : 0.15)))
+      .force("charge", forceManyBody<N>().strength(-90).distanceMax(380))
+      .force("collide", forceCollide<N>().radius((d) => 6 + Math.sqrt(d.degree) * 2))
+      .force("x", forceX<N>(0).strength(0.035))
+      .force("y", forceY<N>(0).strength(0.035))
+      .force("center", forceCenter(0, 0));
+    if (reducedMotion) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); }
+    simRef.current = sim;
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d")!;
+    let raf = 0;
+    let frames = 0;
+    const fitted = { done: positions.current.size > 0 };
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      // Zoom to fit once the layout has mostly settled.
+      if (!fitted.done && ++frames > 70 && nodes.length) {
+        fitted.done = true;
+        const xs = nodes.map((n) => n.x!), ys = nodes.map((n) => n.y!);
+        const w0 = Math.max(...xs) - Math.min(...xs) + 160, h0 = Math.max(...ys) - Math.min(...ys) + 120;
+        const k = Math.max(0.3, Math.min(2.4, Math.min(canvas.clientWidth / w0, canvas.clientHeight / h0)));
+        view.current = { k, x: -((Math.max(...xs) + Math.min(...xs)) / 2) * k, y: -((Math.max(...ys) + Math.min(...ys)) / 2) * k };
+      }
+      const dpr = devicePixelRatio || 1;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Theme colours, read once per frame (canvas can't use CSS classes).
+      const css = getComputedStyle(document.documentElement);
+      const fgc = css.getPropertyValue("--c-fg").trim() || "255 255 255";
+      const F = (a: number) => `rgb(${fgc} / ${a})`;
+      ctx.fillStyle = `rgb(${css.getPropertyValue("--c-ink-1").trim() || "5 5 5"})`;
+      ctx.fillRect(0, 0, w, h);
+      const { x: vx, y: vy, k } = view.current;
+      ctx.translate(w / 2 + vx, h / 2 + vy);
+      ctx.scale(k, k);
+      const sel = state.current.selected;
+      const focus = hover.current?.id ?? sel;
+      const neighbors = new Set<string>();
+      if (focus) for (const e of edges) { const s = (e.source as N).id, t = (e.target as N).id; if (s === focus) neighbors.add(t); if (t === focus) neighbors.add(s); }
+      const dim = (id: string) => (focus ? id !== focus && !neighbors.has(id) : false) || (state.current.matches.size > 0 && !state.current.matches.has(id));
+
+      for (const e of edges) {
+        const s = e.source as N, t = e.target as N;
+        const on = focus && (s.id === focus || t.id === focus);
+        ctx.strokeStyle = e.relation === "contradicts" ? `rgb(${css.getPropertyValue("--c-amber-300").trim()} / ${on ? 0.8 : 0.35})` : F(on ? 0.55 : e.status === "confirmed" ? 0.16 : 0.07);
+        ctx.lineWidth = (on ? 1.2 : 0.7) / k;
+        ctx.setLineDash(e.status === "suggested" ? [3 / k, 3 / k] : []);
+        ctx.beginPath(); ctx.moveTo(s.x!, s.y!); ctx.lineTo(t.x!, t.y!); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const n of nodes) {
+        const r = 2.6 + Math.sqrt(n.degree) * 1.4;
+        const d = dim(n.id);
+        ctx.globalAlpha = d ? 0.18 : 1;
+        ctx.fillStyle = KIND_COLOR[n.kind] ?? F(1);
+        ctx.beginPath(); ctx.arc(n.x!, n.y!, r, 0, Math.PI * 2); ctx.fill();
+        if (n.id === sel) { ctx.strokeStyle = F(1); ctx.lineWidth = 1.2 / k; ctx.beginPath(); ctx.arc(n.x!, n.y!, r + 3.5 / k, 0, Math.PI * 2); ctx.stroke(); }
+        const showLabel = nodes.length <= 40 || n.id === focus || neighbors.has(n.id) || state.current.matches.has(n.id) || (k > 1.4 && n.degree > 1) || n.degree >= 6;
+        if (showLabel && !d) {
+          ctx.font = `${11.5 / k}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = n.id === focus ? F(1) : F(0.7);
+          ctx.fillText(n.title.length > 42 ? n.title.slice(0, 40) + "…" : n.title, n.x! + r + 4 / k, n.y! + 4 / k);
+        }
+      }
+      ctx.globalAlpha = 1;
+      for (const n of nodes) positions.current.set(n.id, { x: n.x!, y: n.y! });
+    };
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); sim.stop(); };
+  }, [graph, reducedMotion]);
+
+  // Center on selected node when it changes from outside (search, URL).
+  useEffect(() => {
+    if (!selected) return;
+    const t = setTimeout(() => {
+      const n = simRef.current?.nodes().find((x) => x.id === selected);
+      if (n && n.x !== undefined) { view.current.x = -n.x * view.current.k; view.current.y = -n.y! * view.current.k; }
+    }, 350);
+    return () => clearTimeout(t);
+  }, [selected]);
+
+  const toWorld = (cx: number, cy: number) => {
+    const c = canvasRef.current!.getBoundingClientRect();
+    const { x, y, k } = view.current;
+    return { x: (cx - c.left - c.width / 2 - x) / k, y: (cy - c.top - c.height / 2 - y) / k };
+  };
+  const pick = (cx: number, cy: number) => {
+    const p = toWorld(cx, cy);
+    let best: N | null = null, bd = 12 / view.current.k;
+    for (const n of simRef.current?.nodes() ?? []) {
+      const d = Math.hypot(n.x! - p.x, n.y! - p.y);
+      if (d < bd + Math.sqrt(n.degree)) { bd = d; best = n; }
+    }
+    return best;
+  };
+
   return (
-    <div className="relative h-full w-full">
-      <NetworkCanvas nodes={data.nodes} edges={data.edges} selectedId={selected} highlightIds={q.trim() ? matches : null} orbital streams kindColors={KIND_COLOR}
-        onSelect={onSelect} onOpen={(n: any) => { const to = sourceLink(n); if (to) navigate(to); }} focusRequest={null} />
+    <div className="absolute inset-0">
+      <canvas ref={canvasRef} className="h-full w-full cursor-grab active:cursor-grabbing" role="img" aria-label={tx("Knowledge graph with {length} nodes and {length1} connections. Use list view for keyboard navigation.", { length: graph.nodes.length, length1: graph.edges.length })}
+        onWheel={(e) => {
+          const c = canvasRef.current!.getBoundingClientRect();
+          const mx = e.clientX - c.left - c.width / 2, my = e.clientY - c.top - c.height / 2;
+          const v = view.current;
+          const nk = Math.max(0.2, Math.min(5, v.k * Math.exp(-e.deltaY * 0.0015)));
+          v.x = mx - ((mx - v.x) * nk) / v.k; v.y = my - ((my - v.y) * nk) / v.k; v.k = nk;
+        }}
+        onPointerDown={(e) => {
+          (e.target as HTMLElement).setPointerCapture(e.pointerId);
+          const n = pick(e.clientX, e.clientY);
+          drag.current = { node: n, panning: !n, sx: e.clientX, sy: e.clientY, moved: false };
+          if (n) { n.fx = n.x; n.fy = n.y; simRef.current?.alphaTarget(0.25).restart(); }
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (d.node || d.panning) {
+            if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 3) d.moved = true;
+            if (d.node) { const p = toWorld(e.clientX, e.clientY); d.node.fx = p.x; d.node.fy = p.y; }
+            else { view.current.x += e.movementX; view.current.y += e.movementY; }
+            return;
+          }
+          const n = pick(e.clientX, e.clientY);
+          hover.current = n;
+          const c = canvasRef.current!.getBoundingClientRect();
+          setTip(n ? { x: e.clientX - c.left, y: e.clientY - c.top, n } : null);
+        }}
+        onPointerUp={() => {
+          const d = drag.current;
+          if (d.node) { d.node.fx = null; d.node.fy = null; simRef.current?.alphaTarget(0); }
+          if (!d.moved) onSelect(d.node ? d.node.id : null);
+          drag.current = { node: null, panning: false, sx: 0, sy: 0, moved: false };
+        }}
+        onPointerLeave={() => { hover.current = null; setTip(null); }}
+      />
+      {tip && (
+        <div className="pointer-events-none absolute z-10 max-w-xs rounded-lg border border-line-strong bg-ink-2/95 px-3 py-2 text-[0.78rem] shadow-xl" style={{ left: tip.x + 14, top: tip.y + 10 }}>
+          <div className="text-white">{tip.n.title}</div>
+          <div className="mt-0.5 text-mute">{tip.n.kind}{tip.n.category ? ` · ${label(tip.n.category)}` : ""} · {tn(tip.n.degree, "{n} connection", "{n} connections")}</div>
+        </div>
+      )}
+      <div className="pointer-events-none absolute bottom-3 left-4 text-[0.7rem] text-mute-soft">{tx("Scroll to zoom · drag to pan · drag nodes · click to inspect · dashed = suggested")}</div>
     </div>
   );
 }

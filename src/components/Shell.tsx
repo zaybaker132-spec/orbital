@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X, Sparkle, Waypoints } from "lucide-react";
+  Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X,
+} from "lucide-react";
 import { useApp } from "@/state/app";
 import { useCore } from "@/state/core";
 import { useToasts } from "@/state/ui";
@@ -30,14 +31,12 @@ export const NAV: { id: NavKey; to: string; label: string; icon: typeof Brain; k
   { id: "media", to: "/media", label: "Media", icon: Clapperboard, key: "v" },
   { id: "knowledge", to: "/knowledge", label: "Knowledge", icon: BookOpen, key: "k" },
   { id: "connections", to: "/connections", label: "Connections", icon: Network, key: "g" },
-  { id: "discover", to: "/discover", label: "Discoveries", icon: Sparkle, key: "i" },
   { id: "projects", to: "/projects", label: "Projects", icon: FolderKanban, key: "p" },
   { id: "reminders", to: "/reminders", label: "Reminders", icon: Bell, key: "t" },
   { id: "focus", to: "/focus", label: "Focus", icon: Target, key: "f" },
   { id: "opportunities", to: "/opportunities", label: "Opportunities", icon: Lightbulb, key: "o" },
   { id: "meetings", to: "/meetings", label: "Meetings", icon: Video, key: "m" },
   { id: "operations", to: "/operations", label: "Operations", icon: Workflow, key: "w" },
-  { id: "flow", to: "/flow", label: "Data flow", icon: Waypoints, key: "l" },
 ] as const;
 
 const STATE_LABEL: Record<string, string> = { idle: "Idle", thinking: "Thinking", researching: "Researching", learning: "Learning", connecting: "Connecting", opportunity: "Opportunity detected" };

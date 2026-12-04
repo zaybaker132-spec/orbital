@@ -34,8 +34,6 @@ import { trail } from "./routes/trail.js";
 import { media } from "./routes/media.js";
 import { plan } from "./routes/plan.js";
 import { schoolCalendar } from "./routes/schoolCalendar.js";
-import { flow } from "./routes/flow.js";
-import { discoveries } from "./routes/discoveries.js";
 import { startCalendarFeeds } from "./engines/schoolCalendar.js";
 
 export async function createApp(opts: { jobs?: boolean } = {}) {
@@ -116,8 +114,6 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", media);
   app.use("/api", plan);
   app.use("/api", schoolCalendar);
-  app.use("/api", flow);
-  app.use("/api", discoveries);
   app.use("/api", (_req, _res, next) => next(new HttpError(404, "Not found", "not_found")));
 
   const dist = config.staticDir;
