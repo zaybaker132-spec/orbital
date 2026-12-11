@@ -1,4 +1,4 @@
-# Where we left off (24 November 2026)
+# Where we left off (11 December 2026)
 
 This file is the bookmark for picking Orbital back up. Start a new Claude Code session on this repository and say:
 
@@ -10,56 +10,45 @@ This file is the bookmark for picking Orbital back up. Start a new Claude Code s
 
 | | Status |
 |---|---|
-| **App version in the code** | **0.3.9** (on `main`) |
-| **Newest published release** | **0.3.6**. Versions 0.3.7, 0.3.8 and 0.3.9 are built but **not published yet** |
-| **Website** | **orbitalai.us** (GitHub Pages, domain bought on Cloudflare) |
+| **App version in the code** | **0.4.1** (on `main`): Read aloud, Flux handoff features removed |
+| **Newest published release** | **0.4.0**. **0.4.1 is ready but not published yet** |
+| **Updates** | From 0.4.0 on, the app asks "Update now / Later". Windows and Linux install by themselves; Macs download by hand until Apple signing |
+| **Website** | **orbitalai.us** (GitHub Pages): Terms page, one-line Mac installer (`curl -fsSL https://orbitalai.us/install.sh \| bash`) |
 | **Website pricing section** | Ready on the branch **`site-pricing`**, not live yet. It waits for payments to be set up |
-| **Payments (Orbital Pro)** | Built and tested with a fake Stripe. **Needs your Stripe account and the Cloudflare license service** (below) |
+| **Payments (Orbital Pro)** | Built, switched **off** (`PRO_ENABLED = false`). **Needs your Stripe account and the Cloudflare license service** |
 | **AI** | Users add their own Anthropic key in **Settings → AI & research** (no built-in AI) |
-| **Tests** | 102 automated tests passing |
+| **Tests** | 107 automated tests passing, also on real PostgreSQL |
 
 ## Your to-do list, in order
 
-### 1. Security (do first if you haven't)
+### 1. Now (about 5 minutes)
+- [ ] **Publish 0.4.1:** github.com/zaybaker132-spec/orbital/releases/new → tag `v0.4.1` (Create new tag, target `main`) → title `Orbital 0.4.1` → paste `.github/release-notes.md` → Publish. The download buttons stay on 0.4.0 until 0.4.1's files are ready (about 20 minutes).
+- [ ] **Try the Mac installer** once on your Mac: Terminal → `curl -fsSL https://orbitalai.us/install.sh | bash`.
+
+### 2. Security (before launching)
 - [ ] Delete the **Anthropic** key you pasted into the chat (console.anthropic.com → API Keys).
 - [ ] Replace the **Supabase** secret key you pasted (supabase.com → Project Settings → API Keys), or delete that project.
 
-### 2. Check the domain
-- [ ] github.com/zaybaker132-spec/orbital/settings/pages → **Custom domain** must say exactly `orbitalai.us` (an earlier attempt had a typo: `www.orbitalai.com`).
-- [ ] When it shows "DNS check successful", tick **Enforce HTTPS**.
-- [ ] Open https://orbitalai.us to check that the site appears.
-- Cloudflare DNS is already done: 4 × A records (185.199.108–111.153) and a CNAME `www` → `zaybaker132-spec.github.io`, all grey ("DNS only"). Ignore Cloudflare's yellow "proxying" warning.
+### 3. Check the domain
+- [ ] github.com/zaybaker132-spec/orbital/settings/pages → **Custom domain** says exactly `orbitalai.us`, and **Enforce HTTPS** is ticked.
 
-### 3. Set up payments (about 30 minutes). Full steps in `docs/BILLING.md`
-- [ ] **Stripe:**
-  - Create an account and complete "Activate payments".
-  - Add the product **Orbital Pro** with two recurring prices: $10/month and $96/year. Copy both `price_…` ids.
-  - Settings → Billing → **Customer portal**: allow cancel, switch plans and update cards → Save.
-  - Developers → API keys: copy the **Secret key**. Never paste it into a chat; it only goes into Cloudflare.
-- [ ] **Cloudflare license service:**
-  - Workers & Pages → Create Worker `orbital-license` → paste `license-server/worker.js`.
-  - Add secrets `STRIPE_SECRET_KEY` and `LICENSE_SECRET` (long random text, never change it).
-  - Add text variables `PRICE_MONTHLY`, `PRICE_YEARLY` and `SITE_URL=https://orbitalai.us`.
-  - Add custom domain `license.orbitalai.us`.
-- [ ] **Test** with Stripe test mode, card `4242 4242 4242 4242`, then activate the key in Orbital → Settings → Plan.
-
-### 4. Go live
-- [ ] Publish release **v0.3.9**: GitHub → Releases → Draft a new release → tag `v0.3.9` (target `main`) → title `Orbital 0.3.9` → paste `.github/release-notes.md` → Publish. Wait about 6 minutes for the green ✓ in Actions.
-- [ ] Ask Claude to **merge the `site-pricing` branch** so the Pricing section goes live on orbitalai.us.
-
-### 5. Getting found on Google
-- [ ] Google Search Console → Add property → "Domain" → `orbitalai.us` → add the TXT record in Cloudflare DNS → Verify → Sitemaps → submit `sitemap.xml` → URL inspection → Request indexing.
+### 4. Getting found
+- [ ] Google Search Console → Add property → "Domain" → `orbitalai.us` → add the TXT record in Cloudflare DNS → Verify → Sitemaps → submit `sitemap.xml`.
 - [ ] Bing Webmaster Tools → "Import from Google Search Console".
 - [ ] GitHub repo **About** (⚙️): add the website, a description and topics (productivity, notes, ai, desktop-app).
 - [ ] Launch posts: Product Hunt, Reddit (r/macapps, r/productivity, r/SideProject), Hacker News "Show HN", AlternativeTo.
 
-### Optional, later
-- [ ] **Apple Developer Program** ($99/year) removes the Mac "can't be verified" warning. Claude then adds 5 GitHub secrets with you and turns on notarization.
-- [ ] **Windows signing** (Azure Trusted Signing, about $10/month) removes the "Windows protected your PC" warning.
-- [ ] A contact email: Cloudflare → Email Routing → `hello@orbitalai.us` forwarding to your Gmail. Then ask Claude to add it and a Terms of Service page to the website.
-- [ ] One-line Mac installer command on the website (free alternative to Apple signing). Offered, not built yet.
+### 5. Payments, when you want to charge (about 30 minutes). Full steps in `docs/BILLING.md`
+- [ ] **Stripe:** account, product **Orbital Pro** at $10/month and $96/year, customer portal, secret key (only into Cloudflare, never a chat).
+- [ ] **Cloudflare license service:** Worker `orbital-license` from `license-server/worker.js`, its secrets and variables, domain `license.orbitalai.us`.
+- [ ] **Test** in Stripe test mode with card `4242 4242 4242 4242`, then ask Claude to switch Pro on and merge `site-pricing`.
+- [ ] Have someone review the Terms page (`site/terms.html`) before charging money.
 
----
+### Optional, later
+- [ ] **Contact email:** Cloudflare → Email Routing → `hello@orbitalai.us` → your Gmail. Then ask Claude to add it to the Terms and Privacy pages.
+- [ ] **Apple Developer Program** ($99/year): removes the Mac warning and lets Macs update by themselves.
+- [ ] **Windows signing** (Microsoft Trusted Signing about $10/month, or a certificate about $200–400/year): removes the "isn't commonly downloaded" and "Windows protected your PC" warnings.
+- [ ] **Google Classroom Takeout import:** send Claude a real export file to build it against.
 
 ## What was built in this stretch
 
