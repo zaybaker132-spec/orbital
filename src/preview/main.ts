@@ -32,7 +32,21 @@ function lineGeometry(cloud: PointCloud) {
   return g;
 }
 
-export function mountNeuralCore(container: HTMLElement) {
+export interface CoreOptions {
+  /** "graph": stay a spread-out knowledge map (no orb formation). Default: form the orb. */
+  hold?: "graph";
+  /** Where the figure sits across the width on wide screens, -0.5 (left edge) … 0.5 (right edge). Default 0 (centred). */
+  shiftX?: number;
+  /** Size multiplier for the map. Default 1. */
+  zoom?: number;
+  /** Tilt of the map in radians. Default 0. */
+  tilt?: number;
+  /** How visible the connecting lines are, as a multiple of the default. Default 1. */
+  lines?: number;
+}
+
+export function mountNeuralCore(container: HTMLElement, opts: CoreOptions = {}) {
+  const graphOnly = opts.hold === "graph";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lowPower = (navigator.hardwareConcurrency || 4) <= 4 || innerWidth < 700;
   const cloud = buildPointCloud(lowPower ? 0.5 : 0.85);
@@ -68,8 +82,8 @@ export function mountNeuralCore(container: HTMLElement) {
 
   const uniforms: Record<string, THREE.IUniform> = {
     uTime: { value: 0 }, uPixelRatio: { value: 1 }, uScale: { value: 9 }, uMotion: { value: reduced ? 0 : 1 },
-    uMorph: { value: reduced ? 1 : 0 }, uSpin: { value: 0 }, uLineAlpha: { value: 0.028 },
-    uGraphOffset: { value: new THREE.Vector3(0.05, -FR.y - 0.45, 0) }, uGraphScale: { value: FR.scale },
+    uMorph: { value: reduced && !graphOnly ? 1 : 0 }, uSpin: { value: 0 }, uLineAlpha: { value: 0.028 * (opts.lines ?? 1) },
+    uGraphOffset: { value: new THREE.Vector3(0.05, -FR.y - 0.45, 0) }, uGraphScale: { value: FR.scale * (opts.zoom ?? 1) },
     uOrbMode: { value: 1 }, uLight: { value: 0 }, uOrbRadius: { value: FR.orb }, uOrbSpin: { value: 0 },
     uMouse: { value: new THREE.Vector3(99, 99, 0) }, uMouseStrength: { value: 0 },
     uRipples: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, -99)) },
@@ -120,7 +134,7 @@ export function mountNeuralCore(container: HTMLElement) {
   };
 
   let state: State = "idle";
-  let introStart: number | null = reduced ? null : -1;
+  let introStart: number | null = reduced || graphOnly ? null : -1;
   const eased: Record<string, number> = { thinking: 0, researching: 0, learning: 0, connecting: 0, opportunity: 0 };
   const connect = { until: 0, a: 0, b: 1 };
   let pulseStart = -99;
@@ -132,7 +146,11 @@ export function mountNeuralCore(container: HTMLElement) {
     // Keep the whole figure in frame on narrow screens.
     camera.position.z = FR.camZ * Math.max(1, 0.95 / camera.aspect);
     camera.updateProjectionMatrix();
+    // Shift across the width (wide screens only; on a phone it stays centred above the text).
+    const halfW = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
+    shiftX = camera.aspect > 1.1 ? (opts.shiftX ?? 0) * 2 * halfW : 0;
   };
+  let shiftX = 0;
   new ResizeObserver(resize).observe(container);
   resize();
 
@@ -194,6 +212,8 @@ export function mountNeuralCore(container: HTMLElement) {
     group.rotation.y = -0.16 + parallax.x * 0.14 + (reduced ? 0 : Math.sin(t * 0.13) * 0.06);
     group.rotation.x = -parallax.y * 0.05;
     group.position.y = FR.y;
+    group.position.x = shiftX;
+    group.rotation.z = opts.tilt ?? 0;
     renderer.render(scene, camera);
   };
   frame();
@@ -203,7 +223,7 @@ export function mountNeuralCore(container: HTMLElement) {
     /** Voice animations: listening (with the mic level 0..1), speaking (word() on each spoken word), transcribing. */
     setVoice(v: Partial<Omit<VoiceSignal, "speakKick">>) { Object.assign(voice, v); },
     word() { voice.speakKick = Date.now(); },
-    replay() { if (!reduced) { introStart = -1; uniforms.uMorph.value = 0; } },
+    replay() { if (!reduced && !graphOnly) { introStart = -1; uniforms.uMorph.value = 0; } },
     /** Dark: particles add light onto black. Light: see-through canvas, particles painted normally. */
     setTheme(light: boolean) {
       renderer.setClearColor(0x000000, light ? 0 : 1);
