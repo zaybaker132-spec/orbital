@@ -27,6 +27,7 @@ questions are answered from your own knowledge. For AI chat, research and writin
 
 ## What's new in 0.4.1
 
+- **Read aloud:** the speaker button under any chat answer reads it out; press again to stop.
 - **Simpler sidebar:** Discoveries and Data flow are gone, and Connections is back to its earlier graph view. Nothing you saved is affected.
 
 New in 0.4.0:

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-  /* Layout: a live instrument up top (the Neural Core), then a guided tour of the real interface.
+  /* Layout: a live instrument up top (the Core), then a guided tour of the real interface.
      Single dark theme by choice: the product is pure black with color reserved for the particles. */
   :root {
     color-scheme: dark;
@@ -67,7 +67,7 @@
   .hero { position: relative; height: min(82vh, 820px); min-height: 520px; border-bottom: 1px solid var(--line); overflow: hidden; }
   #core { position: absolute; inset: 0; }
   #core canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
-  #core.no-webgl::after { content: "Your browser doesn't support WebGL, so the live Neural Core can't run here. The screenshots below show it."; position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
+  #core.no-webgl::after { content: "Your browser doesn't support WebGL, so the live Core can't run here. The screenshots below show it."; position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
   .hero-copy { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; background: linear-gradient(to top, rgb(var(--bgc) / 0.9), rgb(var(--bgc) / 0) 70%); }
   .hero-copy .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; padding-block: 28px 30px; }
   .hero h1 { margin: 10px 0 8px; font-weight: 300; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
@@ -95,7 +95,7 @@
   .group-label { margin: 18px 0 6px; }
   .group-label:first-child { margin-top: 0; }
   .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  /* Each stop has its own colour (--c) from the Neural Core palette: on hover, just the title flashes it for a second. */
+  /* Each stop has its own colour (--c) from the Core palette: on hover, just the title flashes it for a second. */
   .stop { --c: rgb(var(--fgc)); width: 100%; text-align: left; font: inherit; color: var(--mute); background: none; border: 0; border-radius: 10px; padding: 9px 12px; cursor: pointer; display: grid; gap: 1px; }
   .stop strong { font-weight: 400; color: var(--fg); font-size: 14px; }
   .stop span { font-size: 12.5px; line-height: 1.45; }
@@ -264,11 +264,11 @@
 </header>
 
 <div class="hero" id="top">
-  <div id="core" role="img" aria-label="The Neural Core: tens of thousands of particles that start as a knowledge graph and pull into an orb in the same colours"></div>
+  <div id="core" role="img" aria-label="The Core: tens of thousands of particles that start as a knowledge graph and pull into an orb in the same colours"></div>
   <div class="hero-copy">
     <div class="wrap">
       <div>
-        <div class="label live"><i></i>Live Neural Core&nbsp;&middot; running in your browser</div>
+        <div class="label live"><i></i>Live Core&nbsp;&middot; running in your browser</div>
         <h1>Your intelligence.<br>Compounding.</h1>
         <p>Orbital remembers what matters, connects your ideas, researches with verified sources, and turns what you know into opportunities. Free, and your data stays on your computer.</p>
         <div class="cta">
@@ -284,7 +284,7 @@
         <p class="dl-sub"><span id="dl-version-hero">Free</span> · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg" data-asset="mac-intel" id="dl-intel">Intel Mac?</a> · <a href="#download">Linux and all downloads</a></p>
       </div>
       <div class="controls">
-        <div class="states" role="group" aria-label="Neural Core state">
+        <div class="states" role="group" aria-label="Core state">
           <button class="chip" data-state="idle" aria-pressed="true">Idle</button>
           <button class="chip" data-state="thinking" aria-pressed="false">Thinking</button>
           <button class="chip" data-state="researching" aria-pressed="false">Researching</button>
@@ -380,11 +380,17 @@
         </div>
       </div>
     </div>
+    <div class="cmds" id="mac-cmd">
+      <p style="margin:0;font-size:13.5px;color:var(--mute)"><b style="color:var(--fg);font-weight:500">Easiest on a Mac:</b> open Terminal (press ⌘ Space, type “Terminal”), paste this and press Return. It installs the right version for your Mac and opens Orbital with no security warning.</p>
+      <div class="cmd"><code id="mac-cmd-text">curl -fsSL https://orbitalai.us/install.sh | bash</code><button class="copy" type="button" data-copy="mac-cmd-text">Copy</button></div>
+      <p style="margin:0;font-size:12px;color:var(--soft)">Run it again any time to update. <a href="install.sh" style="color:inherit">Read the script</a> first if you like: it's short.</p>
+    </div>
     <p class="version" id="dl-version">Latest version · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest">all downloads and release notes</a></p>
     <div class="steps" id="first-launch">
       <div>
         <h3>Opening it on a Mac the first time</h3>
         <ol>
+          <li>Or skip these steps: use the Terminal command above.</li>
           <li>Open the .dmg and drag Orbital into Applications.</li>
           <li>Open Orbital. macOS says it can't verify the developer: click <b>Done</b>.</li>
           <li>Apple menu → System Settings → Privacy &amp; Security → scroll down → <b>Open Anyway</b>.</li>
@@ -413,7 +419,7 @@
   <div class="wrap">
     <div class="label">Watch</div>
     <h2>Orbital in 85 seconds</h2>
-    <p class="lede">What Orbital is and what it does, in real footage from the product: the Neural Core, answers grounded in what you know, cited research and more.</p>
+    <p class="lede">What Orbital is and what it does, in real footage from the product: the Core, answers grounded in what you know, cited research and more.</p>
     <div class="film">
       <video controls playsinline preload="metadata" poster="media/orbital-intro-poster.jpg" aria-label="Orbital introduction film">
         <source src="media/orbital-intro.mp4" type="video/mp4">
@@ -425,7 +431,7 @@
 <footer>
   <div class="wrap">
     <span>Orbital&nbsp;&middot; Your intelligence. Compounding.</span>
-    <span><a href="#download">Download</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="privacy.html">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/releases">Release notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/issues">Contact</a></span>
+    <span><a href="#download">Download</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="privacy.html">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="terms.html">Terms</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/releases">Release notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/issues">Contact</a></span>
   </div>
 </footer>
 <div class="dl-started" id="dl-started" role="status" aria-live="polite">
@@ -437,7 +443,7 @@
 
 <script src="neural-core.js"></script>
 <script>
-  // Live Neural Core
+  // Live Core
   const core = window.OrbitalCore && window.OrbitalCore.mountNeuralCore(document.getElementById("core"));
   const chips = document.querySelectorAll(".chip[data-state]");
   chips.forEach((b) => b.addEventListener("click", () => {
@@ -466,9 +472,9 @@
   // Tour
   const STOPS = [
     { group: "Personal", items: [
-      ["chat-home", "Home", "The Neural Core greets you, with shortcuts into active projects.", "<b>Home.</b> Five AI modes (Standard, Deep Research, Deep Thinking, Opportunity, Learning) each run a different workflow. Shortcuts come from your real projects and open questions."],
+      ["chat-home", "Home", "The Core greets you, with shortcuts into active projects.", "<b>Home.</b> Five AI modes (Standard, Deep Research, Deep Thinking, Opportunity, Learning) each run a different workflow. Shortcuts come from your real projects and open questions."],
       ["chat-answer", "A grounded answer", "What informed each answer, shown alongside it.", "<b>Grounded answers.</b> Orbital retrieves the memories, notes and documents that matter and cites them inline. The context panel shows exactly what it used. This capture ran without an AI key, so it lists your knowledge instead of writing an answer."],
-      ["core", "Neural Core and activity", "Live counts of how your knowledge is growing.", "<b>Neural activity.</b> Separates sheer volume from meaningful growth: verified findings, confirmed connections, helpful retrievals and resolved questions. Plus a 12-week timeline and maintenance for duplicates and contradictions."],
+      ["core", "Core and activity", "Live counts of how your knowledge is growing.", "<b>Neural activity.</b> Separates sheer volume from meaningful growth: verified findings, confirmed connections, helpful retrievals and resolved questions. Plus a 12-week timeline and maintenance for duplicates and contradictions."],
       ["memory", "Memory", "Everything Orbital remembers, and why.", "<b>Memory.</b> Each memory shows where it came from and why it was kept. Edit, archive or delete anything; corrections take priority in future answers."],
       ["connections", "Connections", "Your knowledge as a graph.", "<b>Connections.</b> Notes, memories, research and projects become nodes. Suggested relationships stay dashed until you confirm them."],
       ["project", "Projects", "Goals, tasks and a brief to pick up where you left off.", "<b>Projects.</b> Tasks, milestones, linked research and conversations, and a brief built from the project's real state."],
@@ -591,6 +597,15 @@
       })
       .catch(() => { /* the fixed latest links still work */ });
   })();
+</script>
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    });
+  });
 </script>
 </body>
 </html>

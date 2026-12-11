@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUp, Check, Copy, FileText, Paperclip, Square, ThumbsDown, ThumbsUp, Compass, X, FolderKanban, BookmarkPlus, Mic, AudioLines } from "lucide-react";
+import { ArrowUp, Check, Copy, FileText, Paperclip, Square, ThumbsDown, ThumbsUp, Compass, X, FolderKanban, BookmarkPlus, Mic, AudioLines, Volume2 } from "lucide-react";
 import { api, streamPost } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
 import { useApp } from "@/state/app";
@@ -11,7 +11,7 @@ import { NeuralCore } from "@/neural/NeuralCore";
 import { Markdown } from "@/components/Markdown";
 import { Badge, Button, IconButton, Pulse, Select, cx } from "@/components/ui";
 import { VoiceMode } from "@/components/VoiceMode";
-import { useSpeechInput } from "@/lib/voice";
+import { canSpeak, speak, speakable, useSpeechInput } from "@/lib/voice";
 import { useCan } from "@/state/app";
 import { NotFoundPage } from "./NotFound";
 import { tn, tx } from "@/i18n";
@@ -275,7 +275,28 @@ function MessageView({ m }: { m: Msg }) {
   );
 }
 
+/** Read an answer aloud with the voice chosen in Settings. Only one answer speaks at a time. */
+let stopReading: (() => void) | null = null;
+const readers = new Set<(id: string | null) => void>();
+let readingId: string | null = null;
+function setReading(id: string | null) { readingId = id; readers.forEach((f) => f(id)); }
+function useReadAloud(m: Msg) {
+  const prefs = useApp((s) => s.prefs);
+  const [on, setOn] = useState(readingId === m.id);
+  useEffect(() => { const f = (id: string | null) => setOn(id === m.id); readers.add(f); return () => { readers.delete(f); }; }, [m.id]);
+  // Leaving the conversation stops it.
+  useEffect(() => () => { if (readingId === m.id) { stopReading?.(); stopReading = null; setReading(null); } }, [m.id]);
+  const toggle = () => {
+    stopReading?.(); stopReading = null;
+    if (on) { setReading(null); return; }
+    setReading(m.id);
+    stopReading = speak(speakable(m.content), { rate: prefs.voiceRate, voiceName: prefs.voiceName, onEnd: () => { if (readingId === m.id) { stopReading = null; setReading(null); } } });
+  };
+  return { on, toggle };
+}
+
 function MessageActions({ m }: { m: Msg }) {
+  const reader = useReadAloud(m);
   const [copied, setCopied] = useState(false);
   const [rating, setRating] = useState<number | null>(null);
   const navigate = useNavigate();
@@ -289,6 +310,7 @@ function MessageActions({ m }: { m: Msg }) {
   return (
     <>
       <IconButton label={tx("Copy")} onClick={() => { navigator.clipboard.writeText(m.content); setCopied(true); setTimeout(() => setCopied(false), 1400); }}>{copied ? <Check size={14} /> : <Copy size={14} />}</IconButton>
+      {canSpeak() && <IconButton label={reader.on ? tx("Stop reading") : tx("Read aloud")} active={reader.on} onClick={reader.toggle}>{reader.on ? <Square size={13} /> : <Volume2 size={14} />}</IconButton>}
       <IconButton label={tx("Save as note")} disabled={!real} onClick={async () => {
         try { const d = await api.post("/documents/from-message", { messageId: m.id }); invalidate("/documents"); toast(tx("Saved to Knowledge"), { action: { label: "Open", to: `/knowledge/${d.id}` } }); } catch (e) { toastError(e); }
       }}><BookmarkPlus size={14} /></IconButton>

@@ -2077,3 +2077,5 @@
 5097|Orbital {v} est prêt · Mettre à jour
 5098|Mise à jour disponible
 5099|Mettre à jour
+5100|Lire à voix haute
+5101|Arrêter la lecture

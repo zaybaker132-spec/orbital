@@ -18,6 +18,7 @@ Eight features for daily use, on top of the five engines. Each one runs on Orbit
 
 - **Dictation.** The mic in the chat box turns speech into text in the message box, so you can check it before sending.
 - **Talk.** The waveform button opens a voice conversation with the Core full screen. Orbital listens, answers, reads the answer aloud, then listens again.
+- **Read aloud.** Under any answer in chat, the speaker button reads it out in the voice chosen in Settings → Voice; press it again to stop.
   - Space interrupts it while it's speaking.
   - Esc ends the conversation.
   - Answers are read without code blocks, links or citation markers.

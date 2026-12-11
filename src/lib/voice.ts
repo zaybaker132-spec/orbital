@@ -163,8 +163,10 @@ export function speakable(md: string) {
     .replace(/(^|\W)_([^_\n]+)_(?=\W|$)/g, "$1$2")
     .replace(/[*~>#|]/g, "")
     .replace(/\n{2,}/g, ". ")
+    .replace(/([^\s.!?:;,])[ \t]*\n/g, "$1. ") // a line break (list items) is a pause too
     .replace(/\s+/g, " ")
     .replace(/(\.\s*){2,}/g, ". ")
+    .replace(/([:;,?!])\s*\./g, "$1")
     .trim();
 }
 
