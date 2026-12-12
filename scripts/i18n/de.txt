@@ -2110,3 +2110,16 @@
 5130|Dein Konto hat kein Passwort, also bestätige mit dem Konto, mit dem du dich anmeldest, dass du es bist. Danach kommst du hierher zurück, um es abzuschließen.
 5131|verbunden
 5132|oder mit E-Mail
+5133|Ein Ring aus {n} Elementen deines Wissensgraphen, nach Art gruppiert.
+5134|Frag nach etwas…
+5135|Jeder Strich am Ring ist etwas aus diesem Arbeitsbereich; sein Balken zeigt, wie oft es geöffnet wurde, und die Linien innen sind seine Verbindungen. Gib eine Frage ein, um Passendes und damit Verknüpftes hervorzuheben.
+5136|Fahre über den Ring, um Verbindungen zu sehen; klicke, um eine zu öffnen.
+5137|Noch passt nichts in deinem Graphen dazu.
+5138|Die {n} meistgenutzten und -verbundenen von {total} werden angezeigt.
+5139|Dein ganzes Wissen auf einen Blick
+5140|in deinem Graphen
+5141|hervorgehoben
+5142|{n}-mal geöffnet
+5143|{n} Treffer und {m} verbundene Elemente.
+5144|Sonstiges
+5145|einmal geöffnet

@@ -121,3 +121,8 @@ html.light { --c-glow: 17 17 20; --glow-rim: 0.45; --glow-halo: 0.12; }
 .glow-card:hover::before { opacity: 1; }
 .glow-card:focus-within::before { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .glow-card, .glow-card::before { transition: none; } }
+
+/* Knowledge ring: lines draw in from the lit notes to the centre. */
+.ring-ray { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ring-ray .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes ring-ray { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ring-ray { animation: none; stroke-dashoffset: 0; } }

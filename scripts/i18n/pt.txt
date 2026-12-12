@@ -2110,3 +2110,16 @@
 5130|Sua conta não tem senha, então confirme que é você com a conta que usa para entrar. Você voltará aqui para concluir.
 5131|conectada
 5132|ou com e-mail
+5133|Um anel com {n} itens do seu grafo de conhecimento, agrupados por tipo.
+5134|Pergunte sobre algo…
+5135|Cada linha ao redor do anel é algo deste espaço de trabalho; a barra mostra quantas vezes foi aberto, e as linhas internas são as conexões. Digite uma pergunta para destacar o que corresponde e o que está ligado a isso.
+5136|Passe o cursor pelo anel para ver conexões; clique para abrir uma.
+5137|Nada no seu grafo corresponde a isso ainda.
+5138|Mostrando os {n} mais usados e conectados de {total}.
+5139|Todo o seu conhecimento de uma vez
+5140|no seu grafo
+5141|destacados
+5142|aberto {n} vezes
+5143|{n} correspondências e {m} itens conectados.
+5144|Outros
+5145|aberto uma vez

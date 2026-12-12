@@ -2110,3 +2110,16 @@
 5130|Votre compte n'a pas de mot de passe : confirmez votre identité avec le compte qui vous sert à vous connecter. Vous reviendrez ici pour terminer.
 5131|associé
 5132|ou par e-mail
+5133|Un anneau de {n} éléments de votre graphe de connaissances, regroupés par type.
+5134|Posez une question…
+5135|Chaque trait autour de l’anneau est un élément de cet espace de travail ; sa barre indique combien de fois il a été ouvert, et les lignes intérieures sont ses connexions. Tapez une question pour éclairer ce qui correspond et ce qui y est lié.
+5136|Survolez l’anneau pour voir les connexions ; cliquez pour en ouvrir une.
+5137|Rien dans votre graphe ne correspond encore.
+5138|Affichage des {n} plus utilisés et connectés sur {total}.
+5139|Toutes vos connaissances d’un coup d’œil
+5140|dans votre graphe
+5141|éclairés
+5142|ouvert {n} fois
+5143|{n} correspondances et {m} éléments liés.
+5144|Autres
+5145|ouvert une fois
