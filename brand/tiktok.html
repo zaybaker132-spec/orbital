@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbital TikTok edit</title>
+<!--
+  A 9:16 (1080×1920) edit of Orbital's animations, cut to a 15.5 s track.
+  Deterministic: time is virtual. seek(t) draws any moment, so scripts/render-tiktok.cjs can render it frame by frame.
+  Open it in a browser to watch it play in real time (no audio).
+-->
+<script>
+  // Virtual clock: the Core reads performance.now and requestAnimationFrame, so both follow seek().
+  (() => {
+    const live = !location.search.includes("render=1");
+    if (live) return;
+    let vt = 0, queue = [];
+    performance.now = () => vt;
+    window.requestAnimationFrame = (cb) => { queue.push(cb); return queue.length; };
+    window.__advance = (ms) => { vt += ms; const q = queue; queue = []; q.forEach((cb) => cb(vt)); };
+  })();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Outfit:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  :root { --fgc: 255 255 255; --bgc: 0 0 0; --fg: #fff; --mute: #9a9aa3; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #fff; font-family: Inter, sans-serif; }
+  #core { position: absolute; left: -420px; top: 0; width: 1920px; height: 1920px; transform-origin: 960px 960px; }
+  #core canvas { display: block; width: 100%; height: 100%; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .big { position: absolute; left: 80px; right: 80px; font-family: Geist, sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
+  .kick { position: absolute; left: 0; right: 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 44px; letter-spacing: 0.3em; text-transform: uppercase; color: #fff; }
+  .kick i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin-right: 18px; vertical-align: 3px; }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; font-size: 34px; color: var(--mute); }
+  /* knowledge graph */
+  #graph svg { position: absolute; inset: 0; }
+  #graph text { font-family: Inter, sans-serif; font-size: 30px; fill: #fff; paint-order: stroke; stroke: #000; stroke-width: 10px; stroke-linejoin: round; }
+  /* before / after */
+  .win { position: absolute; width: 400px; border: 2px solid rgb(255 255 255 / .18); border-radius: 22px; background: #151517; box-shadow: 0 30px 80px rgb(0 0 0 / .5); overflow: hidden; }
+  .win b { display: flex; gap: 14px; align-items: center; padding: 16px 22px; font-weight: 500; font-size: 28px; border-bottom: 2px solid rgb(255 255 255 / .08); }
+  .win b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .win p { margin: 0; padding: 18px 22px 22px; color: var(--mute); font-size: 27px; line-height: 1.35; }
+  #after { position: absolute; inset: 0; background: #000; }
+  #split { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; }
+  #split i { position: absolute; top: 50%; left: 2px; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-style: normal; font-size: 40px; }
+  /* stats */
+  .stat b { display: block; font-family: Geist, sans-serif; font-weight: 700; font-size: 230px; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; margin-top: 18px; font-size: 40px; color: var(--mute); }
+  /* end card */
+  #end .lock { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; gap: 46px; }
+  #end .word { font-family: Outfit, sans-serif; font-weight: 700; font-size: 170px; letter-spacing: -0.04em; line-height: 1; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="core"></div>
+
+  <div class="layer" id="t-know"><div class="big" style="top:1460px;font-size:118px">Everything<br>you know.</div></div>
+  <div class="layer" id="t-together"><div class="big" style="top:1460px;font-size:118px">Coming<br>together.</div></div>
+
+  <div class="layer" id="st-thinking"><div class="kick" style="top:1560px"><i style="background:#b02bff"></i>Thinking</div></div>
+  <div class="layer" id="st-research"><div class="kick" style="top:1560px"><i style="background:#1fd0ff"></i>Researching</div></div>
+  <div class="layer" id="st-connect"><div class="kick" style="top:1560px"><i style="background:#ff2bd6"></i>Connecting</div></div>
+  <div class="layer" id="st-voice"><div class="kick" style="top:1560px"><i style="background:#2cff7a"></i>Listening</div></div>
+
+  <div class="layer" id="graph" style="background:#000"><svg viewBox="0 0 1080 1920"></svg>
+    <div class="kick" style="top:1640px">Your knowledge, connected</div></div>
+
+  <div class="layer" id="ba" style="background:#0b0b0c">
+    <div class="win" style="--c:#ffd23a;left:70px;top:330px;transform:rotate(-5deg)"><b>Notes</b><p>Pricing idea from the call… where did the numbers go?</p></div>
+    <div class="win" style="--c:#2f7dff;left:560px;top:250px;transform:rotate(4deg)"><b>Docs</b><p>Q3 plan, final_v4 (2).docx</p></div>
+    <div class="win" style="--c:#ff5a1f;left:120px;top:760px;transform:rotate(3deg)"><b>Browser · 23 tabs</b><p>Competitor pricing, a study you meant to read…</p></div>
+    <div class="win" style="--c:#2cff7a;left:600px;top:860px;transform:rotate(-4deg)"><b>Chat</b><p>"Didn't we decide this last month?"</p></div>
+    <div class="win" style="--c:#b02bff;left:90px;top:1240px;transform:rotate(-2deg)"><b>Downloads</b><p>report-final(1).pdf</p></div>
+    <div class="win" style="--c:#ff2bd6;left:580px;top:1360px;transform:rotate(5deg)"><b>Calendar</b><p>Follow up on pricing: overdue</p></div>
+    <div id="after"><svg viewBox="0 0 1080 1920" style="position:absolute;inset:0"></svg></div>
+    <div id="split"><i>⇆</i></div>
+  </div>
+
+  <div class="layer" id="stats" style="background:#000">
+    <div class="stat" style="position:absolute;left:90px;top:620px"><b id="n1">0</b><span>particles in the live Core</span></div>
+    <div class="stat" style="position:absolute;left:90px;top:1060px"><b id="n2">0</b><span>languages · 3 platforms · $0</span></div>
+  </div>
+
+  <div class="layer" id="t-yours"><div class="big" style="top:1380px;font-size:150px">Your<br>intelligence.</div></div>
+  <div class="layer" id="t-comp"><div class="big" style="top:1460px;font-size:150px">Compounding.</div></div>
+
+  <div class="layer" id="end" style="background:#000">
+    <div class="lock">
+      <img id="mark" src="gathered/orbital-gathered-mark-color.svg" width="300" height="300" alt="">
+      <div class="word">orbital</div>
+      <div style="font-size:40px;color:#9a9aa3;letter-spacing:.02em">Register for the beta · orbitalai.us</div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+
+<script src="../site/neural-core.js"></script>
+<script>
+  // ── Timeline: cuts land on the track's kicks ─────────────────────────────
+  const T = { know: 0.49, morph: 2.22, thinking: 4.24, research: 5.54, connect: 6.68, voice: 7.79, graph: 8.92, ba: 10.23, stats: 11.22, yours: 12.31, comp: 13.27, end: 14.55 };
+  const DURATION = 15.6;
+  const CUTS = [T.morph, T.thinking, T.research, T.connect, T.voice, T.graph, T.ba, T.stats, T.yours, T.comp, T.end];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (k) => 1 - Math.pow(1 - clamp(k), 3);
+  const inOut = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
+  const $ = (id) => document.getElementById(id);
+  window.ENVELOPE = window.ENVELOPE || []; // audio loudness per frame (0..1), set by the renderer
+
+  const core = window.OrbitalCore.mountNeuralCore($("core"), { hold: "graph", zoom: 0.9, tilt: -0.1, lines: 0.6 });
+
+  // Knowledge graph (scene 7)
+  const tools = [["Voice", "#ff2bd6"], ["Search", "#1fd0ff"], ["Files", "#ffd23a"], ["Projects", "#a6ff2e"], ["Reminders", "#ff5a1f"], ["Web clips", "#2f7dff"], ["Learning", "#b02bff"], ["Focus", "#2cff7a"]];
+  const NS = "http://www.w3.org/2000/svg";
+  const gsvg = $("graph").querySelector("svg"), gcx = 540, gcy = 900;
+  const gpos = tools.map((_, i) => { const a = -Math.PI / 2 + (i / tools.length) * Math.PI * 2; return [gcx + 360 * Math.cos(a), gcy + 470 * Math.sin(a)]; });
+  const el = (svg, t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); return n; };
+  const gEdges = gpos.map((p) => { const l = el(gsvg, "line", { x1: gcx, y1: gcy, x2: p[0], y2: p[1], stroke: "rgba(255,255,255,.35)", "stroke-width": 2.5 }); const len = Math.hypot(p[0] - gcx, p[1] - gcy); l.style.strokeDasharray = `${len} ${len}`; return { l, len }; });
+  const gRing = gpos.map((p, i) => el(gsvg, "line", { x1: p[0], y1: p[1], x2: gpos[(i + 1) % 8][0], y2: gpos[(i + 1) % 8][1], stroke: "rgba(255,255,255,.22)", "stroke-width": 2, "stroke-dasharray": "6 10" }));
+  const gNodes = gpos.map((p, i) => { const g = el(gsvg, "g", {}); el(g, "circle", { cx: p[0], cy: p[1], r: 46, fill: tools[i][1], opacity: 0.2 }); el(g, "circle", { cx: p[0], cy: p[1], r: 18, fill: tools[i][1] }); const t = el(g, "text", { x: p[0], y: p[1] < gcy ? p[1] - 64 : p[1] + 86, "text-anchor": "middle" }); t.textContent = tools[i][0]; g.style.transformOrigin = `${p[0]}px ${p[1]}px`; return g; });
+  const gHub = el(gsvg, "g", {}); el(gHub, "circle", { cx: gcx, cy: gcy, r: 70, fill: "#fff", opacity: 0.15 }); el(gHub, "circle", { cx: gcx, cy: gcy, r: 28, fill: "#fff" });
+  const ht = el(gHub, "text", { x: gcx, y: gcy + 96, "text-anchor": "middle", style: "font-family:Geist;font-weight:700;font-size:38px" }); ht.textContent = "Orbital";
+
+  // Before / after (scene 8): the same six things, connected.
+  const asvg = $("after").querySelector("svg"), acx = 540, acy = 900;
+  const aItems = [["Notes", "#ffd23a"], ["Docs", "#2f7dff"], ["Research", "#ff5a1f"], ["Chats", "#2cff7a"], ["Files", "#b02bff"], ["Projects", "#ff2bd6"]];
+  const apos = aItems.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [acx + 360 * Math.cos(a), acy + 440 * Math.sin(a)]; });
+  apos.forEach((p, i) => { el(asvg, "line", { x1: acx, y1: acy, x2: p[0], y2: p[1], stroke: "rgba(255,255,255,.3)", "stroke-width": 2.5 }); const q = apos[(i + 1) % 6]; el(asvg, "line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: "rgba(255,255,255,.2)", "stroke-width": 2, "stroke-dasharray": "6 10" }); });
+  el(asvg, "circle", { cx: acx, cy: acy, r: 30, fill: "#fff" });
+  const at = el(asvg, "text", { x: acx, y: acy + 96, "text-anchor": "middle", fill: "#fff", style: "font-family:Geist;font-weight:700;font-size:40px" }); at.textContent = "Orbital";
+  aItems.forEach(([n, c], i) => { const [x, y] = apos[i]; el(asvg, "circle", { cx: x, cy: y, r: 48, fill: c, opacity: 0.2 }); el(asvg, "circle", { cx: x, cy: y, r: 20, fill: c }); const t = el(asvg, "text", { x, y: y < acy ? y - 70 : y + 90, "text-anchor": "middle", fill: "#fff", style: "font-family:Inter;font-size:32px" }); t.textContent = n; });
+
+  const show = (id, a, extra) => { const e = $(id); e.style.opacity = a; if (extra !== undefined) e.style.transform = extra; };
+  const inScene = (t, a, b) => t >= a && t < b;
+  // Text punch: in fast with a slight rise, out at the next cut.
+  const punch = (id, t, a, b) => { const on = inScene(t, a, b); const k = ease((t - a) / 0.22); show(id, on ? k : 0, `translateY(${on ? (1 - k) * 40 : 0}px)`); };
+
+  let lastT = 0;
+  function seek(t) {
+    const dt = clamp(t - lastT, 0, 0.1); lastT = t;
+    const env = window.ENVELOPE[Math.round(t * 30)] || 0;
+
+    // Core: graph → orb → states → voice. Hidden behind the full-screen scenes.
+    const coreOn = t < T.graph || inScene(t, T.yours, T.end);
+    $("core").style.opacity = t < T.know ? ease(t / T.know) : coreOn ? 1 : 0;
+    let morph = 0;
+    if (t >= T.morph) morph = inOut((t - T.morph) / (T.thinking - T.morph - 0.4));
+    if (t >= T.yours) morph = 1;
+    core.setMorph(morph);
+    core.setState(inScene(t, T.thinking, T.research) ? "thinking" : inScene(t, T.research, T.connect) ? "researching" : inScene(t, T.connect, T.voice) ? "connecting" : "idle");
+    const listening = inScene(t, T.voice, T.graph);
+    core.setVoice({ listening, level: listening ? clamp(env * 1.6) : 0 });
+    // Zoom: slow push on the map, a bump on every cut, the beat breathing in the orb.
+    const lastCut = CUTS.filter((c) => c <= t).pop() ?? -9;
+    const bump = 0.06 * (1 - ease((t - lastCut) / 0.35));
+    // The map fills the frame; as it gathers, the orb shrinks to fit the 9:16 width.
+    const orbFit = 0.7, mapScale = 1 + 0.06 * clamp(t / T.morph);
+    let scale = mapScale + (orbFit - mapScale) * morph, lift = 0;
+    if (t >= T.yours) { scale = 0.66 + 0.03 * (t - T.yours); lift = -230; }
+    $("core").style.transform = `translateY(${lift}px) scale(${scale * (1 + bump + env * 0.02)})`;
+    // The orb is a thinner shell of particles than the map, so it gets a little extra light.
+    $("core").style.filter = `brightness(${1 + 0.7 * morph}) saturate(${1 + 0.3 * morph})`;
+
+    punch("t-know", t, T.know, T.morph);
+    punch("t-together", t, T.morph + 0.6, T.thinking);
+    punch("st-thinking", t, T.thinking, T.research);
+    punch("st-research", t, T.research, T.connect);
+    punch("st-connect", t, T.connect, T.voice);
+    punch("st-voice", t, T.voice, T.graph);
+
+    // Graph builds over its scene
+    const gOn = inScene(t, T.graph, T.ba);
+    show("graph", gOn ? 1 : 0);
+    if (gOn) {
+      const p = (t - T.graph) / (T.ba - T.graph - 0.15);
+      gHub.style.opacity = ease(p / 0.1);
+      gEdges.forEach((e, i) => { const k = ease((p - 0.05 - i * 0.07) / 0.12); e.l.style.strokeDashoffset = e.len * (1 - k); });
+      gNodes.forEach((g, i) => { const k = ease((p - 0.12 - i * 0.07) / 0.1); g.style.opacity = k; g.style.transform = `scale(${0.5 + 0.5 * k})`; });
+      gRing.forEach((l, i) => { l.style.opacity = ease((p - 0.72 - i * 0.02) / 0.1); });
+    }
+
+    // Before / after: the handle sweeps left, revealing the connected side
+    const bOn = inScene(t, T.ba, T.stats);
+    show("ba", bOn ? 1 : 0);
+    if (bOn) {
+      const k = inOut((t - T.ba - 0.1) / 0.75);
+      const x = 1080 * (0.92 - 0.88 * k);
+      $("after").style.clipPath = `inset(0 0 0 ${x}px)`;
+      $("split").style.left = x + "px";
+    }
+
+    // Stats count up
+    const sOn = inScene(t, T.stats, T.yours);
+    show("stats", sOn ? 1 : 0);
+    if (sOn) {
+      const k = ease((t - T.stats) / 0.8);
+      $("n1").textContent = Math.round(70000 * k).toLocaleString("en-US") + (k >= 1 ? "+" : "");
+      $("n2").textContent = Math.round(5 * ease((t - T.stats - 0.25) / 0.6));
+    }
+
+    punch("t-yours", t, T.yours, T.comp);
+    punch("t-comp", t, T.comp, T.end);
+
+    // End card: the mark gathers in, the wordmark follows, then a fade out with the music
+    const eOn = t >= T.end;
+    const fadeOut = 1 - clamp((t - (DURATION - 0.6)) / 0.6);
+    show("end", eOn ? fadeOut : 0);
+    if (eOn) {
+      const k = ease((t - T.end) / 0.5);
+      $("mark").style.transform = `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -40}deg)`;
+      $("mark").style.opacity = k;
+    }
+
+    // A quick white flash on the biggest cuts
+    const flashAt = [T.graph, T.yours, T.end].filter((c) => c <= t).pop() ?? -9;
+    $("flash").style.opacity = 0.55 * (1 - clamp((t - flashAt) / 0.18));
+
+    if (window.__advance) window.__advance(dt * 1000);
+  }
+  window.seek = seek;
+  window.DURATION = DURATION;
+  window.ready = true;
+
+  if (!location.search.includes("render=1")) {
+    const t0 = performance.now();
+    const loop = (now) => { seek(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>
