@@ -179,7 +179,7 @@ export async function getGraph(workspaceId: string, opts: { kinds?: string[]; in
     opts.kinds?.length ? [workspaceId, opts.kinds] : [workspaceId],
   );
   const edges = await db().query(
-    `SELECT id, source_id, target_id, relation, status, origin, confidence, rationale FROM knowledge_edges
+    `SELECT id, source_id, target_id, relation, status, origin, confidence, rationale, created_at FROM knowledge_edges
      WHERE workspace_id=$1 AND status <> 'rejected' ${opts.includeSuggested === false ? "AND status='confirmed'" : ""}`,
     [workspaceId],
   );

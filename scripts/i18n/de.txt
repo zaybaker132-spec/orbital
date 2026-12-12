@@ -2079,3 +2079,7 @@
 5099|Jetzt aktualisieren
 5100|Vorlesen
 5101|Vorlesen beenden
+5102|{date} · {shown} von {total}
+5103|Noch einmal ansehen, wie Ihr Wissen gewachsen ist
+5104|Wissen im Lauf der Zeit
+5105|Drücken Sie auf Abspielen, um Ihr Wissen Stück für Stück wachsen zu sehen, oder ziehen Sie die Zeitleiste, um es so zu sehen, wie es an einem beliebigen Tag war.

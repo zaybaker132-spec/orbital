@@ -2079,3 +2079,7 @@
 5099|Actualizar ahora
 5100|Leer en voz alta
 5101|Dejar de leer
+5102|{date} · {shown} de {total}
+5103|Ver de nuevo cómo creció tu conocimiento
+5104|El conocimiento a lo largo del tiempo
+5105|Pulsa reproducir para ver crecer tu conocimiento pieza a pieza, o arrastra la línea de tiempo para verlo como era cualquier día.

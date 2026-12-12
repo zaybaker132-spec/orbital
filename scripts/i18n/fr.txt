@@ -2079,3 +2079,7 @@
 5099|Mettre à jour
 5100|Lire à voix haute
 5101|Arrêter la lecture
+5102|{date} · {shown} sur {total}
+5103|Revoir comment vos connaissances ont grandi
+5104|Les connaissances au fil du temps
+5105|Appuyez sur lecture pour voir vos connaissances grandir pièce par pièce, ou faites glisser la frise pour les voir telles qu'elles étaient un jour donné.
