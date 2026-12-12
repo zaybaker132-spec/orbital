@@ -1487,6 +1487,8 @@
       if (!$("beta-consent").checked) return flash("Tick the box so we can email you about your beta access.", true);
       if (!ORBITAL_API) return flash("Beta sign-ups aren't open yet. Please check back soon.", true);
       submit.disabled = true; flash("Saving…");
+      // A free server sleeps when idle and takes up to a minute to wake: say so instead of looking stuck.
+      const slow = setTimeout(() => flash("Waking the server up. This can take up to a minute the first time…"), 4000);
       try {
         const r = await fetch(ORBITAL_API.replace(/\/$/, "") + "/api/public/waitlist", {
           method: "POST", credentials: "omit",
@@ -1508,8 +1510,17 @@
         flash(""); showDone(true);
       } catch (err) {
         flash("Couldn't reach Orbital. Check your connection and try again.", true);
-      } finally { submit.disabled = false; }
+      } finally { clearTimeout(slow); submit.disabled = false; }
     });
+    // Wake the server as soon as someone heads for the form, so it's ready by the time they submit.
+    if (ORBITAL_API) {
+      const wake = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        wake.disconnect();
+        fetch(ORBITAL_API.replace(/\/$/, "") + "/api/health", { mode: "no-cors", credentials: "omit" }).catch(() => {});
+      }, { rootMargin: "800px 0px" });
+      wake.observe(document.getElementById("beta"));
+    }
   })();
 </script>
 </body>
