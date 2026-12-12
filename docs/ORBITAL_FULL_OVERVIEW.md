@@ -63,7 +63,7 @@ Existing docs worth reading: `docs/ARCHITECTURE.md`, `BACKEND_ARCHITECTURE.md`, 
 
 ### Memory and knowledge
 - **Knowledge:** notes and documents with tags. Memories are extracted from conversations and wait for review.
-- **Connections:** a force-directed graph of concepts, notes, documents, memories, findings, research, projects and opportunities. Orbital suggests links you confirm or reject; possible contradictions are marked in amber.
+- **Connections:** a force-directed graph of concepts, notes, documents, memories, findings, research, projects and opportunities. Orbital suggests links you confirm or reject; possible contradictions are marked in amber. Nodes are solid dots in the Core's colours (one per kind). The graph grows in, oldest first, the first time it opens in a session, and new knowledge pops in; a timeline replays the growth or shows the graph on any past day (0.4.2).
 - **Universal search:** across everything at once.
 - **File intelligence:** reads Word, Excel, images and scanned PDFs (with OCR).
 - **Web clipper:** save pages into Knowledge.
