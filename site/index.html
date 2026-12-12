@@ -123,6 +123,23 @@
   }
 
   /* Two-column feature lists */
+  /* Stats strip: real facts about Orbital that count up when they scroll into view. */
+  .stats { padding-block: 56px; }
+  .stats ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .stats li { border-left: 1px solid var(--line-strong); padding-left: 18px; }
+  .stats b { display: block; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(32px, 3.6vw, 52px); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; margin-top: 10px; font-size: 13px; color: var(--mute); line-height: 1.45; }
+  @media (max-width: 900px) { .stats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .stats li:last-child { grid-column: 1 / -1; } }
+
+  /* Everyday tools: a knowledge graph that builds itself as you scroll. */
+  .kg { margin-top: 32px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+  .kg svg { display: block; width: 100%; height: auto; }
+  .kg .edge { stroke: rgb(var(--fgc) / 0.28); stroke-width: 1.2; fill: none; }
+  .kg .edge.x { stroke-dasharray: 3 5; stroke: rgb(var(--fgc) / 0.18); }
+  .kg .node circle.halo { opacity: 0.18; }
+  .kg .node text { font-family: var(--sans); font-size: 13px; fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+  .kg .core text { font-family: "Geist", var(--sans); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+  .kg .dust { fill: rgb(var(--fgc) / 0.35); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; margin-top: 36px; }
   .cols h3 { margin: 0 0 6px; font-weight: 400; font-size: 16px; }
   .cols p { margin: 0; color: var(--mute); font-size: 14px; }
@@ -520,6 +537,18 @@
   </div>
 </section>
 
+<section class="stats" aria-label="Orbital in numbers">
+  <div class="wrap">
+    <ul>
+      <li><b data-count="70000" data-suffix="+">70,000+</b><span>particles in the live Core at the top of this page</span></li>
+      <li><b data-count="5">5</b><span>languages: English, Spanish, French, Portuguese and German</span></li>
+      <li><b data-count="3">3</b><span>platforms: Mac, Windows and Linux</span></li>
+      <li><b data-count="0" data-prefix="$">$0</b><span>to use the desktop app</span></li>
+      <li><b data-count="0">0</b><span>Orbital accounts on our servers for the desktop app. Your knowledge stays on your computer</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="tour">
   <div class="wrap">
     <div class="label">The interface</div>
@@ -540,6 +569,7 @@
     <div class="label">Everyday tools</div>
     <h2>Built for the way you actually work</h2>
     <p class="lede">Eight tools on top of the five engines. Each runs on Orbital's own server and data.</p>
+    <div class="kg" id="kg" role="img" aria-label="The eight everyday tools connecting to Orbital and to each other, drawn as a knowledge graph"></div>
     <div class="cols">
       <div><h3><span class="dot" style="background:#ff2bd6"></span>Voice intelligence</h3><p>Talk to Orbital and hear it answer, or dictate into chat. Save any conversation to memory: it becomes a searchable note, and the facts you stated become memories.</p></div>
       <div><h3><span class="dot" style="background:#1fd0ff"></span>Universal search</h3><p>One box for every conversation, note, file, web clip and research report. Matches words inside the content, highlights them, and filters by type.</p></div>
@@ -644,6 +674,88 @@
     addEventListener("resize", onScroll);
     onScroll();
   } else pin.classList.add("no-morph");
+  // Stats: count up once, when they scroll into view.
+  (() => {
+    const els = [...document.querySelectorAll(".stats [data-count]")];
+    const fmt = (el, v) => { el.textContent = (el.dataset.prefix || "") + Math.round(v).toLocaleString("en-US") + (el.dataset.suffix || ""); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    els.forEach((el) => fmt(el, 0));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1600;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); fmt(el, to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+  })();
+
+  // Everyday tools graph: nodes and links appear one by one as the section scrolls past.
+  (() => {
+    const box = document.getElementById("kg");
+    if (!box) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const tools = [...document.querySelectorAll("#everyday .cols h3")].map((h) => ({ name: h.textContent.trim(), color: h.querySelector(".dot").style.background }));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let parts = [], layout = "";
+    const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+    const build = () => {
+      const narrow = box.clientWidth < 640;
+      if (layout === (narrow ? "n" : "w")) return;
+      layout = narrow ? "n" : "w";
+      box.textContent = "";
+      const W = narrow ? 400 : 1000, H = narrow ? 460 : 320, cx = W / 2, cy = H / 2;
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, box);
+      // Seeded dust so it looks the same every visit.
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const dust = el("g", {}, svg);
+      for (let i = 0; i < (narrow ? 50 : 110); i++) el("circle", { class: "dust", cx: rnd() * W, cy: rnd() * H, r: 0.6 + rnd() * 1.1 }, dust);
+      const rx = narrow ? 140 : 380, ry = narrow ? 170 : 108;
+      const pos = tools.map((_, i) => { const a = -Math.PI / 2 + (i / tools.length) * Math.PI * 2; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+      const edges = el("g", {}, svg), nodes = el("g", {}, svg);
+      parts = [];
+      const line = (a, b, cls) => { const l = el("line", { class: "edge" + (cls ? " " + cls : ""), x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, edges); const len = Math.hypot(b[0] - a[0], b[1] - a[1]); l.style.strokeDasharray = cls ? "" : `${len} ${len}`; return { l, len, dashed: !!cls }; };
+      const node = (p, color, label, r, core) => {
+        const g = el("g", { class: core ? "node core" : "node" }, nodes);
+        el("circle", { class: "halo", cx: p[0], cy: p[1], r: r * 2.6 }, g).style.fill = color;
+        el("circle", { cx: p[0], cy: p[1], r }, g).style.fill = color;
+        const below = narrow ? true : p[1] >= cy - 1;
+        const t = el("text", { x: p[0], y: core ? p[1] + r + 22 : below ? p[1] + r + 20 : p[1] - r - 12, "text-anchor": "middle" }, g);
+        t.textContent = label;
+        g.style.transformOrigin = `${p[0]}px ${p[1]}px`;
+        return g;
+      };
+      const coreNode = node([cx, cy], "rgb(var(--fgc))", "Orbital", 9, true);
+      parts.push({ at: 0, g: coreNode });
+      // Each tool: its link to the core draws in, then the node pops up.
+      tools.forEach((t, i) => {
+        const at = 0.08 + (i / tools.length) * 0.62;
+        parts.push({ at, e: line([cx, cy], pos[i]) });
+        parts.push({ at: at + 0.05, g: node(pos[i], t.color, t.name, 6) });
+      });
+      // Then the tools link to their neighbours: the graph closes.
+      tools.forEach((_, i) => parts.push({ at: 0.74 + (i / tools.length) * 0.2, e: line(pos[i], pos[(i + 1) % tools.length], "x") }));
+      update();
+    };
+    const show = (p) => {
+      for (const part of parts) {
+        const k = Math.min(1, Math.max(0, (p - part.at) / 0.08));
+        if (part.g) { part.g.style.opacity = k; part.g.style.transform = `scale(${0.6 + 0.4 * k})`; }
+        if (part.e) { if (part.e.dashed) part.e.l.style.opacity = k; else part.e.l.style.strokeDashoffset = part.e.len * (1 - k); }
+      }
+    };
+    const update = () => {
+      if (reduced) return show(1);
+      const r = box.getBoundingClientRect(), vh = innerHeight;
+      // Starts as the graph enters the screen, finished when it reaches the upper third.
+      show((vh - r.top) / (vh * 0.75 + r.height * 0.15));
+    };
+    let ticking = false;
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+    addEventListener("resize", () => { build(); update(); });
+    build();
+  })();
+
   // The header is see-through over the hero and solid once you scroll past it.
   const header = document.querySelector("header.top");
   new IntersectionObserver(([e]) => header.classList.toggle("over-hero", e.intersectionRatio > 0.9), { threshold: [0, 0.9, 1] }).observe(document.getElementById("top"));
