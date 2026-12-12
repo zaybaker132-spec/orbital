@@ -80,7 +80,7 @@
       tg0: "Tu inteligencia.", tg1: "Multiplicándose.",
       fh0: "Deja de empezar de cero.", fh1: "Empieza a construir sobre todo.",
       fp: "Tus ideas, tu conocimiento, tus investigaciones y tu trabajo merecen algo más que lugares desconectados. Dale a todo un lugar donde reunirse con Orbital.",
-      b0: "Unirse a la beta", b1: "Ver el recorrido", bm: "Beta para Mac, Windows y Linux",
+      b0: "Registrarse en la beta", b1: "Ver el recorrido", bm: "Beta para Mac, Windows y Linux",
     },
     fr: {
       nav: "Pourquoi Orbital",
@@ -152,7 +152,7 @@
       tg0: "Votre intelligence.", tg1: "Démultipliée.",
       fh0: "Arrêtez de repartir de zéro.", fh1: "Bâtissez sur tout ce que vous savez.",
       fp: "Vos idées, vos connaissances, vos recherches et votre travail méritent mieux que des endroits sans lien. Donnez à tout un lieu où se rejoindre, avec Orbital.",
-      b0: "Rejoindre la bêta", b1: "Faire la visite", bm: "Bêta pour Mac, Windows et Linux",
+      b0: "S’inscrire à la bêta", b1: "Faire la visite", bm: "Bêta pour Mac, Windows et Linux",
     },
     pt: {
       nav: "Por que Orbital",
@@ -224,7 +224,7 @@
       tg0: "Sua inteligência.", tg1: "Multiplicando.",
       fh0: "Pare de começar do zero.", fh1: "Comece a construir sobre tudo.",
       fp: "Suas ideias, seu conhecimento, suas pesquisas e seu trabalho merecem mais do que lugares desconectados. Dê a tudo um lugar para se juntar, com o Orbital.",
-      b0: "Entrar na beta", b1: "Fazer o tour", bm: "Beta para Mac, Windows e Linux",
+      b0: "Inscrever-se na beta", b1: "Fazer o tour", bm: "Beta para Mac, Windows e Linux",
     },
     de: {
       nav: "Warum Orbital",
@@ -296,7 +296,7 @@
       tg0: "Deine Intelligenz.", tg1: "Wachsend.",
       fh0: "Hör auf, bei null anzufangen.", fh1: "Bau auf allem auf.",
       fp: "Deine Ideen, dein Wissen, deine Recherchen und deine Arbeit verdienen mehr als getrennte Orte. Gib allem einen Ort, an dem es zusammenkommt: mit Orbital.",
-      b0: "Zur Beta anmelden", b1: "Zur Tour", bm: "Beta für Mac, Windows und Linux",
+      b0: "Für die Beta registrieren", b1: "Zur Tour", bm: "Beta für Mac, Windows und Linux",
     },
   };
   var LANGS = ["en", "es", "fr", "pt", "de"];
