@@ -33,6 +33,8 @@ export const config = {
   staticDir: path.resolve(process.env.ORBITAL_STATIC_DIR || "dist"),
   /** Public base URL, used for invite links. Defaults to the request origin. */
   publicUrl: (process.env.ORBITAL_PUBLIC_URL || "").replace(/\/$/, ""),
+  /** Websites allowed to send beta sign-ups to the public waitlist from their own pages (comma-separated origins). */
+  siteOrigins: (process.env.ORBITAL_SITE_ORIGINS ?? "https://orbitalai.us,https://www.orbitalai.us").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean),
   /** Where people download the desktop app (shown in Settings). */
   downloadUrl: process.env.ORBITAL_DOWNLOAD_URL || "",
   automationTickMs: Number(process.env.AUTOMATION_TICK_MS || 60_000),

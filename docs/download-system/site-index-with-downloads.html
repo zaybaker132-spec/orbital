@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital: your intelligence, compounding. Free for Mac, Windows and Linux</title>
+<meta name="description" content="Orbital is a free desktop app that remembers what matters, connects your ideas, writes documents with you and researches with cited sources. Your data stays on your computer. Download for Mac, Windows and Linux.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://orbitalai.us/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbital">
+<meta property="og:title" content="Orbital: your intelligence, compounding">
+<meta property="og:description" content="A free desktop app that remembers, connects and researches with you. Your data stays on your computer.">
+<meta property="og:url" content="https://orbitalai.us/">
+<meta property="og:image" content="https://orbitalai.us/media/orbital-intro-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbital","applicationCategory":"ProductivityApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A desktop app that remembers what matters, connects your ideas and researches with cited sources. Your data stays on your computer.","url":"https://orbitalai.us/","downloadUrl":"https://github.com/zaybaker132-spec/orbital/releases/latest","image":"https://orbitalai.us/media/orbital-intro-poster.jpg"}
+</script>
+<script>
+  // Theme before first paint: the visitor's choice, or their computer's setting.
+  (function () { var t = null; try { t = localStorage.getItem("orbital.site.theme"); } catch (e) {}
+    var light = t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+    document.documentElement.classList.toggle("light", light); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* Layout: a live instrument up top (the Core), then a guided tour of the real interface.
+     Single dark theme by choice: the product is pure black with color reserved for the particles. */
+  :root {
+    color-scheme: dark;
+    --fgc: 255 255 255; --bgc: 0 0 0;
+    --bg: rgb(var(--bgc));
+    --panel: #080808;
+    --raised: #111111;
+    --fg: rgb(var(--fgc));
+    --mute: #8a8a93;
+    --soft: #5c5c66;
+    --line: rgb(var(--fgc) / 0.09);
+    --line-strong: rgb(var(--fgc) / 0.18);
+    --spark: #b02bff;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid rgb(var(--fgc) / 0.7); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: rgb(var(--bgc) / 0.82); }
+  header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: rgb(var(--bgc) / 0.72); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .wordmark { font-family: "Outfit", var(--sans); font-size: 21px; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
+  .wordmark b { font-weight: 700; }
+  nav.links { display: flex; gap: 22px; margin-left: auto; font-size: 13px; }
+  nav.links a { color: var(--mute); text-decoration: none; }
+  nav.links a:hover { color: var(--fg); }
+  @media (max-width: 720px) { nav.links { display: none; } }
+
+  /* Hero: full screen. The Core as a spread-out knowledge map on the right, a big headline bottom-left. */
+  header.top { transition: background .3s, border-color .3s, backdrop-filter .3s; }
+  header.top.over-hero { background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1100px; margin-top: -56px; overflow: hidden; background: rgb(var(--bgc)); }
+  #core { position: absolute; inset: 0; }
+  #core canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+  #core.no-webgl::after { content: "Your browser doesn't support WebGL, so the live Core can't run here. The screenshots below show it."; position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
+  .hero-copy { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
+  .hero-copy .wrap { padding-block: 0 clamp(36px, 7vh, 72px); }
+  .hero h1 { margin: 0; font-family: "Outfit", var(--sans); font-weight: 700; font-size: clamp(44px, 6.6vw, 104px); line-height: 0.92; letter-spacing: -0.045em; color: var(--fg); }
+  .hero h1 span { display: block; }
+  .hero .sub { margin: clamp(18px, 3vh, 28px) 0 0; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--mute); }
+  .hero .cta { margin-top: 18px; }
+  .hero .scroll-cue { position: absolute; left: 50%; bottom: 14px; width: 1px; height: 34px; background: linear-gradient(rgb(var(--fgc) / 0), rgb(var(--fgc) / 0.55)); pointer-events: none; }
+  /* Narrow screens: the map sits above the headline, with a fade behind the text. */
+  @media (max-width: 760px) {
+    .hero-copy { background: linear-gradient(to top, rgb(var(--bgc)) 30%, rgb(var(--bgc) / 0)); padding-top: 120px; }
+    .hero .scroll-cue { display: none; }
+  }
+  .live { display: inline-flex; align-items: center; gap: 8px; }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: #2cff7a; box-shadow: 0 0 10px #2cff7a; }
+
+  section { padding-block: 72px; border-bottom: 1px solid var(--line); }
+  h2 { margin: 10px 0 12px; font-weight: 300; font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { color: var(--mute); max-width: 62ch; margin: 0; }
+
+  /* Tour */
+  .tour { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 36px; }
+  .group-label { margin: 18px 0 6px; }
+  .group-label:first-child { margin-top: 0; }
+  .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  /* Each stop has its own colour (--c) from the Core palette: on hover, just the title flashes it for a second. */
+  .stop { --c: rgb(var(--fgc)); width: 100%; text-align: left; font: inherit; color: var(--mute); background: none; border: 0; border-radius: 10px; padding: 9px 12px; cursor: pointer; display: grid; gap: 1px; }
+  .stop strong { font-weight: 400; color: var(--fg); font-size: 14px; }
+  .stop span { font-size: 12.5px; line-height: 1.45; }
+  .stop:hover strong, .stop:focus-visible strong { animation: title-flash 1s ease-out; }
+  @keyframes title-flash {
+    0% { color: var(--c); text-shadow: 0 0 14px var(--c); }
+    35% { color: var(--c); text-shadow: 0 0 8px color-mix(in srgb, var(--c) 60%, transparent); }
+    100% { color: var(--fg); text-shadow: none; }
+  }
+  .stop[aria-selected="true"] { background: rgb(var(--fgc) / 0.08); }
+  .viewer { min-width: 0; }
+  .frame { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--panel); aspect-ratio: 16 / 10; max-width: 100%; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .caption { margin-top: 14px; color: var(--mute); max-width: 70ch; font-size: 14px; }
+  .caption b { color: var(--fg); font-weight: 400; }
+  @media (max-width: 900px) {
+    .tour { grid-template-columns: 1fr; }
+    .stops { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 6px; }
+    .stop span { display: none; }
+    .group-label { display: none; }
+    .groups { display: flex; gap: 2px; overflow-x: auto; }
+  }
+
+  /* Two-column feature lists */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; margin-top: 36px; }
+  .cols h3 { margin: 0 0 6px; font-weight: 400; font-size: 16px; }
+  .cols p { margin: 0; color: var(--mute); font-size: 14px; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; vertical-align: 1px; }
+
+  /* Status note */
+  .note { margin-top: 36px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 32px; }
+  .note h3 { margin: 0 0 4px; font-size: 14px; font-weight: 400; }
+  .note p { margin: 0; font-size: 13.5px; color: var(--mute); }
+
+  /* Commands */
+  .cmds { display: grid; gap: 10px; margin-top: 28px; max-width: 760px; }
+  .cmd { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 10px 10px 10px 16px; min-width: 0; }
+  .cmd code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .cmd .what { color: var(--soft); font-size: 12px; white-space: nowrap; }
+  .copy { font: inherit; font-size: 12px; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+  .copy:hover { color: var(--fg); border-color: var(--line-strong); }
+  @media (max-width: 600px) { .cmd .what { display: none; } }
+
+
+  /* Waitlist */
+  .wl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; margin-top: 8px; }
+  .wl-form { display: grid; gap: 26px; }
+  .wl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .wl-q { display: grid; gap: 10px; }
+  .wl-q .label small { color: var(--soft); letter-spacing: 0.1em; margin-left: 6px; }
+  .wl-input, .wl-select { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 8px 0; width: 100%; border-radius: 0; }
+  .wl-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: right 6px top 55%, right 1px top 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .wl-select option { background: #111; }
+  .wl-input::placeholder { color: var(--soft); }
+  .wl-input:focus, .wl-select:focus { outline: none; border-bottom-color: rgb(var(--fgc)); }
+  .wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wl-chips .chip { font-size: 13.5px; padding: 7px 14px; color: #d8d8de; }
+  .chip .rank { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: rgb(var(--bgc)); color: rgb(var(--fgc)); font-size: 10.5px; margin-right: 7px; vertical-align: 1px; }
+  .wl-submit { font: inherit; font-size: 14px; justify-self: start; background: rgb(var(--fgc)); color: rgb(var(--bgc)); border: 0; border-radius: 999px; padding: 11px 26px; cursor: pointer; }
+  .wl-submit[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .wl-msg { font-size: 13.5px; color: var(--mute); min-height: 1.2em; margin: 0; }
+  .wl-msg.err { color: #ff8a8a; }
+  .wl-done { border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 10px; justify-items: start; }
+  .wl-done h3 { margin: 0; font-weight: 300; font-size: 26px; letter-spacing: -0.02em; }
+  .wl-done p { margin: 0; color: var(--mute); }
+  .wl-side p { color: var(--mute); margin: 0 0 14px; max-width: 46ch; }
+  .wl-gate { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 13.5px; color: var(--mute); }
+  @media (max-width: 900px) { .wl { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 560px) { .wl-row { grid-template-columns: 1fr; } }
+
+  /* Sign-ups (owner and editors only) */
+  #signups { display: none; }
+  .su-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .su-count { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+  .su-stats { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--mute); }
+  .su-stats b { color: var(--fg); font-weight: 400; }
+  .su-table-wrap { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+  table.su { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+  .su th { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); font-weight: 400; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .su td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: #d8d8de; }
+  .su tr:last-child td { border-bottom: 0; }
+  .su td.em { color: rgb(var(--fgc)); }
+  .su td.dt { color: var(--mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .su-del { font: inherit; font-size: 12px; color: var(--soft); background: none; border: 0; cursor: pointer; padding: 0; }
+  .su-del:hover { color: #ff8a8a; }
+  .su-empty { padding: 28px; color: var(--mute); font-size: 14px; }
+
+
+  footer { padding-block: 40px 56px; color: var(--soft); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .stop:hover strong { animation: none; } }
+  .film { margin-top: 28px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line, rgba(255,255,255,.12)); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.55); aspect-ratio: 16 / 9; }
+  .film video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+  /* Download */
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 500; color: rgb(var(--bgc)); background: rgb(var(--fgc)); border: 1px solid rgb(var(--fgc)); border-radius: 999px; padding: 12px 22px; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 4px rgb(var(--fgc) / 0.12); }
+  .btn.ghost { color: var(--fg); background: transparent; border-color: var(--line-strong); }
+  .btn small { font-weight: 400; opacity: .6; font-size: 12.5px; }
+  .hero .cta { pointer-events: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+  .hero .cta .meta { font-size: 12.5px; color: var(--soft); }
+  .hero .dl-sub { pointer-events: auto; margin: 10px 0 0; font-size: 12.5px; color: var(--soft); }
+  .hero .dl-sub a { color: var(--mute); text-decoration: underline; text-underline-offset: 2px; }
+  .hero .dl-sub a:hover { color: var(--fg); }
+  nav.links a.nav-dl { color: rgb(var(--bgc)); background: rgb(var(--fgc)); border-radius: 999px; padding: 3px 12px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 30px; }
+  /* "Your download has started": what to do next, shown after a download button is clicked. */
+  .dl-started { position: fixed; right: 22px; bottom: 22px; transform: translateY(20px); opacity: 0; z-index: 60; width: min(460px, calc(100vw - 32px)); background: var(--panel-solid, rgb(var(--bgc))); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 14px; box-shadow: 0 24px 60px rgb(0 0 0 / .45); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .dl-started.on { opacity: 1; transform: none; pointer-events: auto; }
+  @media (max-width: 560px) { .dl-started { right: 16px; bottom: 16px; } }
+  .dl-started h4 { margin: 0 0 6px; font-size: 15px; font-weight: 500; }
+  .dl-started ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: var(--mute); }
+  .dl-started ol b { color: var(--fg); font-weight: 500; }
+  .dl-started .row { display: flex; gap: 14px; margin-top: 10px; font-size: 12.5px; }
+  .dl-started .row a { color: var(--mute); text-decoration: underline; text-underline-offset: 2px; }
+  .dl-started .x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--mute); font-size: 18px; cursor: pointer; padding: 4px 6px; }
+  .dl-card { border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); }
+  .dl-card.mine { border-color: rgb(var(--fgc) / 0.45); box-shadow: 0 0 0 1px rgb(var(--fgc) / 0.15) inset; }
+  .dl-card h3 { margin: 0; font-size: 17px; font-weight: 400; }
+  .dl-card p { margin: 0; font-size: 13px; color: var(--mute); }
+  .dl-card .links { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .dl-card .links a { font-size: 13.5px; color: var(--fg); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; gap: 8px; }
+  .dl-card .links a:hover { background: rgb(var(--fgc) / 0.06); }
+  .dl-card .links a span { color: var(--soft); font-size: 12px; }
+  .steps { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 32px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .steps h3 { margin: 0 0 6px; font-size: 14px; font-weight: 400; }
+  .steps ol { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--mute); }
+  .steps code { font-family: var(--mono); font-size: 12px; background: var(--raised); padding: 1px 5px; border-radius: 4px; color: var(--fg); }
+  .version { margin-top: 14px; font-size: 12.5px; color: var(--soft); }
+  footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
+  footer a { color: var(--mute); text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+
+  html.light {
+    color-scheme: light;
+    --fgc: 17 17 20; --bgc: 255 255 255;
+    --panel: #f7f7f8; --raised: #ededf0; --mute: #62626b; --soft: #8c8c95;
+  }
+  .theme-toggle { margin-left: 4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+  .theme-toggle:hover { color: var(--fg); border-color: var(--line-strong); }
+  .theme-toggle .sun { display: none; }
+  html.light .theme-toggle .sun { display: block; }
+  html.light .theme-toggle .moon { display: none; }
+  @media (max-width: 720px) { .theme-toggle { margin-left: auto; } }
+</style>
+<link rel="stylesheet" href="why.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Orbital">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="2.6"/><circle cx="21" cy="12" r="1.1"/><circle cx="19.3" cy="16.8" r=".7" opacity=".7"/><circle cx="15.4" cy="20.3" r=".7" opacity=".5"/><circle cx="10.4" cy="20.9" r="1.1" opacity=".9"/><circle cx="5.6" cy="18.3" r=".7" opacity=".6"/><circle cx="3" cy="13.6" r=".7" opacity=".8"/><circle cx="3.6" cy="8.3" r="1.1" opacity=".5"/><circle cx="7" cy="4.4" r=".7" opacity=".9"/><circle cx="12" cy="3" r=".7" opacity=".6"/><circle cx="17" cy="4.4" r="1.1" opacity=".8"/><circle cx="20.3" cy="7.6" r=".7" opacity=".5"/></g></svg>
+      <span class="wordmark"><b>orb</b>ital</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#why">Why Orbital</a>
+      <a href="#tour">Tour</a>
+      <a href="#everyday">Features</a>
+      <a href="#business">For business</a>
+      <a href="#film">Watch</a>
+      <a href="#download" class="nav-dl">Download</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div id="core" role="img" aria-label="The Core: tens of thousands of particles forming a map of knowledge, coloured by topic"></div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <h1><span>Your</span><span>intelligence.</span><span>Compounding.</span></h1>
+      <p class="sub">Orbital remembers what matters, connects your ideas and researches with verified sources. Free, and your data stays on your computer.</p>
+      <div class="cta">
+          <a class="btn" id="dl-mac" data-asset="mac-arm" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-AppleChip.dmg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.31-.89-2.34-3.54zM14.2 6.09c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn ghost" id="dl-win" data-asset="win" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Windows.exe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.48 10.36 4.5v7.06H3V5.48zm0 13.04 7.36 1v-6.97H3v5.97zm8.17 1.1L21 21v-8.45h-9.83v7.07zm0-15.22v7.16H21V3l-9.83 1.4z"/></svg>
+            Download for Windows
+          </a>
+        </div>
+        <p class="dl-sub"><span id="dl-version-hero">Free</span> · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg" data-asset="mac-intel" id="dl-intel">Intel Mac?</a> · <a href="#download">Linux and all downloads</a></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#why" aria-label="Scroll down to Why Orbital"></a>
+</div>
+
+<section id="why" aria-labelledby="why-title">
+  <!-- 1. Opening -->
+  <div class="w-open">
+    <div class="wrap">
+      <h2 class="w-q rv" id="why-title"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="12" r="2.6"/><circle cx="21" cy="12" r="1.1"/><circle cx="10.4" cy="20.9" r="1.1" opacity=".9"/><circle cx="3.6" cy="8.3" r="1.1" opacity=".5"/><circle cx="17" cy="4.4" r="1.1" opacity=".8"/></g></svg><span data-w="q">Why Orbital?</span></h2>
+      <p class="w-display rv" style="--d:.08s" data-w="lead">Your knowledge was never meant to be scattered.</p>
+      <div class="w-grid">
+        <div class="w-open-rule rv" style="--d:.2s" aria-hidden="true"></div>
+        <div class="w-open-copy">
+          <p class="rv" style="--d:.16s" data-w="o1">We've built our digital lives across dozens of disconnected places. Notes in one application, documents in another, research buried in browser tabs, and ideas lost somewhere in conversations.</p>
+          <p class="rv" style="--d:.24s" data-w="o2">We collect more information than ever, yet so much of what we know remains disconnected.</p>
+          <p class="w-turn rv" style="--d:.32s" data-w="o3">Orbital was built to change that.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2–3. The problem, then the shift: the same eight sources, scattered and then connected -->
+  <div class="w-story" id="w-story">
+    <div class="w-stage wrap">
+      <div class="w-copy">
+        <div class="w-c w-cA">
+          <p class="w-kick" data-w="pk">The problem</p>
+          <h3 data-w="ph">Everything you know. Everywhere except together.</h3>
+          <ul class="w-sr" aria-label="Where information usually lives" data-w-aria="srcs">
+            <li data-w="s0">Conversations</li><li data-w="s1">Notes</li><li data-w="s2">Documents</li><li data-w="s3">Research</li>
+            <li data-w="s4">Projects</li><li data-w="s5">Memories</li><li data-w="s6">Ideas</li><li data-w="s7">Files</li>
+          </ul>
+          <p class="w-sr"><span data-w="y0">Searching for it again</span>, <span data-w="y1">The context is lost</span>, <span data-w="y2">Never connected</span>, <span data-w="y3">Starting over</span>.</p>
+        </div>
+        <div class="w-field w-field-a" aria-hidden="true"></div>
+        <div class="w-c w-cB">
+          <p class="w-kick" data-w="tk">The shift</p>
+          <h3 data-w="th">What if everything you knew could work together?</h3>
+          <p class="w-body" data-w="tp">Orbital brings your information into one interconnected environment. Your conversations, documents, memories, research, and projects become part of a knowledge system that grows with you.</p>
+        </div>
+      </div>
+      <div class="w-field w-field-b" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- 5. Four reasons -->
+  <div class="w-r w-r1">
+    <div class="wrap w-grid">
+      <div class="w-r-text">
+        <p class="w-kick rv"><span class="w-num">01</span><span data-w="r1k">Knowledge that connects</span></p>
+        <h3 class="rv" style="--d:.06s" data-w="r1h">Information becomes more valuable when it's connected.</h3>
+        <p class="w-body rv" style="--d:.12s" data-w="r1p">An idea from last month might be relevant to something you're researching today. A document might contain the missing context behind a conversation. Orbital helps identify and connect these relationships, turning isolated information into a more useful knowledge system.</p>
+        <ul class="w-specs rv" style="--d:.18s">
+          <li><span data-w="r1c0">Knowledge graph</span></li>
+          <li><span data-w="r1c1">Suggested connections</span></li>
+          <li><span data-w="r1c2">Concept relationships</span></li>
+          <li><span data-w="r1c3">Contradictions identified</span></li>
+          <li><span data-w="r1c4">Universal search</span></li>
+        </ul>
+      </div>
+      <div class="w-ill w-ill-graph" aria-hidden="true">
+        <svg viewBox="0 0 560 420">
+          <g class="edges">
+            <line class="e draw" x1="300" y1="92" x2="112" y2="118" style="--d:.1s"/>
+            <line class="e draw" x1="300" y1="92" x2="468" y2="128" style="--d:.2s"/>
+            <line class="e draw" x1="300" y1="92" x2="292" y2="232" style="--d:.3s"/>
+            <line class="e draw" x1="292" y1="232" x2="124" y2="318" style="--d:.4s"/>
+            <line class="e draw" x1="292" y1="232" x2="442" y2="306" style="--d:.5s"/>
+            <line class="e draw" x1="468" y1="128" x2="442" y2="306" style="--d:.6s"/>
+            <line class="e draw" x1="112" y1="118" x2="62" y2="64" style="--d:.7s"/>
+            <line class="e draw" x1="112" y1="118" x2="40" y2="170" style="--d:.75s"/>
+            <line class="e draw" x1="468" y1="128" x2="530" y2="62" style="--d:.8s"/>
+            <line class="e draw" x1="442" y1="306" x2="512" y2="372" style="--d:.85s"/>
+            <line class="e draw" x1="124" y1="318" x2="72" y2="388" style="--d:.9s"/>
+            <line class="e draw" x1="292" y1="232" x2="232" y2="164" style="--d:.95s"/>
+            <line class="e draw" x1="292" y1="232" x2="360" y2="178" style="--d:1s"/>
+            <line class="e draw" x1="124" y1="318" x2="228" y2="380" style="--d:1.05s"/>
+            <line class="e dash w-flow" x1="112" y1="118" x2="442" y2="306"/>
+          </g>
+          <g>
+            <circle cx="62" cy="64" r="2.4" fill="#ff5a1f" opacity=".7"/><circle cx="40" cy="170" r="2.4" fill="#ff5a1f" opacity=".6"/>
+            <circle cx="530" cy="62" r="2.4" fill="#ffd23a" opacity=".7"/><circle cx="512" cy="372" r="2.4" fill="#b02bff" opacity=".7"/>
+            <circle cx="72" cy="388" r="2.4" fill="#1fd0ff" opacity=".6"/><circle cx="232" cy="164" r="2.2" fill="#ff2bd6" opacity=".6"/>
+            <circle cx="360" cy="178" r="2.2" fill="#ff2bd6" opacity=".6"/><circle cx="228" cy="380" r="2.2" fill="#1fd0ff" opacity=".6"/>
+            <circle cx="112" cy="118" r="6" fill="#ff5a1f"/>
+            <circle cx="300" cy="92" r="5" fill="#2f7dff"/>
+            <circle cx="468" cy="128" r="5" fill="#ffd23a"/>
+            <circle cx="292" cy="232" r="5" fill="#ff2bd6"/>
+            <circle cx="124" cy="318" r="5" fill="#1fd0ff"/>
+            <circle cx="442" cy="306" r="6" fill="#b02bff"/>
+          </g>
+        </svg>
+        <span class="lb l fg" style="left:calc(20% + 12px);top:calc(28.1% - 24px)" data-w="g0">Idea · last month</span>
+        <span class="lb r fg" style="left:calc(78.9% - 12px);top:calc(72.9% + 10px)" data-w="g1">Research · today</span>
+        <span class="lb" style="left:53.6%;top:calc(21.9% - 26px)" data-w="g2">Document</span>
+        <span class="lb" style="left:52.1%;top:calc(55.2% + 12px)" data-w="g3">Memory</span>
+        <span class="lb" style="left:22.1%;top:calc(75.7% + 12px)" data-w="g4">Conversation</span>
+        <span class="lb" style="left:83.6%;top:calc(30.5% - 26px)" data-w="g5">Note</span>
+        <span class="lb fg w-sug" style="left:49%;top:calc(50% - 34px)" data-w="g6">Suggested connection</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-r w-r2">
+    <div class="wrap w-grid">
+      <div class="w-ill w-ill-lineage" aria-hidden="true">
+        <svg viewBox="0 0 560 440">
+          <line class="e draw" x1="280" y1="44" x2="280" y2="132" style="--d:.05s"/>
+          <line class="e draw" x1="280" y1="132" x2="140" y2="246" style="--d:.35s"/>
+          <line class="e draw" x1="280" y1="132" x2="280" y2="246" style="--d:.4s"/>
+          <line class="e draw" x1="280" y1="132" x2="420" y2="246" style="--d:.45s"/>
+          <line class="e draw" x1="140" y1="246" x2="86" y2="364" style="--d:.75s"/>
+          <line class="e draw" x1="140" y1="246" x2="184" y2="364" style="--d:.8s"/>
+          <line class="e draw" x1="280" y1="246" x2="252" y2="364" style="--d:.85s"/>
+          <line class="e draw" x1="280" y1="246" x2="320" y2="364" style="--d:.9s"/>
+          <line class="e draw" x1="420" y1="246" x2="392" y2="364" style="--d:.95s"/>
+          <line class="e draw" x1="420" y1="246" x2="476" y2="364" style="--d:1s"/>
+          <path class="e dash" d="M320 364 Q356 396 392 364" stroke="#ff1f2e" style="stroke:#ff1f2e;opacity:.8"/>
+          <circle cx="280" cy="44" r="4" fill="none" stroke="currentColor" stroke-width="1.2" style="color:var(--fg)"/>
+          <circle cx="280" cy="132" r="6" fill="#b02bff"/>
+          <circle cx="140" cy="246" r="4.5" fill="#1fd0ff"/><circle cx="280" cy="246" r="4.5" fill="#1fd0ff"/><circle cx="420" cy="246" r="4.5" fill="#1fd0ff"/>
+          <g fill="#ffd23a"><circle cx="86" cy="364" r="3.2"/><circle cx="184" cy="364" r="3.2"/><circle cx="252" cy="364" r="3.2"/><circle cx="320" cy="364" r="3.2"/><circle cx="392" cy="364" r="3.2"/><circle cx="476" cy="364" r="3.2"/></g>
+        </svg>
+        <span class="lb l" style="left:calc(50% + 14px);top:calc(10% - 8px)" data-w="l0">Your question</span>
+        <span class="lb l fg" style="left:calc(50% + 16px);top:calc(30% - 8px)" data-w="l1">Conclusion</span>
+        <span class="lb r" style="left:calc(25% - 14px);top:calc(55.9% - 8px)" data-w="l2">Finding</span>
+        <span class="lb" style="left:15.4%;top:calc(82.7% + 12px)" data-w="l3">Source</span>
+        <span class="lb" style="left:63.2%;top:calc(82.7% + 26px);color:#ff4a56" data-w="l4">Sources disagree</span>
+      </div>
+      <div class="w-r-text">
+        <p class="w-kick rv"><span class="w-num">02</span><span data-w="r2k">Research that goes deeper</span></p>
+        <h3 class="rv" style="--d:.06s" data-w="r2h">Don't just find information. Understand it.</h3>
+        <p class="w-body rv" style="--d:.12s" data-w="r2p">Research shouldn't end with a collection of links. Orbital helps you investigate questions, evaluate sources, identify disagreements, test hypotheses, and turn findings into knowledge you can build on.</p>
+        <ul class="w-specs two rv" style="--d:.18s">
+          <li><span data-w="r2c0">Deep Research</span></li>
+          <li><span data-w="r2c1">Cited sources</span></li>
+          <li><span data-w="r2c2">Source intelligence</span></li>
+          <li><span data-w="r2c3">Contradiction Lab</span></li>
+          <li><span data-w="r2c4">Hypotheses</span></li>
+          <li><span data-w="r2c5">Research lineage</span></li>
+          <li><span data-w="r2c6">Living research documents</span></li>
+        </ul>
+        <p class="w-note rv" style="--d:.24s" data-w="r2n">Conclusions trace back to the findings and sources behind them, so you can check them yourself.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-r w-r3">
+    <div class="wrap">
+      <div class="w-r3-head">
+        <p class="w-kick rv"><span class="w-num">03</span><span data-w="r3k">Your own knowledge. Your own environment.</span></p>
+        <h3 class="rv" style="--d:.06s" data-w="r3h">Your information should belong to you.</h3>
+        <p class="w-body rv" style="--d:.12s" data-w="r3p">Orbital takes a different approach to ownership and privacy. The desktop application is local-first, keeping your knowledge base on your own computer. You choose whether to connect AI through your own API key, and Orbital remains useful even without one.</p>
+      </div>
+      <div class="w-sheet rv" style="--d:.18s">
+        <div>
+          <h4><span data-w="dh">Desktop app</span> <small data-w="dhs">Mac · Windows · Linux</small></h4>
+          <dl>
+            <div><dt data-w="rw">Where it lives</dt><dd data-w="dw">In a private database on your own computer.</dd></div>
+            <div><dt data-w="ra">Account</dt><dd data-w="da">No Orbital account on our servers. The profile you create stays on your computer.</dd></div>
+            <div><dt data-w="ri">AI</dt><dd data-w="di">Optional. With your own Anthropic key, your question and the notes chosen as context go to Anthropic to write the answer. Without a key, nothing is sent to an AI provider.</dd></div>
+            <div><dt data-w="rn">Without AI</dt><dd data-w="dn">Still your knowledge base: notes, search, projects, reminders and more.</dd></div>
+          </dl>
+        </div>
+        <div class="hosted">
+          <h4><span data-w="hh">Hosted web or server</span> <small data-w="hhs">Optional</small></h4>
+          <dl>
+            <div><dt data-w="rw">Where it lives</dt><dd data-w="hw">In the database of the server it runs on.</dd></div>
+            <div><dt data-w="ra">Account</dt><dd data-w="ha">You sign in with an account on that server.</dd></div>
+            <div><dt data-w="ri">AI</dt><dd data-w="hi">Depends on how that server is set up.</dd></div>
+            <div><dt data-w="rr">Run by</dt><dd data-w="hr">Whoever hosts it: you, your team or a provider.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="w-foot rv"><span data-w="r3f">Web research, when you use it, sends your search terms to the sources it searches.</span> <a href="privacy.html" data-w="r3l">Read the privacy policy</a></p>
+    </div>
+  </div>
+
+  <div class="w-r w-r4">
+    <div class="wrap">
+      <div class="w-grid w-r4-head">
+        <div>
+          <p class="w-kick rv"><span class="w-num">04</span><span data-w="r4k">More than a place to store information</span></p>
+          <h3 class="rv" style="--d:.06s" data-w="r4h">From remembering to actually doing.</h3>
+        </div>
+        <p class="w-body rv" style="--d:.12s" data-w="r4p">Knowledge is only part of the equation. Orbital brings your information into your everyday workflow, helping you organize projects, manage reminders, focus, learn, collaborate, and turn ideas into action.</p>
+      </div>
+      <ul class="w-index">
+        <li class="rv" style="--c:#a6ff2e"><span class="w-num">01</span><div><b data-w="t0">Projects and tasks</b><p data-w="t0d">Goals, tasks, milestones and deadlines, with a brief of where things stand.</p></div></li>
+        <li class="rv" style="--c:#ff5a1f;--d:.05s"><span class="w-num">02</span><div><b data-w="t1">Reminders and notifications</b><p data-w="t1d">On any task, note or project, arriving as system notifications.</p></div></li>
+        <li class="rv" style="--c:#2cff7a;--d:.1s"><span class="w-num">03</span><div><b data-w="t2">Focus mode</b><p data-w="t2d">One objective, a timer and only the tasks that serve it.</p></div></li>
+        <li class="rv" style="--c:#b02bff"><span class="w-num">04</span><div><b data-w="t3">Learning mode</b><p data-w="t3d">Learn a topic starting from what you already know.</p></div></li>
+        <li class="rv" style="--c:#ff2bd6;--d:.05s"><span class="w-num">05</span><div><b data-w="t4">Voice conversations</b><p data-w="t4d">Talk to Orbital and hear it answer.</p></div></li>
+        <li class="rv" style="--c:#2f7dff;--d:.1s"><span class="w-num">06</span><div><b data-w="t5">Papers</b><p data-w="t5d">A full document editor, with your knowledge at hand.</p></div></li>
+        <li class="rv" style="--c:#ffd23a"><span class="w-num">07</span><div><b data-w="t6">Dashboards</b><p data-w="t6d">Arrange widgets into a view of your day and your work.</p></div></li>
+        <li class="rv" style="--c:#1fd0ff;--d:.05s"><span class="w-num">08</span><div><b data-w="t7">Team workspaces</b><p data-w="t7d">Shared knowledge and projects with roles. Each person's conversations stay private.</p></div></li>
+        <li class="rv" style="--c:#ff1f2e;--d:.1s"><span class="w-num">09</span><div><b data-w="t8">Automations and integrations</b><p data-w="t8d">Briefings, monitors and webhooks into the tools your team uses.</p></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. The Core -->
+  <div class="w-core" id="w-core-block">
+    <div id="w-core" role="img" aria-label="The Core: particles that gather from a knowledge map into an orb" data-w-aria="coreAlt"></div>
+    <div class="w-core-copy">
+      <div class="wrap">
+        <p class="w-kick rv" data-w="ck">The Core</p>
+        <h3 class="rv" style="--d:.06s" data-w="ch">Everything comes together at the Core.</h3>
+        <p class="w-body rv" style="--d:.12s" data-w="cp">At the center of Orbital is a living representation of your knowledge. As you think, research, learn, and connect ideas, the Core reflects the activity happening throughout your environment.</p>
+      </div>
+    </div>
+    <div class="w-core-bar">
+      <div class="wrap">
+        <ul class="w-states" aria-label="Show a state of the Core" data-w-aria="statesAlt">
+          <li><button type="button" data-state="thinking" aria-pressed="false" data-w="st0">Thinking</button></li>
+          <li><button type="button" data-state="researching" aria-pressed="false" data-w="st1">Researching</button></li>
+          <li><button type="button" data-state="learning" aria-pressed="false" data-w="st2">Learning</button></li>
+          <li><button type="button" data-state="connecting" aria-pressed="false" data-w="st3">Connecting</button></li>
+          <li><button type="button" data-state="voice" aria-pressed="false" data-w="st4">Voice</button></li>
+        </ul>
+        <p class="w-core-cap" data-w="cc">The real Core, running live in your browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Compounding -->
+  <div class="w-comp">
+    <div class="wrap">
+      <div class="w-grid w-comp-head">
+        <h3 class="rv" data-w="mh">The more you know, the more you can build.</h3>
+        <div class="w-comp-p">
+          <p class="rv" style="--d:.08s" data-w="mp1">Every conversation, discovery, document, and idea adds another piece to your knowledge. Over time, those pieces become connected. Context accumulates. Previous work becomes useful again. New ideas have something to build upon.</p>
+          <p class="rv" style="--d:.14s" data-w="mp2">Instead of constantly starting over, you're continuously building on everything you've learned.</p>
+        </div>
+      </div>
+      <ol class="w-frames" id="w-frames" aria-label="A knowledge system growing over time" data-w-aria="framesAlt">
+        <li><div class="w-fr" data-n="4" data-k="0"></div><div class="cap"><b data-w="f0">Day one</b><span data-w="f0s">A few pieces</span></div></li>
+        <li><div class="w-fr" data-n="14" data-k="1"></div><div class="cap"><b data-w="f1">A month in</b><span data-w="f1s">First links</span></div></li>
+        <li><div class="w-fr" data-n="34" data-k="2"></div><div class="cap"><b data-w="f2">Six months</b><span data-w="f2s">Context builds</span></div></li>
+        <li><div class="w-fr" data-n="70" data-k="3"></div><div class="cap"><b data-w="f3">A year</b><span data-w="f3s">One system</span></div></li>
+      </ol>
+      <p class="w-tagline rv"><span data-w="tg0">Your intelligence.</span><b data-w="tg1" style="font-weight:inherit">Compounding.</b></p>
+    </div>
+  </div>
+
+  <!-- 8. Final message -->
+  <div class="w-final">
+    <div class="wrap">
+      <p class="w-display rv"><span data-w="fh0">Stop starting from zero.</span><span data-w="fh1">Start building on everything.</span></p>
+      <div class="w-grid">
+        <p class="w-body rv" style="--d:.1s" data-w="fp">Your ideas, knowledge, research, and work deserve more than disconnected places to live. Give everything a place to come together with Orbital.</p>
+        <div class="w-cta rv" style="--d:.16s">
+          <a class="btn" href="#download" data-w="b0">Download Orbital</a>
+          <a class="btn ghost" href="#tour" data-w="b1">Take the tour</a>
+          <span class="meta" data-w="bm">Free for Mac, Windows and Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="label">The interface</div>
+    <h2>A tour of Orbital</h2>
+    <p class="lede">Each screen is a capture of the running app with real data from a test account. Pick a screen to see it.</p>
+    <div class="tour">
+      <div class="groups" role="tablist" aria-label="Screens" id="stops"></div>
+      <div class="viewer">
+        <div class="frame"><img id="shot" alt="" src="shots/chat-home.jpg"></div>
+        <p class="caption" id="caption"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="everyday">
+  <div class="wrap">
+    <div class="label">Everyday tools</div>
+    <h2>Built for the way you actually work</h2>
+    <p class="lede">Eight tools on top of the five engines. Each runs on Orbital's own server and data.</p>
+    <div class="cols">
+      <div><h3><span class="dot" style="background:#ff2bd6"></span>Voice intelligence</h3><p>Talk to Orbital and hear it answer, or dictate into chat. Save any conversation to memory: it becomes a searchable note, and the facts you stated become memories.</p></div>
+      <div><h3><span class="dot" style="background:#1fd0ff"></span>Universal search</h3><p>One box for every conversation, note, file, web clip and research report. Matches words inside the content, highlights them, and filters by type.</p></div>
+      <div><h3><span class="dot" style="background:#ffd23a"></span>File intelligence</h3><p>PDFs (scanned ones too), Word, Excel, PowerPoint and images. Tables stay tables, slides keep their notes, and images are read and described.</p></div>
+      <div><h3><span class="dot" style="background:#a6ff2e"></span>Project tracking</h3><p>Goals, deadlines, due dates, milestones and progress at a glance, with overdue work flagged in your own time zone.</p></div>
+      <div><h3><span class="dot" style="background:#ff5a1f"></span>Smart reminders</h3><p>Reminders on any task, note or project, plus nudges Orbital works out from your real data: overdue tasks, slipping deadlines, stalled projects and ideas you haven't returned to.</p></div>
+      <div><h3><span class="dot" style="background:#2f7dff"></span>Web clipper</h3><p>Save any article from a link or a bookmarklet. Orbital keeps the story, drops the menus and ads, and links it into your knowledge.</p></div>
+      <div><h3><span class="dot" style="background:#b02bff"></span>Learning mode</h3><p>Teaches a topic starting from what you already know, ends with a learning path and questions to check your understanding, and notes the gaps it finds.</p></div>
+      <div><h3><span class="dot" style="background:#2cff7a"></span>Focus mode</h3><p>One objective, a timer, the tasks that serve it and a scratchpad saved to your notes. Navigation and notifications step back until you're done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wrap">
+    <div class="label">Orbital for business</div>
+    <h2>A shared brain that does work on a schedule</h2>
+    <p class="lede">A business workspace shares knowledge, research and projects across a team, then puts them to work. People approve anything that leaves the system.</p>
+    <div class="cols">
+      <div><h3><span class="dot" style="background:#ff1f2e"></span>Briefings</h3><p>Every morning or week: what changed, what's due, open questions, approvals waiting. Delivered to the team channel if you allow it.</p></div>
+      <div><h3><span class="dot" style="background:#1fd0ff"></span>Monitors</h3><p>Recurring research on markets and competitors, with every citation and statistic checked against the source text.</p></div>
+      <div><h3><span class="dot" style="background:#b02bff"></span>Operations agent</h3><p>Works toward a goal you set: proposes tasks in the right project, notes, research and team messages. Internal work can run on its own.</p></div>
+      <div><h3><span class="dot" style="background:#ffd23a"></span>Approvals and audit</h3><p>Messages wait for an admin, who can edit them first. Every decision is logged with who made it.</p></div>
+      <div><h3><span class="dot" style="background:#a6ff2e"></span>Connectors and API</h3><p>Signed webhooks into Slack, Teams, Zapier, Make or n8n. An API lets a CRM or help desk add knowledge and ask grounded questions.</p></div>
+      <div><h3><span class="dot" style="background:#ff2bd6"></span>Roles</h3><p>Owner, admin, member and viewer. Knowledge is shared; each person's conversations stay private.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="label">Download</div>
+    <h2>Get Orbital. It's free.</h2>
+    <p class="lede">Everything you write and save stays in Orbital's own private database on your computer. AI is optional: Orbital works as your knowledge base without it, and you can add your own AI key in Settings any time.</p>
+    <div class="dl-grid">
+      <div class="dl-card" data-os="mac">
+        <h3>Mac</h3>
+        <p>macOS 11 or newer. Not sure which chip? Apple menu → About This Mac.</p>
+        <div class="links">
+          <a data-asset="mac-arm" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-AppleChip.dmg">Apple chip (M1–M4) <span>.dmg</span></a>
+          <a data-asset="mac-intel" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg">Intel <span>.dmg</span></a>
+        </div>
+      </div>
+      <div class="dl-card" data-os="windows">
+        <h3>Windows</h3>
+        <p>Windows 10 or 11, 64-bit.</p>
+        <div class="links">
+          <a data-asset="win" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Windows.exe">Installer <span>.exe</span></a>
+        </div>
+      </div>
+      <div class="dl-card" data-os="linux">
+        <h3>Linux</h3>
+        <p>Ubuntu, Debian, Fedora and most others.</p>
+        <div class="links">
+          <a data-asset="appimage" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Linux.AppImage">AppImage <span>any distribution</span></a>
+          <a data-asset="deb" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Linux.deb">.deb <span>Ubuntu, Debian</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="cmds" id="mac-cmd">
+      <p style="margin:0;font-size:13.5px;color:var(--mute)"><b style="color:var(--fg);font-weight:500">Easiest on a Mac:</b> open Terminal (press ⌘ Space, type “Terminal”), paste this and press Return. It installs the right version for your Mac and opens Orbital with no security warning.</p>
+      <div class="cmd"><code id="mac-cmd-text">curl -fsSL https://orbitalai.us/install.sh | bash</code><button class="copy" type="button" data-copy="mac-cmd-text">Copy</button></div>
+      <p style="margin:0;font-size:12px;color:var(--soft)">Run it again any time to update. <a href="install.sh" style="color:inherit">Read the script</a> first if you like: it's short.</p>
+    </div>
+    <p class="version" id="dl-version">Latest version · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest">all downloads and release notes</a></p>
+    <div class="steps" id="first-launch">
+      <div>
+        <h3>Opening it on a Mac the first time</h3>
+        <ol>
+          <li>Or skip these steps: use the Terminal command above.</li>
+          <li>Open the .dmg and drag Orbital into Applications.</li>
+          <li>Open Orbital. macOS says it can't verify the developer: click <b>Done</b>.</li>
+          <li>Apple menu → System Settings → Privacy &amp; Security → scroll down → <b>Open Anyway</b>.</li>
+          <li>If it says the app is damaged, run <code>xattr -cr /Applications/Orbital.app</code> in Terminal.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Opening it on Windows the first time</h3>
+        <ol>
+          <li>Run the installer.</li>
+          <li>If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b>.</li>
+          <li>Follow the installer, then open Orbital from the Start menu.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Why the warning?</h3>
+        <ol style="list-style:none;padding:0">
+          <li>Orbital is new and independent, and isn't yet signed with Apple's or Microsoft's paid certificates. That's what the one-time warning is about. Your data never leaves your computer unless you add an AI key.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap">
+    <div class="label">Watch</div>
+    <h2>Orbital in 85 seconds</h2>
+    <p class="lede">What Orbital is and what it does, in real footage from the product: the Core, answers grounded in what you know, cited research and more.</p>
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="media/orbital-intro-poster.jpg" aria-label="Orbital introduction film">
+        <source src="media/orbital-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Orbital&nbsp;&middot; Your intelligence. Compounding.</span>
+    <span><a href="#download">Download</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="privacy.html">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="terms.html">Terms</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/releases">Release notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/issues">Contact</a></span>
+  </div>
+</footer>
+<div class="dl-started" id="dl-started" role="status" aria-live="polite">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h4>Your download has started</h4>
+  <ol id="dl-started-steps"></ol>
+  <div class="row"><a id="dl-again" href="#">Didn't start? Try again</a><a href="#first-launch">Full instructions</a></div>
+</div>
+
+<script src="neural-core.js"></script>
+<script src="why.js" defer></script>
+<script>
+  // Live Core
+  const core = window.OrbitalCore && window.OrbitalCore.mountNeuralCore(document.getElementById("core"), { hold: "graph", shiftX: 0.24, zoom: 1.2, tilt: -0.18, lines: 0.45 });
+  // The header is see-through over the hero and solid once you scroll past it.
+  const header = document.querySelector("header.top");
+  new IntersectionObserver(([e]) => header.classList.toggle("over-hero", e.intersectionRatio > 0.9), { threshold: [0, 0.9, 1] }).observe(document.getElementById("top"));
+
+  // Light / dark
+  const applyTheme = (light) => {
+    document.documentElement.classList.toggle("light", light);
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#ffffff" : "#000000");
+    core && core.setTheme && core.setTheme(light);
+  };
+  applyTheme(document.documentElement.classList.contains("light"));
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const light = !document.documentElement.classList.contains("light");
+    try { localStorage.setItem("orbital.site.theme", light ? "light" : "dark"); } catch (e) {}
+    applyTheme(light);
+  });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+    let saved = null; try { saved = localStorage.getItem("orbital.site.theme"); } catch (_) {}
+    if (!saved) applyTheme(e.matches);
+  });
+
+  // Tour
+  const STOPS = [
+    { group: "Personal", items: [
+      ["chat-home", "Home", "The Core greets you, with shortcuts into active projects.", "<b>Home.</b> Five AI modes (Standard, Deep Research, Deep Thinking, Opportunity, Learning) each run a different workflow. Shortcuts come from your real projects and open questions."],
+      ["chat-answer", "A grounded answer", "What informed each answer, shown alongside it.", "<b>Grounded answers.</b> Orbital retrieves the memories, notes and documents that matter and cites them inline. The context panel shows exactly what it used. This capture ran without an AI key, so it lists your knowledge instead of writing an answer."],
+      ["core", "Core and activity", "Live counts of how your knowledge is growing.", "<b>Neural activity.</b> Separates sheer volume from meaningful growth: verified findings, confirmed connections, helpful retrievals and resolved questions. Plus a 12-week timeline and maintenance for duplicates and contradictions."],
+      ["memory", "Memory", "Everything Orbital remembers, and why.", "<b>Memory.</b> Each memory shows where it came from and why it was kept. Edit, archive or delete anything; corrections take priority in future answers."],
+      ["connections", "Connections", "Your knowledge as a graph.", "<b>Connections.</b> Notes, memories, research and projects become nodes. Suggested relationships stay dashed until you confirm them."],
+      ["project", "Projects", "Goals, tasks and a brief to pick up where you left off.", "<b>Projects.</b> Tasks, milestones, linked research and conversations, and a brief built from the project's real state."],
+      ["palette", "Command palette", "Search everything and act from the keyboard.", "<b>Command palette.</b> Ctrl K or ⌘K searches knowledge, projects and conversations, starts research and creates notes."],
+    ]},
+    { group: "Business", items: [
+      ["operations", "Automations", "Briefings, monitors and an operations agent.", "<b>Automations.</b> Scheduled in the business's own time zone. Each shows where it delivers and whether it needs approval."],
+      ["approvals", "Approvals", "Nothing leaves without a person deciding.", "<b>Approvals.</b> Proposed actions wait here; admins can edit a message before sending. The history records every decision."],
+      ["team", "Team", "Members, roles and invite links.", "<b>Team.</b> Invite by link with a role. Owners, admins, members and viewers each see the controls they're allowed to use."],
+      ["api", "API and integrations", "Connect a CRM, help desk or automation tool.", "<b>API.</b> Workspace tokens with scopes for adding knowledge and asking questions, with copy-ready examples."],
+    ]},
+    { group: "Desktop", items: [
+      ["desktop", "Desktop app", "The packaged app running on Linux.", "<b>Desktop app.</b> The same interface in a native window, with its own server and database on your computer."],
+    ]},
+  ];
+  const STOP_COLORS = ["#ff2bd6", "#1fd0ff", "#ffd23a", "#2cff7a", "#b02bff", "#ff5a1f", "#a6ff2e", "#2f7dff", "#ff9a1a", "#ff1f2e", "#7a2cff"];
+  const stopsEl = document.getElementById("stops"), shot = document.getElementById("shot"), cap = document.getElementById("caption");
+  const buttons = [];
+  STOPS.forEach((g) => {
+    const lab = document.createElement("div"); lab.className = "label group-label"; lab.textContent = g.group; stopsEl.appendChild(lab);
+    const ul = document.createElement("ul"); ul.className = "stops"; ul.setAttribute("role", "presentation");
+    g.items.forEach(([id, title, sub, caption]) => {
+      const li = document.createElement("li"); li.setAttribute("role", "presentation");
+      const b = document.createElement("button"); b.className = "stop"; b.type = "button"; b.setAttribute("role", "tab");
+      b.style.setProperty("--c", STOP_COLORS[buttons.length % STOP_COLORS.length]);
+      b.innerHTML = `<strong>${title}</strong><span>${sub}</span>`;
+      b.addEventListener("click", () => select(id, title, caption, b));
+      li.appendChild(b); ul.appendChild(li); buttons.push(b);
+      new Image().src = `shots/${id}.jpg`;
+    });
+    stopsEl.appendChild(ul);
+  });
+  function select(id, title, caption, btn) {
+    shot.src = `shots/${id}.jpg`; shot.alt = `Orbital: ${title}`; cap.innerHTML = caption;
+    buttons.forEach((x) => x.setAttribute("aria-selected", String(x === btn)));
+  }
+  const first = STOPS[0].items[0];
+  select(first[0], first[1], first[3], buttons[0]);
+
+  // Copy buttons
+  document.querySelectorAll(".cmd").forEach((row) => {
+    const btn = row.querySelector(".copy"), code = row.querySelector("code");
+    btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(code.textContent).then(() => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1400); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+  });
+
+
+  // Macs: Apple chip or Intel? Chrome and Edge say; Safari and Firefox don't, and most Macs today have an
+  // Apple chip, so that's the default (with "Intel Mac?" one click away).
+  (function () {
+    const macBtn = document.getElementById("dl-mac");
+    const useIntel = () => {
+      macBtn.dataset.asset = "mac-intel";
+      macBtn.href = document.querySelector('[data-asset="mac-intel"]:not(#dl-mac)').href;
+      const intel = document.getElementById("dl-intel");
+      intel.textContent = "Apple chip Mac?"; intel.dataset.asset = "mac-arm"; intel.href = document.querySelector('.dl-card [data-asset="mac-arm"]').href;
+    };
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      if (ext && /Intel/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) && /Mac/.test(navigator.platform)) useIntel();
+    } catch (e) { /* no WebGL */ }
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues && /Mac/.test(navigator.platform)) {
+      navigator.userAgentData.getHighEntropyValues(["architecture"]).then((v) => { if (v.architecture === "x86" && macBtn.dataset.asset !== "mac-intel") useIntel(); }).catch(() => {});
+    }
+  })();
+
+  // After a click the download starts in place (the file comes straight from the release, no page in
+  // between); this box says what to do next.
+  (function () {
+    const box = document.getElementById("dl-started"), steps = document.getElementById("dl-started-steps"), again = document.getElementById("dl-again");
+    const STEPS = {
+      mac: ["Open <b>Orbital…dmg</b> from your Downloads.", "Drag <b>Orbital</b> into <b>Applications</b>, then open it.", "If macOS can't verify it: System Settings → Privacy &amp; Security → <b>Open Anyway</b>."],
+      win: ["Open <b>Orbital-Windows.exe</b> from your Downloads.", "If you see \"Windows protected your PC\": <b>More info</b> → <b>Run anyway</b>.", "Follow the installer, then open Orbital from the Start menu."],
+      linux: ["AppImage: make it executable (right-click → Properties → Allow executing), then open it.", ".deb: open it with Software Install, or run <b>sudo apt install ./Orbital-Linux.deb</b>."],
+    };
+    let timer;
+    document.querySelectorAll("a[data-asset]").forEach((a) => a.addEventListener("click", () => {
+      const k = a.dataset.asset, os = k.startsWith("mac") ? "mac" : k === "win" ? "win" : "linux";
+      steps.innerHTML = STEPS[os].map((s) => `<li>${s}</li>`).join("");
+      again.href = a.href;
+      box.classList.add("on");
+      clearTimeout(timer); timer = setTimeout(() => box.classList.remove("on"), 30000);
+    }));
+    box.querySelector(".x").addEventListener("click", () => box.classList.remove("on"));
+    box.querySelector('a[href="#first-launch"]').addEventListener("click", () => box.classList.remove("on"));
+  })();
+
+  // Downloads: always the newest release, picked for the visitor's computer.
+  (function () {
+    const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const os = /Mac|iPhone|iPad/.test(plat + ua) ? "mac" : /Win/.test(plat + ua) ? "windows" : /Linux|X11/.test(plat + ua) && !/Android/.test(ua) ? "linux" : null;
+    const card = os && document.querySelector(`.dl-card[data-os="${os}"]`);
+    if (card) { card.classList.add("mine"); card.parentNode.prepend(card); }
+    // The visitor's own system gets the filled button.
+    if (os === "windows") { document.getElementById("dl-win").classList.remove("ghost"); document.getElementById("dl-mac").classList.add("ghost"); document.getElementById("dl-win").after(document.getElementById("dl-mac")); }
+    const PICK = {
+      "mac-arm": (n) => /arm64\.dmg$/.test(n),
+      "mac-intel": (n) => /\.dmg$/.test(n) && !/arm64/.test(n),
+      "win": (n) => /\.exe$/.test(n),
+      "appimage": (n) => /\.AppImage$/.test(n),
+      "deb": (n) => /\.deb$/.test(n),
+    };
+    fetch("https://api.github.com/repos/zaybaker132-spec/orbital/releases/latest", { headers: { accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.assets) return;
+        const url = {};
+        for (const [key, test] of Object.entries(PICK)) {
+          const a = rel.assets.find((x) => test(x.name));
+          if (a) url[key] = a.browser_download_url;
+        }
+        document.querySelectorAll("[data-asset]").forEach((el) => { if (url[el.dataset.asset]) el.href = url[el.dataset.asset]; });
+        const v = String(rel.tag_name || "").replace(/^v\.?/, "");
+        if (v) document.getElementById("dl-version").firstChild.textContent = `Version ${v} · `;
+        // On Windows and Linux the hero button downloads directly; Macs pick their chip below.
+        if (v) document.getElementById("dl-version-hero").textContent = `Free · version ${v}`;
+      })
+      .catch(() => { /* the fixed latest links still work */ });
+  })();
+</script>
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById(b.getAttribute("data-copy")).textContent;
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    });
+  });
+</script>
+</body>
+</html>

@@ -69,13 +69,13 @@ waitlistPublic.post("/waitlist", rateLimit({ windowMs: 60 * 60_000, max: 8, key:
     if (!base) confirmation = "not_configured";
     else {
       const sent = await sendEmail("waitlist_confirm", e.email, {
-        subject: "Confirm your spot on the Orbital waitlist",
+        subject: "You're on the Orbital beta list: confirm your email",
         unsubscribeUrl: `${base}/api/public/waitlist/unsubscribe?token=${row.token}`,
         ...layout({
-          heading: "Confirm your spot",
-          paragraphs: ["Thanks for joining the Orbital waitlist. Confirm this is your address so we can let you know when your access is ready."],
+          heading: "Thanks for signing up for the Orbital beta",
+          paragraphs: ["You're on the list for the Orbital beta. Orbital is opening to a first group of people, and we'll email you here when your place is ready.", "Please confirm this is your address so we know the sign-up was yours."],
           button: { label: "Confirm my email", url: `${base}/api/public/waitlist/confirm?token=${row.token}` },
-          footer: `You're getting this because this address joined the waitlist. Not you, or changed your mind? Unsubscribe: ${base}/api/public/waitlist/unsubscribe?token=${row.token}`,
+          footer: `You're getting this because this address signed up for the Orbital beta. Not you, or changed your mind? Unsubscribe: ${base}/api/public/waitlist/unsubscribe?token=${row.token}`,
         }),
       });
       confirmation = sent.status === "sent" ? "sent" : sent.status === "skipped" ? "not_configured" : "failed";
@@ -92,8 +92,8 @@ waitlistPublic.get("/waitlist/confirm", rateLimit({ windowMs: 60 * 60_000, max: 
   const token = tokenParam(req.query.token);
   const r = token ? await db().query("UPDATE waitlist SET confirmed_at = COALESCE(confirmed_at, now()), updated_at=now() WHERE token=$1 RETURNING id", [token]) : { rows: [] };
   res.setHeader("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'");
-  if (!r.rows.length) return res.status(404).type("html").send(page("Link not recognised", "This confirmation link isn't valid any more. Join the waitlist again to get a new one."));
-  res.type("html").send(page("You're confirmed", "Your spot on the Orbital waitlist is confirmed. We'll email you when your access is ready."));
+  if (!r.rows.length) return res.status(404).type("html").send(page("Link not recognised", "This confirmation link isn't valid any more. Sign up again to get a new one."));
+  res.type("html").send(page("You're confirmed", "Your place on the Orbital beta list is confirmed. We'll email you when your access is ready."));
 }));
 
 /** Unsubscribe: the link in every email (GET), and mail apps' one-click unsubscribe (POST, RFC 8058). */
@@ -103,7 +103,7 @@ const unsubscribe = ah(async (req, res) => {
   if (req.method === "POST") return res.status(r.rows.length ? 200 : 404).json({ ok: r.rows.length > 0 });
   res.setHeader("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'");
   if (!r.rows.length) return res.status(404).type("html").send(page("Link not recognised", "This unsubscribe link isn't valid."));
-  res.type("html").send(page("You're unsubscribed", "We won't email you about the Orbital waitlist again."));
+  res.type("html").send(page("You're unsubscribed", "We won't email you about the Orbital beta again."));
 });
 waitlistPublic.get("/waitlist/unsubscribe", rateLimit({ windowMs: 60 * 60_000, max: 60, key: "ip", name: "waitlist-link" }), unsubscribe);
 waitlistPublic.post("/waitlist/unsubscribe", rateLimit({ windowMs: 60 * 60_000, max: 60, key: "ip", name: "waitlist-link" }), unsubscribe);
@@ -148,13 +148,13 @@ waitlistAdmin.post("/admin/waitlist/:id/admit", ah(async (req, res) => {
     else if (!base) email = "not_configured";
     else {
       const sent = await sendEmail("waitlist_admitted", w.email, {
-        subject: "You're in: your Orbital access is ready",
+        subject: "You're in: your Orbital beta access is ready",
         unsubscribeUrl: w.token ? `${base}/api/public/waitlist/unsubscribe?token=${w.token}` : undefined,
         ...layout({
           heading: "Your Orbital is ready",
-          paragraphs: ["Good news: you're off the waitlist. Create your account with this email address to start."],
+          paragraphs: ["Good news: your place in the Orbital beta is ready. Create your account with this email address to start."],
           button: { label: "Create my account", url: `${base}/login` },
-          footer: "You're getting this because you joined the Orbital waitlist.",
+          footer: "You're getting this because you signed up for the Orbital beta.",
         }),
       });
       email = sent.status === "sent" ? "sent" : sent.status === "skipped" ? "not_configured" : "failed";

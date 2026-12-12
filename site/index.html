@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orbital: your intelligence, compounding. Free for Mac, Windows and Linux</title>
-<meta name="description" content="Orbital is a free desktop app that remembers what matters, connects your ideas, writes documents with you and researches with cited sources. Your data stays on your computer. Download for Mac, Windows and Linux.">
+<title>Orbital: your intelligence, compounding. Join the beta</title>
+<meta name="description" content="Orbital is a free desktop app that remembers what matters, connects your ideas, writes documents with you and researches with cited sources. Your data stays on your computer. Join the beta for Mac, Windows and Linux.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://orbitalai.us/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://orbitalai.us/media/orbital-intro-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbital","applicationCategory":"ProductivityApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A desktop app that remembers what matters, connects your ideas and researches with cited sources. Your data stays on your computer.","url":"https://orbitalai.us/","downloadUrl":"https://github.com/zaybaker132-spec/orbital/releases/latest","image":"https://orbitalai.us/media/orbital-intro-poster.jpg"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbital","applicationCategory":"ProductivityApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A desktop app that remembers what matters, connects your ideas and researches with cited sources. Your data stays on your computer.","url":"https://orbitalai.us/","image":"https://orbitalai.us/media/orbital-intro-poster.jpg"}
 </script>
 <script>
   // Theme before first paint: the visitor's choice, or their computer's setting.
@@ -71,7 +71,7 @@
   #core canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
   #core.no-webgl::after { content: "Your browser doesn't support WebGL, so the live Core can't run here. The screenshots below show it."; position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
   .hero-copy { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
-  .hero-copy .wrap { padding-block: 0 clamp(36px, 7vh, 72px); }
+  .hero-copy .wrap { max-width: 1360px; padding-block: 0 clamp(36px, 7vh, 72px); }
   .hero h1 { margin: 0; font-family: "Outfit", var(--sans); font-weight: 700; font-size: clamp(44px, 6.6vw, 104px); line-height: 0.92; letter-spacing: -0.045em; color: var(--fg); }
   .hero h1 span { display: block; }
   .hero .sub { margin: clamp(18px, 3vh, 28px) 0 0; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--mute); }
@@ -129,16 +129,6 @@
   .note h3 { margin: 0 0 4px; font-size: 14px; font-weight: 400; }
   .note p { margin: 0; font-size: 13.5px; color: var(--mute); }
 
-  /* Commands */
-  .cmds { display: grid; gap: 10px; margin-top: 28px; max-width: 760px; }
-  .cmd { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 10px 10px 10px 16px; min-width: 0; }
-  .cmd code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 13px; overflow-x: auto; white-space: nowrap; }
-  .cmd .what { color: var(--soft); font-size: 12px; white-space: nowrap; }
-  .copy { font: inherit; font-size: 12px; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
-  .copy:hover { color: var(--fg); border-color: var(--line-strong); }
-  @media (max-width: 600px) { .cmd .what { display: none; } }
-
-
   /* Waitlist */
   .wl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; margin-top: 8px; }
   .wl-form { display: grid; gap: 26px; }
@@ -147,8 +137,7 @@
   .wl-q .label small { color: var(--soft); letter-spacing: 0.1em; margin-left: 6px; }
   .wl-input, .wl-select { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 8px 0; width: 100%; border-radius: 0; }
   .wl-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: right 6px top 55%, right 1px top 55%; background-size: 5px 5px; background-repeat: no-repeat; }
-  .wl-select option { background: #111; }
-  .wl-input::placeholder { color: var(--soft); }
+    .wl-input::placeholder { color: var(--soft); }
   .wl-input:focus, .wl-select:focus { outline: none; border-bottom-color: rgb(var(--fgc)); }
   .wl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .wl-chips .chip { font-size: 13.5px; padding: 7px 14px; color: #d8d8de; }
@@ -162,6 +151,19 @@
   .wl-done p { margin: 0; color: var(--mute); }
   .wl-side p { color: var(--mute); margin: 0 0 14px; max-width: 46ch; }
   .wl-gate { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 13.5px; color: var(--mute); }
+  .chip { font: inherit; font-size: 12.5px; color: var(--mute); background: rgb(var(--fgc) / 0.03); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+  .chip:hover { color: var(--fg); border-color: var(--line-strong); }
+  .wl-chips .chip { color: var(--fg); }
+  .chip[aria-pressed="true"] { background: rgb(var(--fgc)); color: rgb(var(--bgc)); border-color: rgb(var(--fgc)); }
+  .wl-select option { background: rgb(var(--bgc)); color: rgb(var(--fgc)); }
+  .wl-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--mute); cursor: pointer; }
+  .wl-check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: rgb(var(--fgc)); flex: none; }
+  .wl-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .wl-fine { margin: -12px 0 0; font-size: 12.5px; color: var(--soft); }
+  .wl-fine a { color: inherit; }
+  .wl-done:focus { outline: none; }
+  .wl-form[hidden], .wl-done[hidden] { display: none; }
+  .wl-chips { align-items: flex-start; align-content: flex-start; }
   @media (max-width: 900px) { .wl { grid-template-columns: 1fr; gap: 28px; } }
   @media (max-width: 560px) { .wl-row { grid-template-columns: 1fr; } }
 
@@ -199,30 +201,6 @@
   .hero .dl-sub a { color: var(--mute); text-decoration: underline; text-underline-offset: 2px; }
   .hero .dl-sub a:hover { color: var(--fg); }
   nav.links a.nav-dl { color: rgb(var(--bgc)); background: rgb(var(--fgc)); border-radius: 999px; padding: 3px 12px; }
-  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 30px; }
-  /* "Your download has started": what to do next, shown after a download button is clicked. */
-  .dl-started { position: fixed; right: 22px; bottom: 22px; transform: translateY(20px); opacity: 0; z-index: 60; width: min(460px, calc(100vw - 32px)); background: var(--panel-solid, rgb(var(--bgc))); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 14px; box-shadow: 0 24px 60px rgb(0 0 0 / .45); transition: opacity .25s, transform .25s; pointer-events: none; }
-  .dl-started.on { opacity: 1; transform: none; pointer-events: auto; }
-  @media (max-width: 560px) { .dl-started { right: 16px; bottom: 16px; } }
-  .dl-started h4 { margin: 0 0 6px; font-size: 15px; font-weight: 500; }
-  .dl-started ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: var(--mute); }
-  .dl-started ol b { color: var(--fg); font-weight: 500; }
-  .dl-started .row { display: flex; gap: 14px; margin-top: 10px; font-size: 12.5px; }
-  .dl-started .row a { color: var(--mute); text-decoration: underline; text-underline-offset: 2px; }
-  .dl-started .x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--mute); font-size: 18px; cursor: pointer; padding: 4px 6px; }
-  .dl-card { border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); }
-  .dl-card.mine { border-color: rgb(var(--fgc) / 0.45); box-shadow: 0 0 0 1px rgb(var(--fgc) / 0.15) inset; }
-  .dl-card h3 { margin: 0; font-size: 17px; font-weight: 400; }
-  .dl-card p { margin: 0; font-size: 13px; color: var(--mute); }
-  .dl-card .links { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 6px; }
-  .dl-card .links a { font-size: 13.5px; color: var(--fg); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; gap: 8px; }
-  .dl-card .links a:hover { background: rgb(var(--fgc) / 0.06); }
-  .dl-card .links a span { color: var(--soft); font-size: 12px; }
-  .steps { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px 32px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-  .steps h3 { margin: 0 0 6px; font-size: 14px; font-weight: 400; }
-  .steps ol { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--mute); }
-  .steps code { font-family: var(--mono); font-size: 12px; background: var(--raised); padding: 1px 5px; border-radius: 4px; color: var(--fg); }
-  .version { margin-top: 14px; font-size: 12.5px; color: var(--soft); }
   footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; }
   footer a { color: var(--mute); text-decoration: none; }
   footer a:hover { color: var(--fg); }
@@ -254,7 +232,7 @@
       <a href="#everyday">Features</a>
       <a href="#business">For business</a>
       <a href="#film">Watch</a>
-      <a href="#download" class="nav-dl">Download</a>
+      <a href="#beta" class="nav-dl">Join the beta</a>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
       <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -270,16 +248,10 @@
       <h1><span>Your</span><span>intelligence.</span><span>Compounding.</span></h1>
       <p class="sub">Orbital remembers what matters, connects your ideas and researches with verified sources. Free, and your data stays on your computer.</p>
       <div class="cta">
-          <a class="btn" id="dl-mac" data-asset="mac-arm" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-AppleChip.dmg">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.31-.89-2.34-3.54zM14.2 6.09c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>
-            Download for Mac
-          </a>
-          <a class="btn ghost" id="dl-win" data-asset="win" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Windows.exe">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.48 10.36 4.5v7.06H3V5.48zm0 13.04 7.36 1v-6.97H3v5.97zm8.17 1.1L21 21v-8.45h-9.83v7.07zm0-15.22v7.16H21V3l-9.83 1.4z"/></svg>
-            Download for Windows
-          </a>
-        </div>
-        <p class="dl-sub"><span id="dl-version-hero">Free</span> · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg" data-asset="mac-intel" id="dl-intel">Intel Mac?</a> · <a href="#download">Linux and all downloads</a></p>
+        <a class="btn" href="#beta">Join the beta</a>
+        <a class="btn ghost" href="#tour">Take the tour</a>
+      </div>
+      <p class="dl-sub">Beta for Mac, Windows and Linux</p>
     </div>
   </div>
   <a class="scroll-cue" href="#why" aria-label="Scroll down to Why Orbital"></a>
@@ -533,9 +505,9 @@
       <div class="w-grid">
         <p class="w-body rv" style="--d:.1s" data-w="fp">Your ideas, knowledge, research, and work deserve more than disconnected places to live. Give everything a place to come together with Orbital.</p>
         <div class="w-cta rv" style="--d:.16s">
-          <a class="btn" href="#download" data-w="b0">Download Orbital</a>
+          <a class="btn" href="#beta" data-w="b0">Join the beta</a>
           <a class="btn ghost" href="#tour" data-w="b1">Take the tour</a>
-          <span class="meta" data-w="bm">Free for Mac, Windows and Linux</span>
+          <span class="meta" data-w="bm">Beta for Mac, Windows and Linux</span>
         </div>
       </div>
     </div>
@@ -591,66 +563,40 @@
   </div>
 </section>
 
-<section id="download">
-  <div class="wrap">
-    <div class="label">Download</div>
-    <h2>Get Orbital. It's free.</h2>
-    <p class="lede">Everything you write and save stays in Orbital's own private database on your computer. AI is optional: Orbital works as your knowledge base without it, and you can add your own AI key in Settings any time.</p>
-    <div class="dl-grid">
-      <div class="dl-card" data-os="mac">
-        <h3>Mac</h3>
-        <p>macOS 11 or newer. Not sure which chip? Apple menu → About This Mac.</p>
-        <div class="links">
-          <a data-asset="mac-arm" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-AppleChip.dmg">Apple chip (M1–M4) <span>.dmg</span></a>
-          <a data-asset="mac-intel" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg">Intel <span>.dmg</span></a>
-        </div>
-      </div>
-      <div class="dl-card" data-os="windows">
-        <h3>Windows</h3>
-        <p>Windows 10 or 11, 64-bit.</p>
-        <div class="links">
-          <a data-asset="win" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Windows.exe">Installer <span>.exe</span></a>
-        </div>
-      </div>
-      <div class="dl-card" data-os="linux">
-        <h3>Linux</h3>
-        <p>Ubuntu, Debian, Fedora and most others.</p>
-        <div class="links">
-          <a data-asset="appimage" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Linux.AppImage">AppImage <span>any distribution</span></a>
-          <a data-asset="deb" href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Linux.deb">.deb <span>Ubuntu, Debian</span></a>
-        </div>
-      </div>
+<section id="beta">
+  <div class="wrap wl">
+    <div class="wl-side">
+      <div class="label">Beta</div>
+      <h2>Join the Orbital beta.</h2>
+      <p>Orbital is opening to a first group of people. Tell us a little about how you work and we'll email you when your place in the beta is ready.</p>
+      <p>Everything you write and save stays on your computer. AI is optional: Orbital works as your knowledge base without it.</p>
     </div>
-    <div class="cmds" id="mac-cmd">
-      <p style="margin:0;font-size:13.5px;color:var(--mute)"><b style="color:var(--fg);font-weight:500">Easiest on a Mac:</b> open Terminal (press ⌘ Space, type “Terminal”), paste this and press Return. It installs the right version for your Mac and opens Orbital with no security warning.</p>
-      <div class="cmd"><code id="mac-cmd-text">curl -fsSL https://orbitalai.us/install.sh | bash</code><button class="copy" type="button" data-copy="mac-cmd-text">Copy</button></div>
-      <p style="margin:0;font-size:12px;color:var(--soft)">Run it again any time to update. <a href="install.sh" style="color:inherit">Read the script</a> first if you like: it's short.</p>
-    </div>
-    <p class="version" id="dl-version">Latest version · <a href="https://github.com/zaybaker132-spec/orbital/releases/latest">all downloads and release notes</a></p>
-    <div class="steps" id="first-launch">
-      <div>
-        <h3>Opening it on a Mac the first time</h3>
-        <ol>
-          <li>Or skip these steps: use the Terminal command above.</li>
-          <li>Open the .dmg and drag Orbital into Applications.</li>
-          <li>Open Orbital. macOS says it can't verify the developer: click <b>Done</b>.</li>
-          <li>Apple menu → System Settings → Privacy &amp; Security → scroll down → <b>Open Anyway</b>.</li>
-          <li>If it says the app is damaged, run <code>xattr -cr /Applications/Orbital.app</code> in Terminal.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Opening it on Windows the first time</h3>
-        <ol>
-          <li>Run the installer.</li>
-          <li>If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b>.</li>
-          <li>Follow the installer, then open Orbital from the Start menu.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Why the warning?</h3>
-        <ol style="list-style:none;padding:0">
-          <li>Orbital is new and independent, and isn't yet signed with Apple's or Microsoft's paid certificates. That's what the one-time warning is about. Your data never leaves your computer unless you add an AI key.</li>
-        </ol>
+    <div>
+      <form class="wl-form" id="beta-form" novalidate>
+        <div class="wl-row">
+          <label class="wl-q"><span class="label">Email</span><input class="wl-input" id="beta-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="200" required></label>
+          <label class="wl-q"><span class="label">You are</span><select class="wl-select" id="beta-persona" required><option value="">Choose one</option></select></label>
+        </div>
+        <div class="wl-q" data-q="remember" data-mode="multi" role="group" aria-labelledby="q-remember"><span class="label" id="q-remember">What should Orbital compound for you?<small>pick any</small></span><div class="wl-chips"></div></div>
+        <div class="wl-q" data-q="scale" data-mode="single" role="group" aria-labelledby="q-scale"><span class="label" id="q-scale">Who is it for?</span><div class="wl-chips"></div></div>
+        <div class="wl-q" data-q="aiTools" data-mode="multi" role="group" aria-labelledby="q-ai"><span class="label" id="q-ai">AI tools you use<small>pick any</small></span><div class="wl-chips"></div></div>
+        <div class="wl-q" data-q="notesApps" data-mode="multi" role="group" aria-labelledby="q-notes"><span class="label" id="q-notes">Where your notes live<small>pick any</small></span><div class="wl-chips"></div></div>
+        <div class="wl-row">
+          <div class="wl-q" data-q="computers" data-mode="ranked" role="group" aria-labelledby="q-comp"><span class="label" id="q-comp">Computers<small>main first, up to 3</small></span><div class="wl-chips"></div></div>
+          <div class="wl-q" data-q="devices" data-mode="ranked" role="group" aria-labelledby="q-dev"><span class="label" id="q-dev">Phones and tablets<small>main first, up to 3</small></span><div class="wl-chips"></div></div>
+        </div>
+        <label class="wl-q"><span class="label">How did you hear about Orbital?</span><select class="wl-select" id="beta-heard" required><option value="">Choose one</option></select></label>
+        <input type="text" name="website" id="beta-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-trap">
+        <label class="wl-check"><input type="checkbox" id="beta-consent" required><span id="beta-consent-text">Email me about my Orbital access and product updates. I can unsubscribe any time.</span></label>
+        <button class="wl-submit" id="beta-submit" type="submit">Join the beta</button>
+        <p class="wl-msg" id="beta-msg" role="status" aria-live="polite"></p>
+        <p class="wl-fine">We use your answers only to plan the beta. See the <a href="privacy.html">privacy page</a>.</p>
+      </form>
+      <div class="wl-done" id="beta-done" hidden tabindex="-1">
+        <div class="label">You're on the list</div>
+        <h3 id="beta-done-title">You're in the beta queue.</h3>
+        <p id="beta-done-sub"></p>
+        <button class="chip" id="beta-edit" type="button">Change my answers</button>
       </div>
     </div>
   </div>
@@ -672,16 +618,9 @@
 <footer>
   <div class="wrap">
     <span>Orbital&nbsp;&middot; Your intelligence. Compounding.</span>
-    <span><a href="#download">Download</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="privacy.html">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="terms.html">Terms</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/releases">Release notes</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/issues">Contact</a></span>
+    <span><a href="#beta">Join the beta</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="privacy.html">Privacy</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="terms.html">Terms</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/zaybaker132-spec/orbital/issues">Contact</a></span>
   </div>
 </footer>
-<div class="dl-started" id="dl-started" role="status" aria-live="polite">
-  <button class="x" type="button" aria-label="Close">×</button>
-  <h4>Your download has started</h4>
-  <ol id="dl-started-steps"></ol>
-  <div class="row"><a id="dl-again" href="#">Didn't start? Try again</a><a href="#first-launch">Full instructions</a></div>
-</div>
-
 <script src="neural-core.js"></script>
 <script src="why.js" defer></script>
 <script>
@@ -753,98 +692,102 @@
   const first = STOPS[0].items[0];
   select(first[0], first[1], first[3], buttons[0]);
 
-  // Copy buttons
-  document.querySelectorAll(".cmd").forEach((row) => {
-    const btn = row.querySelector(".copy"), code = row.querySelector("code");
-    btn.addEventListener("click", () => {
-      navigator.clipboard.writeText(code.textContent).then(() => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1400); })
-        .catch(() => { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+  // Beta sign-up: answers go to Orbital's waitlist (the same one the app's admins see in Settings → Waitlist).
+  // Set the address of the hosted Orbital server here; until then the form says sign-ups aren't open.
+  const ORBITAL_API = "";
+  (function () {
+    // The same choices the server accepts (shared/waitlist.ts).
+    const OPTIONS = {
+      persona: ["Founder or operator", "Builder or engineer", "Researcher or student", "Creator or writer", "Investor or analyst", "Leading a team at a company", "Something else"],
+      remember: ["Ideas and decisions I keep losing", "Research and the sources behind it", "Projects I'm building", "My business's knowledge", "Opportunities worth chasing", "Learning something deeply"],
+      scale: ["Just me", "Me and a small team", "A whole company"],
+      aiTools: ["ChatGPT", "Claude", "Gemini", "Claude Code or Codex", "Cursor", "Perplexity", "None yet", "Other"],
+      notesApps: ["Obsidian", "Notion", "Apple Notes", "Google Docs", "Paper", "Nowhere", "Other"],
+      computers: ["macOS", "Windows", "Linux", "ChromeOS", "None"],
+      devices: ["iPhone or iPad", "Android", "None"],
+      heardFrom: ["A friend", "X / Twitter", "TikTok", "Instagram", "YouTube", "Discord", "Reddit", "Search", "Somewhere else"],
+    };
+    const ALONE = ["None", "None yet", "Nowhere"]; // can't be combined with other picks
+    const $ = (id) => document.getElementById(id);
+    const form = $("beta-form"), msg = $("beta-msg"), submit = $("beta-submit");
+    const fill = (sel, list) => list.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+    fill($("beta-persona"), OPTIONS.persona);
+    fill($("beta-heard"), OPTIONS.heardFrom);
+
+    const answers = {};
+    form.querySelectorAll(".wl-q[data-q]").forEach((q) => {
+      const key = q.dataset.q, mode = q.dataset.mode, box = q.querySelector(".wl-chips");
+      answers[key] = mode === "single" ? "" : [];
+      const paint = () => box.querySelectorAll(".chip").forEach((b) => {
+        const v = b.dataset.v, on = mode === "single" ? answers[key] === v : answers[key].includes(v);
+        b.setAttribute("aria-pressed", String(on));
+        const rank = b.querySelector(".rank");
+        if (rank) rank.remove();
+        if (mode === "ranked" && on) { const r = document.createElement("span"); r.className = "rank"; r.textContent = String(answers[key].indexOf(v) + 1); b.prepend(r); }
+      });
+      OPTIONS[key].forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.dataset.v = v; b.textContent = v;
+        b.addEventListener("click", () => {
+          if (mode === "single") answers[key] = answers[key] === v ? "" : v;
+          else {
+            let a = answers[key];
+            if (a.includes(v)) a = a.filter((x) => x !== v);
+            else if (ALONE.includes(v)) a = [v];
+            else { a = a.filter((x) => !ALONE.includes(x)); if (mode === "ranked" && a.length >= 3) return flash("Pick up to 3.", true); a = a.concat(v); }
+            answers[key] = a;
+          }
+          flash("");
+          paint();
+        });
+        box.appendChild(b);
+      });
+      paint();
     });
-  });
 
+    function flash(text, err) { msg.textContent = text; msg.classList.toggle("err", !!err); }
+    function showDone(done) { form.hidden = done; $("beta-done").hidden = !done; if (done) $("beta-done").focus(); }
+    $("beta-edit").addEventListener("click", () => showDone(false));
 
-  // Macs: Apple chip or Intel? Chrome and Edge say; Safari and Firefox don't, and most Macs today have an
-  // Apple chip, so that's the default (with "Intel Mac?" one click away).
-  (function () {
-    const macBtn = document.getElementById("dl-mac");
-    const useIntel = () => {
-      macBtn.dataset.asset = "mac-intel";
-      macBtn.href = document.querySelector('[data-asset="mac-intel"]:not(#dl-mac)').href;
-      const intel = document.getElementById("dl-intel");
-      intel.textContent = "Apple chip Mac?"; intel.dataset.asset = "mac-arm"; intel.href = document.querySelector('.dl-card [data-asset="mac-arm"]').href;
-    };
-    try {
-      const gl = document.createElement("canvas").getContext("webgl");
-      const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
-      if (ext && /Intel/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) && /Mac/.test(navigator.platform)) useIntel();
-    } catch (e) { /* no WebGL */ }
-    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues && /Mac/.test(navigator.platform)) {
-      navigator.userAgentData.getHighEntropyValues(["architecture"]).then((v) => { if (v.architecture === "x86" && macBtn.dataset.asset !== "mac-intel") useIntel(); }).catch(() => {});
-    }
-  })();
-
-  // After a click the download starts in place (the file comes straight from the release, no page in
-  // between); this box says what to do next.
-  (function () {
-    const box = document.getElementById("dl-started"), steps = document.getElementById("dl-started-steps"), again = document.getElementById("dl-again");
-    const STEPS = {
-      mac: ["Open <b>Orbital…dmg</b> from your Downloads.", "Drag <b>Orbital</b> into <b>Applications</b>, then open it.", "If macOS can't verify it: System Settings → Privacy &amp; Security → <b>Open Anyway</b>."],
-      win: ["Open <b>Orbital-Windows.exe</b> from your Downloads.", "If you see \"Windows protected your PC\": <b>More info</b> → <b>Run anyway</b>.", "Follow the installer, then open Orbital from the Start menu."],
-      linux: ["AppImage: make it executable (right-click → Properties → Allow executing), then open it.", ".deb: open it with Software Install, or run <b>sudo apt install ./Orbital-Linux.deb</b>."],
-    };
-    let timer;
-    document.querySelectorAll("a[data-asset]").forEach((a) => a.addEventListener("click", () => {
-      const k = a.dataset.asset, os = k.startsWith("mac") ? "mac" : k === "win" ? "win" : "linux";
-      steps.innerHTML = STEPS[os].map((s) => `<li>${s}</li>`).join("");
-      again.href = a.href;
-      box.classList.add("on");
-      clearTimeout(timer); timer = setTimeout(() => box.classList.remove("on"), 30000);
-    }));
-    box.querySelector(".x").addEventListener("click", () => box.classList.remove("on"));
-    box.querySelector('a[href="#first-launch"]').addEventListener("click", () => box.classList.remove("on"));
-  })();
-
-  // Downloads: always the newest release, picked for the visitor's computer.
-  (function () {
-    const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-    const os = /Mac|iPhone|iPad/.test(plat + ua) ? "mac" : /Win/.test(plat + ua) ? "windows" : /Linux|X11/.test(plat + ua) && !/Android/.test(ua) ? "linux" : null;
-    const card = os && document.querySelector(`.dl-card[data-os="${os}"]`);
-    if (card) { card.classList.add("mine"); card.parentNode.prepend(card); }
-    // The visitor's own system gets the filled button.
-    if (os === "windows") { document.getElementById("dl-win").classList.remove("ghost"); document.getElementById("dl-mac").classList.add("ghost"); document.getElementById("dl-win").after(document.getElementById("dl-mac")); }
-    const PICK = {
-      "mac-arm": (n) => /arm64\.dmg$/.test(n),
-      "mac-intel": (n) => /\.dmg$/.test(n) && !/arm64/.test(n),
-      "win": (n) => /\.exe$/.test(n),
-      "appimage": (n) => /\.AppImage$/.test(n),
-      "deb": (n) => /\.deb$/.test(n),
-    };
-    fetch("https://api.github.com/repos/zaybaker132-spec/orbital/releases/latest", { headers: { accept: "application/vnd.github+json" } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((rel) => {
-        if (!rel || !rel.assets) return;
-        const url = {};
-        for (const [key, test] of Object.entries(PICK)) {
-          const a = rel.assets.find((x) => test(x.name));
-          if (a) url[key] = a.browser_download_url;
-        }
-        document.querySelectorAll("[data-asset]").forEach((el) => { if (url[el.dataset.asset]) el.href = url[el.dataset.asset]; });
-        const v = String(rel.tag_name || "").replace(/^v\.?/, "");
-        if (v) document.getElementById("dl-version").firstChild.textContent = `Version ${v} · `;
-        // On Windows and Linux the hero button downloads directly; Macs pick their chip below.
-        if (v) document.getElementById("dl-version-hero").textContent = `Free · version ${v}`;
-      })
-      .catch(() => { /* the fixed latest links still work */ });
-  })();
-</script>
-<script>
-  document.querySelectorAll("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var t = document.getElementById(b.getAttribute("data-copy")).textContent;
-      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("beta-email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return flash("Enter a valid email address.", true);
+      if (!$("beta-persona").value) return flash("Tell us what you are.", true);
+      if (!answers.remember.length) return flash("Pick at least one thing for Orbital to compound.", true);
+      if (!answers.scale) return flash("Pick who it's for.", true);
+      if (!answers.aiTools.length) return flash("Pick at least one AI tool, or \"None yet\".", true);
+      if (!answers.notesApps.length) return flash("Pick where your notes live, or \"Nowhere\".", true);
+      if (!answers.computers.length) return flash("Pick your computer, or \"None\".", true);
+      if (!answers.devices.length) return flash("Pick your phone or tablet, or \"None\".", true);
+      if (!$("beta-heard").value) return flash("Tell us how you heard about Orbital.", true);
+      if (!$("beta-consent").checked) return flash("Tick the box so we can email you about your beta access.", true);
+      if (!ORBITAL_API) return flash("Beta sign-ups aren't open yet. Please check back soon.", true);
+      submit.disabled = true; flash("Saving…");
+      try {
+        const r = await fetch(ORBITAL_API.replace(/\/$/, "") + "/api/public/waitlist", {
+          method: "POST", credentials: "omit",
+          headers: { "content-type": "application/json", "x-orbital-request": "1" },
+          body: JSON.stringify({ email, persona: $("beta-persona").value, remember: answers.remember, scale: answers.scale, aiTools: answers.aiTools,
+            notesApps: answers.notesApps, computers: answers.computers, devices: answers.devices, heardFrom: $("beta-heard").value,
+            website: $("beta-website").value, consent: true }),
+        });
+        const body = await r.json().catch(() => ({}));
+        if (r.status === 429) return flash("Too many tries from here. Please wait a while and try again.", true);
+        if (!r.ok) return flash(body.error || "Couldn't save your sign-up. Please try again.", true);
+        // Say only what actually happened with the confirmation email.
+        const pos = typeof body.position === "number" ? `You're number ${body.position} on the list. ` : "";
+        $("beta-done-sub").textContent = body.confirmation === "sent"
+          ? `${pos}We've sent a confirmation link to ${email}. Open it to confirm your place.`
+          : body.confirmation === "already_confirmed"
+            ? `${pos}This email is already confirmed. We'll write to ${email} when your beta access is ready.`
+            : `${pos}We'll write to ${email} when your beta access is ready.`;
+        flash(""); showDone(true);
+      } catch (err) {
+        flash("Couldn't reach Orbital. Check your connection and try again.", true);
+      } finally { submit.disabled = false; }
     });
-  });
+  })();
 </script>
 </body>
 </html>

@@ -86,6 +86,21 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use(cookieParser());
   // Token-authenticated public API: no cookies, so no CSRF exposure; mounted before the session middleware.
   app.use("/api/v1", v1, (_req: express.Request, _res: express.Response, next: express.NextFunction) => next(new HttpError(404, "Not found", "not_found")));
+  // The website (orbitalai.us) signs people up for the beta from its own page. Only that one route is open to it,
+  // without cookies; other sites get no CORS headers, so browsers keep blocking them.
+  app.use("/api/public/waitlist", (req, res, next) => {
+    const origin = req.get("origin");
+    if (req.path !== "/" || !origin || !config.siteOrigins.includes(origin)) return next();
+    res.setHeader("access-control-allow-origin", origin);
+    res.setHeader("vary", "Origin");
+    if (req.method === "OPTIONS") {
+      res.setHeader("access-control-allow-methods", "POST");
+      res.setHeader("access-control-allow-headers", "content-type, x-orbital-request");
+      res.setHeader("access-control-max-age", "600");
+      return res.status(204).end();
+    }
+    next();
+  });
   app.use("/api", languageFromRequest, loadUser, requireCsrfHeader);
   // Liveness (the process answers) and readiness (the database answers): for load balancers and uptime checks.
   app.get("/api/health", (_req, res) => res.json({ ok: true, db: database.kind, ai: aiStatus() }));
