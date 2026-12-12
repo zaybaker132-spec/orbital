@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost in orbit · Orbital</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap">
+<script>
+  (function () { var t = null; try { t = localStorage.getItem("orbital.site.theme"); } catch (e) {}
+    var light = t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+    document.documentElement.classList.toggle("light", light); })();
+</script>
+<style>
+  :root { color-scheme: dark; --bg: #000; --fg: #fff; --fg-rgb: 255 255 255; --mute: #9a9aa3; --line: rgba(255,255,255,0.2); --code: rgba(255,255,255,0.07); }
+  html.light { color-scheme: light; --bg: #fff; --fg: #111114; --fg-rgb: 17 17 20; --mute: #5f5f68; --line: rgba(0,0,0,0.18); --code: rgba(0,0,0,0.05); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  header { position: relative; z-index: 1; padding: 20px 24px; }
+  .wordmark { font-family: "Outfit", ui-sans-serif, system-ui, sans-serif; font-size: 20px; color: var(--fg); letter-spacing: -0.01em; text-decoration: none; }
+  .wordmark b { font-weight: 700; }
+  main { position: relative; z-index: 1; min-height: calc(100% - 70px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 40vh 16px 48px; text-align: center; }
+  .eyebrow { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: 0.3em; color: var(--mute); }
+  h1 { margin: 18px 0 0; font-weight: 300; font-size: clamp(30px, 6vw, 48px); line-height: 1.08; letter-spacing: -0.025em; }
+  p { margin: 16px auto 0; max-width: 46ch; color: var(--mute); font-size: 15.5px; }
+  code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); color: var(--fg); padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; font-size: 14px; text-decoration: none; transition: opacity .15s, border-color .15s; }
+  .btn.primary { background: var(--fg); color: var(--bg); }
+  .btn.primary:hover { opacity: 0.88; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--fg); }
+  .btn.ghost:hover { border-color: var(--mute); }
+</style>
+</head>
+<body>
+<canvas id="orbit" aria-hidden="true"></canvas>
+<header><a class="wordmark" href="/"><b>orb</b>ital</a></header>
+<main>
+  <div class="eyebrow">404 · Lost in orbit</div>
+  <h1>This page drifted out of orbit.</h1>
+  <p>Nothing lives at <code id="path">this address</code>. The link may be mistyped, or the page has moved.</p>
+  <div class="actions">
+    <a class="btn primary" href="/">Back to Orbital</a>
+    <a class="btn ghost" href="/#download">Download Orbital</a>
+  </div>
+</main>
+<script>
+  // The address that wasn't found, shortened. Set as text, never as HTML.
+  (function () {
+    var p = location.pathname;
+    try { p = decodeURIComponent(p); } catch (e) {}
+    document.getElementById("path").textContent = p.length > 48 ? p.slice(0, 45) + "…" : p;
+  })();
+
+  // Particles orbiting an empty centre, and one that has drifted off and keeps going (as in the app).
+  (function () {
+    var PALETTE = ["#ff1f2e", "#ff5a1f", "#ff9a1a", "#ffd23a", "#a6ff2e", "#2cff7a", "#1fd0ff", "#2f7dff", "#7a2cff", "#b02bff", "#ff2bd6"];
+    var canvas = document.getElementById("orbit"), ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seed = 11, rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
+    var parts = [], dust = [], i;
+    for (i = 0; i < 760; i++) {
+      var ring = i % 3;
+      parts.push({ ring: ring, a: rnd() * Math.PI * 2, r: [1, 0.78, 1.18][ring] * (0.96 + rnd() * 0.08), speed: [0.16, -0.12, 0.09][ring] * (0.85 + rnd() * 0.3),
+        size: 0.7 + rnd() * rnd() * 2.4, color: PALETTE[Math.floor(rnd() * PALETTE.length)], twinkle: rnd() * Math.PI * 2 });
+    }
+    for (i = 0; i < 160; i++) dust.push({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, s: rnd() * 1.1, a: rnd() * 0.35 });
+    var tilt = [[0.34, -0.35], [0.22, 0.6], [0.42, 1.25]];
+    var w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
+    function resize() { dpr = Math.min(2, devicePixelRatio || 1); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; }
+    resize(); addEventListener("resize", resize);
+    function draw(now) {
+      var t = reduced ? 8 : (now - t0) / 1000;
+      var light = document.documentElement.classList.contains("light");
+      var fg = getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim() || "255 255 255";
+      var F = function (a) { return "rgb(" + fg + " / " + a + ")"; };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      var cx = w / 2, cy = h * 0.22, R = Math.min(w * 0.28, h * 0.13);
+      dust.forEach(function (d) { ctx.globalAlpha = d.a; ctx.fillStyle = F(1); ctx.fillRect(cx + d.x * w * 0.5, cy + d.y * h * 0.5, d.s, d.s); });
+      ctx.globalAlpha = 0.5; ctx.strokeStyle = F(0.12); ctx.setLineDash([2, 6]);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      // "lighter" brightens colours on black; on white it would wash them out.
+      ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+      parts.forEach(function (p) {
+        var a = p.a + t * p.speed, sq = tilt[p.ring][0], rot = tilt[p.ring][1];
+        var x0 = Math.cos(a) * p.r * R, y0 = Math.sin(a) * p.r * R * sq;
+        var x = x0 * Math.cos(rot) - y0 * Math.sin(rot), y = x0 * Math.sin(rot) + y0 * Math.cos(rot);
+        ctx.globalAlpha = (Math.sin(a) > 0 ? 1 : 0.5) * (0.7 + 0.3 * Math.sin(t * 1.7 + p.twinkle));
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(cx + x, cy + y, p.size, 0, Math.PI * 2); ctx.fill();
+      });
+      var cycle = 9, k = (t % cycle) / cycle, sx = cx + R * 1.18 * 0.86, sy = cy - R * 0.32;
+      var dx = sx + k * k * w * 0.42 + Math.sin(k * 6) * 6, dy = sy - k * h * 0.26;
+      for (i = 0; i < 18; i++) {
+        var q = Math.max(0, k - i * 0.006);
+        ctx.globalAlpha = (1 - i / 18) * 0.5 * (1 - k * 0.6); ctx.fillStyle = F(1);
+        ctx.beginPath(); ctx.arc(sx + q * q * w * 0.42 + Math.sin(q * 6) * 6, sy - q * h * 0.26, 2.2 * (1 - i / 18), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1 - k * 0.7;
+      var glow = ctx.createRadialGradient(dx, dy, 0, dx, dy, 14);
+      glow.addColorStop(0, F(0.95)); glow.addColorStop(1, F(0));
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      if (!reduced && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+    raf = requestAnimationFrame(draw);
+    document.addEventListener("visibilitychange", function () { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(draw); });
+  })();
+</script>
+</body>
+</html>
