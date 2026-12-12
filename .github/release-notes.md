@@ -4,10 +4,10 @@ Orbital for Mac, Windows and Linux. Everything stays on your computer in Orbital
 
 | Your computer | File |
 |---|---|
-| Mac with Apple chip (M1–M4) | `Orbital-0.4.1-arm64.dmg` |
-| Mac with Intel chip | `Orbital-0.4.1.dmg` |
-| Windows | `Orbital-Setup-0.4.0.exe` |
-| Linux | `Orbital-0.4.1.AppImage` or `orbital_0.4.1_amd64.deb` |
+| Mac with Apple chip (M1–M4) | `Orbital-0.4.2-arm64.dmg` |
+| Mac with Intel chip | `Orbital-0.4.2.dmg` |
+| Windows | `Orbital-Setup-0.4.2.exe` |
+| Linux | `Orbital-0.4.2.AppImage` or `orbital_0.4.2_amd64.deb` |
 
 Not sure which Mac you have? Apple menu → About This Mac → "Chip".
 
@@ -25,7 +25,13 @@ Orbital works without an AI key: notes, Papers, projects, search, reminders, foc
 questions are answered from your own knowledge. For AI chat, research and writing help, add your own key in
 **Settings → AI & research**. It stays on your computer.
 
-## What's new in 0.4.1
+## What's new in 0.4.2
+
+- **Watch your knowledge grow:** Connections shows each kind of knowledge as a colourful dot in the Core's colours. When you open it, the graph builds itself from your oldest note to your newest, links drawing out between them, and anything new pops into place as you add it.
+- **A timeline for your graph:** press play to replay how your knowledge grew, or drag the timeline to see it as it was on any day.
+- **Easier to read:** names no longer pile on top of each other where the graph is busy.
+
+New in 0.4.1:
 
 - **Read aloud:** the speaker button under any chat answer reads it out; press again to stop.
 - **Simpler sidebar:** Discoveries and Data flow are gone, and Connections is back to its earlier graph view. Nothing you saved is affected.
