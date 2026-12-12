@@ -1,3 +1,4 @@
+import { hasPassword, recentlyReauthenticated } from "../auth/oauth.js";
 import { Router } from "express";
 import { requirePro } from "../lib/plan.js";
 import multer from "multer";
@@ -603,10 +604,16 @@ workspace.get("/export", ah(async (req, res) => {
 
 workspace.post("/account/delete", ah(async (req, res) => {
   // Re-enter the password: a borrowed or stolen session alone can't delete an account.
-  const b = parse(z.object({ confirm: z.literal("DELETE"), password: z.string().min(1, "Enter your password").max(200) }), req.body);
+  const b = parse(z.object({ confirm: z.literal("DELETE"), password: z.string().max(200).optional() }), req.body);
   const me = actor(req);
-  const u = (await db().query<{ password_hash: string; email: string }>("SELECT password_hash, email FROM users WHERE id=$1", [me])).rows[0];
-  if (!u || !(await verifyPassword(b.password, u.password_hash))) throw new HttpError(401, "That password isn't right.", "bad_credentials");
+  if (await hasPassword(me)) {
+    const u = (await db().query<{ password_hash: string }>("SELECT password_hash FROM users WHERE id=$1", [me])).rows[0];
+    if (!b.password) throw new HttpError(400, "Enter your password", "invalid_input");
+    if (!u || !(await verifyPassword(b.password, u.password_hash))) throw new HttpError(401, "That password isn't right.", "bad_credentials");
+  } else if (!(await recentlyReauthenticated(req))) {
+    // No password on this account (made with Google/Apple): a fresh confirmation with that provider instead.
+    throw new HttpError(401, "Confirm with Google or Apple first, then delete your account.", "reauth_required");
+  }
   const shared = (await db().query<{ name: string }>(
     `SELECT w.name FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id AND m.user_id=$1 AND m.role='owner'
      WHERE w.kind='business' AND EXISTS (SELECT 1 FROM workspace_members o WHERE o.workspace_id=w.id AND o.user_id<>$1)`, [me])).rows;

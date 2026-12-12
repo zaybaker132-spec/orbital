@@ -2083,3 +2083,30 @@
 5103|Ver de nuevo cómo creció tu conocimiento
 5104|El conocimiento a lo largo del tiempo
 5105|Pulsa reproducir para ver crecer tu conocimiento pieza a pieza, o arrastra la línea de tiempo para verlo como era cualquier día.
+5106|Ya hay una cuenta de Orbital con ese correo. Inicia sesión con tu contraseña y luego conecta Google o Apple en Ajustes.
+5107|Apple
+5108|Apple conectado: ya puedes iniciar sesión con él
+5109|Confirmar con Apple
+5110|Confirmar con Google
+5111|Continuar con Apple
+5112|Continuar con Google
+5113|Desconectar
+5114|Por tu seguridad, confirma que eres tú con la cuenta con la que inicias sesión y luego elige tu contraseña.
+5115|Google
+5116|Google conectado: ya puedes iniciar sesión con él
+5117|Contraseña creada: ahora también puedes iniciar sesión con tu correo
+5118|Crear una contraseña
+5119|Crea primero una contraseña para poder seguir iniciando sesión después de desconectar.
+5120|Guardar contraseña
+5121|Métodos de inicio de sesión
+5122|Se canceló el inicio de sesión.
+5123|No se pudo iniciar sesión. Inténtalo de nuevo en un momento.
+5124|Esa cuenta no compartió un correo verificado, así que Orbital no puede iniciar tu sesión con ella.
+5125|Esa cuenta ya está conectada a otra cuenta de Orbital.
+5126|Ese método de inicio de sesión no está disponible aquí.
+5127|Ese inicio de sesión tardó demasiado o se abrió en otro navegador. Inténtalo de nuevo.
+5128|Esa es una cuenta distinta de la que está conectada aquí.
+5129|Ya tienes una conectada. Desconéctala primero para usar otra.
+5130|Tu cuenta no tiene contraseña, así que confirma que eres tú con la cuenta con la que inicias sesión. Volverás aquí para terminar.
+5131|conectada
+5132|o con correo

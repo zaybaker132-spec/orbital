@@ -2083,3 +2083,30 @@
 5103|Revoir comment vos connaissances ont grandi
 5104|Les connaissances au fil du temps
 5105|Appuyez sur lecture pour voir vos connaissances grandir pièce par pièce, ou faites glisser la frise pour les voir telles qu'elles étaient un jour donné.
+5106|Un compte Orbital utilise déjà cette adresse e-mail. Connectez-vous avec votre mot de passe, puis associez Google ou Apple dans les Réglages.
+5107|Apple
+5108|Apple associé : vous pouvez maintenant vous connecter avec
+5109|Confirmer avec Apple
+5110|Confirmer avec Google
+5111|Continuer avec Apple
+5112|Continuer avec Google
+5113|Dissocier
+5114|Pour votre sécurité, confirmez votre identité avec le compte qui vous sert à vous connecter, puis choisissez votre mot de passe.
+5115|Google
+5116|Google associé : vous pouvez maintenant vous connecter avec
+5117|Mot de passe défini : vous pouvez aussi vous connecter avec votre e-mail
+5118|Définir un mot de passe
+5119|Définissez d'abord un mot de passe pour pouvoir encore vous connecter après la dissociation.
+5120|Définir le mot de passe
+5121|Méthodes de connexion
+5122|La connexion a été annulée.
+5123|La connexion n'a pas fonctionné. Réessayez dans un instant.
+5124|Ce compte n'a pas partagé d'adresse e-mail vérifiée, Orbital ne peut donc pas vous connecter avec.
+5125|Ce compte est déjà associé à un autre compte Orbital.
+5126|Cette méthode de connexion n'est pas disponible ici.
+5127|Cette connexion a pris trop de temps ou a été ouverte dans un autre navigateur. Veuillez réessayer.
+5128|Ce n'est pas le compte associé ici.
+5129|Vous en avez déjà un associé. Dissociez-le d'abord pour en utiliser un autre.
+5130|Votre compte n'a pas de mot de passe : confirmez votre identité avec le compte qui vous sert à vous connecter. Vous reviendrez ici pour terminer.
+5131|associé
+5132|ou par e-mail

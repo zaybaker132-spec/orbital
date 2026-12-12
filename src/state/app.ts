@@ -38,6 +38,10 @@ interface AppStore {
   switchWorkspace(id: string): void;
   refreshWorkspaces(): Promise<void>;
   signupAllowed: boolean;
+  /** Sign in with Google/Apple offered on this server (hosted web version only). */
+  oauth: OAuthProvider[];
+  /** False for an account made with Google/Apple that hasn't set a password. */
+  hasPassword: boolean;
   rightPanel: boolean;
   sidebarCollapsed: boolean;
   paletteOpen: boolean;
@@ -47,6 +51,8 @@ interface AppStore {
   toggleSidebar(v?: boolean): void;
   setPalette(v: boolean): void;
 }
+
+export type OAuthProvider = "google" | "apple";
 
 const stored = (k: string, d: boolean) => {
   try { const v = localStorage.getItem(k); return v === null ? d : v === "1"; } catch { return d; }
@@ -67,6 +73,8 @@ export const useApp = create<AppStore>((set, get) => ({
   server: null,
   setUser(patch) { const u = get().user; if (u) set({ user: { ...u, ...patch } }); },
   signupAllowed: true,
+  oauth: [],
+  hasPassword: true,
   rightPanel: stored("orbital.rightPanel", true),
   sidebarCollapsed: stored("orbital.sidebarCollapsed", false),
   paletteOpen: false,
@@ -78,7 +86,7 @@ export const useApp = create<AppStore>((set, get) => ({
     // The account's language wins over this device's: switch and reload once if they differ (e.g. a new device).
     const lang = me.preferences?.language;
     if (lang && lang !== languagePref()) { setLanguage(lang); location.reload(); return; }
-    set({ loaded: true, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null });
+    set({ loaded: true, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null, oauth: me.oauth ?? [], hasPassword: me.hasPassword !== false });
   },
   async setPrefs(p) {
     set({ prefs: { ...get().prefs, ...p } });

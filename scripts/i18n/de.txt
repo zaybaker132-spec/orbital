@@ -2083,3 +2083,30 @@
 5103|Noch einmal ansehen, wie Ihr Wissen gewachsen ist
 5104|Wissen im Lauf der Zeit
 5105|Drücken Sie auf Abspielen, um Ihr Wissen Stück für Stück wachsen zu sehen, oder ziehen Sie die Zeitleiste, um es so zu sehen, wie es an einem beliebigen Tag war.
+5106|Für diese E-Mail-Adresse gibt es bereits ein Orbital-Konto. Melde dich mit deinem Passwort an und verbinde Google oder Apple dann in den Einstellungen.
+5107|Apple
+5108|Apple verbunden: Du kannst dich jetzt damit anmelden
+5109|Mit Apple bestätigen
+5110|Mit Google bestätigen
+5111|Weiter mit Apple
+5112|Weiter mit Google
+5113|Trennen
+5114|Bestätige zu deiner Sicherheit mit dem Konto, mit dem du dich anmeldest, dass du es bist, und wähle dann dein Passwort.
+5115|Google
+5116|Google verbunden: Du kannst dich jetzt damit anmelden
+5117|Passwort festgelegt: Du kannst dich jetzt auch mit deiner E-Mail-Adresse anmelden
+5118|Passwort festlegen
+5119|Lege zuerst ein Passwort fest, damit du dich nach dem Trennen weiterhin anmelden kannst.
+5120|Passwort speichern
+5121|Anmeldemethoden
+5122|Die Anmeldung wurde abgebrochen.
+5123|Die Anmeldung hat nicht geklappt. Bitte versuche es gleich noch einmal.
+5124|Dieses Konto hat keine bestätigte E-Mail-Adresse geteilt, daher kann Orbital dich damit nicht anmelden.
+5125|Dieses Konto ist bereits mit einem anderen Orbital-Konto verbunden.
+5126|Diese Anmeldemethode ist hier nicht verfügbar.
+5127|Diese Anmeldung hat zu lange gedauert oder wurde in einem anderen Browser geöffnet. Bitte versuche es noch einmal.
+5128|Das ist ein anderes Konto als das hier verbundene.
+5129|Du hast bereits eines verbunden. Trenne es zuerst, um ein anderes zu verwenden.
+5130|Dein Konto hat kein Passwort, also bestätige mit dem Konto, mit dem du dich anmeldest, dass du es bist. Danach kommst du hierher zurück, um es abzuschließen.
+5131|verbunden
+5132|oder mit E-Mail

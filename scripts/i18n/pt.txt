@@ -2083,3 +2083,30 @@
 5103|Rever como o seu conhecimento cresceu
 5104|O conhecimento ao longo do tempo
 5105|Toque em reproduzir para ver o seu conhecimento crescer peça por peça, ou arraste a linha do tempo para vê-lo como era em qualquer dia.
+5106|Já existe uma conta Orbital com esse e-mail. Entre com sua senha e depois conecte o Google ou a Apple em Configurações.
+5107|Apple
+5108|Apple conectada: agora você pode entrar com ela
+5109|Confirmar com a Apple
+5110|Confirmar com o Google
+5111|Continuar com a Apple
+5112|Continuar com o Google
+5113|Desconectar
+5114|Para sua segurança, confirme que é você com a conta que usa para entrar e depois escolha sua senha.
+5115|Google
+5116|Google conectado: agora você pode entrar com ele
+5117|Senha definida: agora você também pode entrar com seu e-mail
+5118|Definir uma senha
+5119|Defina uma senha primeiro, para continuar conseguindo entrar depois de desconectar.
+5120|Definir senha
+5121|Formas de entrar
+5122|O login foi cancelado.
+5123|Não foi possível entrar. Tente novamente em instantes.
+5124|Essa conta não compartilhou um e-mail verificado, então o Orbital não pode fazer seu login com ela.
+5125|Essa conta já está conectada a outra conta Orbital.
+5126|Essa forma de entrar não está disponível aqui.
+5127|Esse login demorou demais ou foi aberto em outro navegador. Tente novamente.
+5128|Essa é uma conta diferente da que está conectada aqui.
+5129|Você já tem uma conectada. Desconecte-a primeiro para usar outra.
+5130|Sua conta não tem senha, então confirme que é você com a conta que usa para entrar. Você voltará aqui para concluir.
+5131|conectada
+5132|ou com e-mail

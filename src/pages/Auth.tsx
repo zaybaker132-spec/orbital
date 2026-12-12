@@ -8,11 +8,13 @@ import { OrbitalMark } from "@/components/Shell";
 import { tx } from "@/i18n";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { Wordmark } from "@/components/Wordmark";
+import { OAuthButtons, oauthErrorMessage, takeOAuthReturn } from "@/components/OAuthButtons";
 
 export function AuthPage() {
   const signupAllowed = useApp((s) => s.signupAllowed);
   const desktop = useApp((s) => s.desktop);
   const firstRun = useApp((s) => s.firstRun);
+  const oauth = useApp((s) => s.oauth);
   // The desktop app can reset a password itself (no email or administrator on a single computer).
   const localReset = desktop && !!window.orbitalDesktop?.resetPassword;
   const load = useApp((s) => s.load);
@@ -25,7 +27,8 @@ export function AuthPage() {
   const [info, setInfo] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Back from Google/Apple without signing in: say why.
+  const [error, setError] = useState<string | null>(() => oauthErrorMessage(takeOAuthReturn().error));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +68,13 @@ export function AuthPage() {
           <OrbitalMark size={26} />
           <h1 className="mt-6 text-[1.3rem] font-light tracking-[-0.015em]">{mode === "login" ? tx("Welcome back") : mode === "signup" ? tx("Create your Orbital") : mode === "forgot" ? tx("Reset your password") : tx("Choose a new password")}</h1>
           <p className="mt-1 text-[0.85rem] text-mute">{mode === "login" ? tx("Sign in to continue.") : mode === "signup" ? tx("A private knowledge system that grows with you.") : mode === "forgot" ? (localReset ? tx("Everything is on this computer, so you can choose a new password right here.") : tx("We'll email you a link to choose a new password.")) : tx("Every device signed in to your account will be signed out.")}</p>
-          <div className="mt-7 space-y-3">
+          {(mode === "login" || mode === "signup") && oauth.length > 0 && (
+            <>
+              <OAuthButtons providers={oauth} className="mt-7" />
+              <div className="mt-5 flex items-center gap-3 text-[0.72rem] text-mute" aria-hidden="true"><span className="h-px flex-1 bg-line" />{tx("or with email")}<span className="h-px flex-1 bg-line" /></div>
+            </>
+          )}
+          <div className={(mode === "login" || mode === "signup") && oauth.length > 0 ? "mt-5 space-y-3" : "mt-7 space-y-3"}>
             {mode === "signup" && <Input placeholder={tx("Name (optional)")} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-label={tx("Name")} />}
             {mode !== "reset" && <Input type="email" placeholder={tx("Email")} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required aria-label={tx("Email")} autoFocus />}
             {mode !== "forgot" && <Input type="password" placeholder={mode === "login" ? tx("Password") : mode === "reset" ? tx("New password (at least 10 characters)") : tx("Password (10+ characters)")} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "login" ? undefined : 10} aria-label={mode === "reset" ? tx("New password") : tx("Password")} autoFocus={mode === "reset"} />}

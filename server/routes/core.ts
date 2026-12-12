@@ -9,6 +9,7 @@ import { createPersonalWorkspace, resolveWorkspace } from "../auth/workspace.js"
 import { isServerAdmin, maySignUp } from "./waitlist.js";
 import { createSession, destroySession, hashPassword, verifyPassword, COOKIE, requireUser } from "../auth/auth.js";
 import { rateLimit } from "../lib/rateLimit.js";
+import { enabledProviders, hasPassword, oauthRouter, recentlyReauthenticated } from "../auth/oauth.js";
 import { randomToken, sha256 } from "../lib/crypto.js";
 import { assertNotLockedOut, authEvent, linkBase } from "../lib/authEvents.js";
 import { emailConfigured, layout, sendEmail } from "../lib/email.js";
@@ -22,6 +23,8 @@ import { log } from "../lib/log.js";
 
 export const authRouter = Router();
 const authLimit = rateLimit({ windowMs: 15 * 60_000, max: 20, key: "ip", name: "auth" });
+
+authRouter.use("/oauth", oauthRouter);
 
 const Credentials = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z.email()), password: z.string().min(10, "Use at least 10 characters").max(200) });
 
@@ -71,9 +74,14 @@ authRouter.patch("/me", requireUser, ah(async (req, res) => {
 
 /** Change password; every other signed-in device is signed out. */
 authRouter.post("/password", requireUser, authLimit, ah(async (req, res) => {
-  const b = parse(z.object({ current: z.string().min(1).max(200), next: z.string().min(10, "Use at least 10 characters").max(200) }), req.body);
-  const u = (await db().query<{ password_hash: string }>("SELECT password_hash FROM users WHERE id=$1", [req.user!.id])).rows[0];
-  if (!u || !(await verifyPassword(b.current, u.password_hash))) throw new HttpError(401, "Your current password is incorrect", "bad_credentials");
+  const b = parse(z.object({ current: z.string().max(200).optional(), next: z.string().min(10, "Use at least 10 characters").max(200) }), req.body);
+  if (await hasPassword(req.user!.id)) {
+    const u = (await db().query<{ password_hash: string }>("SELECT password_hash FROM users WHERE id=$1", [req.user!.id])).rows[0];
+    if (!u || !b.current || !(await verifyPassword(b.current, u.password_hash))) throw new HttpError(401, "Your current password is incorrect", "bad_credentials");
+  } else if (!(await recentlyReauthenticated(req))) {
+    // An account made with Google/Apple has no password yet: confirm with that provider first.
+    throw new HttpError(401, "Confirm with Google or Apple first, then set your password.", "reauth_required");
+  }
   await db().query("UPDATE users SET password_hash=$2 WHERE id=$1", [req.user!.id, await hashPassword(b.next)]);
   const mine = req.cookies?.[COOKIE] ? sha256(req.cookies[COOKIE]) : "";
   await db().query("DELETE FROM sessions WHERE user_id=$1 AND id<>$2", [req.user!.id, mine]);
@@ -176,14 +184,14 @@ authRouter.get("/me", ah(async (req, res) => {
   if (!req.user) {
     // A fresh desktop install has no accounts yet: open on "Create your Orbital", not "Welcome back".
     const firstRun = config.desktop && !(await db().query("SELECT 1 FROM users LIMIT 1")).rows.length;
-    return res.json({ user: null, signupAllowed: config.allowSignup, passwordReset: emailConfigured(), ai: aiStatus(), desktop: config.desktop, firstRun });
+    return res.json({ user: null, signupAllowed: config.allowSignup, passwordReset: emailConfigured(), ai: aiStatus(), desktop: config.desktop, firstRun, oauth: enabledProviders() });
   }
   const prefs = (await db().query<{ settings: any }>("SELECT settings FROM user_preferences WHERE user_id=$1", [req.user.id])).rows[0]?.settings ?? {};
   const workspaces = (await db().query(
     `SELECT w.id, w.name, w.kind, m.role FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id
      WHERE m.user_id=$1 ORDER BY (w.kind='personal') DESC, w.name`, [req.user.id])).rows;
   res.json({
-    user: req.user, preferences: prefs, workspaces, ai: aiStatus(), signupAllowed: config.allowSignup, desktop: config.desktop, downloadUrl: config.downloadUrl, serverAdmin: isServerAdmin(req.user.email),
+    user: req.user, preferences: prefs, workspaces, ai: aiStatus(), signupAllowed: config.allowSignup, desktop: config.desktop, downloadUrl: config.downloadUrl, serverAdmin: isServerAdmin(req.user.email), oauth: enabledProviders(), hasPassword: await hasPassword(req.user.id),
     server: { version: config.version, database: config.databaseUrl ? "postgres" : "embedded", transcription: !!config.transcription.baseUrl, turn: config.meetings.turnUrls.length > 0, maxParticipants: config.meetings.maxParticipants },
   });
 }));

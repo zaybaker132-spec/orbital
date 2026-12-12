@@ -120,6 +120,7 @@ Existing docs worth reading: `docs/ARCHITECTURE.md`, `BACKEND_ARCHITECTURE.md`, 
 
 ### Accounts and security
 - Passwords hashed with scrypt, hashed sessions, lockout after repeated failures, password reset (by email in server mode, from inside the app on desktop), and revoking sessions.
+- Sign in with Google and Apple on the hosted web version, switched on by the server owner's keys (docs/SIGN_IN.md). An existing email is never joined to a Google/Apple login automatically; its owner connects it from Settings.
 - Roles enforced on the server; CSRF protection, secure cookies, security headers and HSTS.
 - Account deletion (password-confirmed) and a JSON export of your data.
 - Waitlist and invite-only sign-up for the hosted web version, with consent, confirmation, unsubscribe and admit.
