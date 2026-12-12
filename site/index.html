@@ -180,11 +180,48 @@
   .demo-note { font-size: 12px; color: var(--soft); margin: auto 0 0; }
   @media (max-width: 900px) { .demo { grid-template-columns: 1fr; } .demo-qs { grid-auto-flow: row; } }
 
+  /* Reach: every note in a sample workspace around a ring; a question lights up the ones Orbital draws on. */
+  .reach { --t0: #ff1f2e; --t1: #ff5a1f; --t2: #ffd23a; --t3: #a6ff2e; --t4: #2cff7a; --t5: #1fd0ff; --t6: #2f7dff; --t7: #b02bff;
+        display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 32px; }
+  html.light .reach { --t0: #e3262c; --t1: #e8590c; --t2: #c98a00; --t3: #5f9a00; --t4: #0e9a4a; --t5: #0891b2; --t6: #2563eb; --t7: #8b2fe0; }
+  @media (max-width: 860px) { .reach { grid-template-columns: 1fr; gap: 22px; } }
+  .rv-fig { position: relative; }
+  .rv-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .rv-fig .disc { fill: var(--panel); stroke: var(--line); }
+  .rv-fig .ring { fill: none; stroke: var(--line-strong); }
+  .rv-fig .lbl { font: 400 8.6px/1 "JetBrains Mono", monospace; fill: var(--soft); text-transform: uppercase; letter-spacing: .02em; transition: fill .4s, opacity .4s; }
+  .rv-fig .bar { stroke: var(--soft); opacity: .55; transition: stroke .5s, opacity .5s; }
+  .rv-fig .lnk { fill: none; stroke: var(--soft); stroke-width: .6; opacity: .22; transition: stroke .5s, opacity .5s, stroke-width .3s; }
+  .rv-fig .ray { fill: none; stroke-width: 1.2; opacity: .85; }
+  .rv-fig .it.lit .lbl { fill: var(--fg); }
+  .rv-fig .it.lit .bar { opacity: 1; }
+  .rv-fig.dim .it:not(.lit):not(.hov) .lbl { opacity: .45; }
+  .rv-fig .it.hov .lbl { fill: var(--fg); opacity: 1; }
+  .rv-fig .lnk.hot { opacity: .9; stroke-width: 1.4; }
+  .rv-fig .hub { fill: rgb(var(--bgc)); stroke: var(--line-strong); }
+  .rv-fig .hub-n { font: 700 46px/1 "Geist", var(--sans); fill: var(--fg); letter-spacing: -.04em; }
+  .rv-fig .hub-t { font: 400 13px/1 var(--sans); fill: var(--mute); }
+  @media (max-width: 560px) { .rv-fig .lbl { display: none; } }
+  .rv-qs { display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; }
+  .rv-q { text-align: left; font: inherit; font-size: 14.5px; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+  .rv-q:hover { color: var(--fg); border-color: var(--line-strong); }
+  .rv-q[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); background: var(--panel); }
+  .rv-sum { font-size: 14px; color: var(--mute); margin: 0 0 10px; }
+  .rv-sum b { color: var(--fg); font-weight: 500; }
+  .rv-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 18px; font-size: 13px; }
+  .rv-list li { display: flex; gap: 8px; align-items: center; padding: 3px 0; break-inside: avoid; color: var(--fg); }
+  .rv-list i, .rv-key i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .rv-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 12.5px; color: var(--mute); }
+  .rv-key li { display: flex; align-items: center; gap: 7px; }
+  .rv-tip { position: absolute; pointer-events: none; background: rgb(var(--bgc)); border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; color: var(--mute); max-width: 230px; opacity: 0; transition: opacity .12s; box-shadow: 0 12px 30px rgb(0 0 0 / .25); }
+  .rv-tip.on { opacity: 1; }
+  .rv-tip b { display: block; color: var(--fg); font-weight: 500; margin-bottom: 3px; }
+
   /* Growth chart: a sample workspace's meaningful activity, week by week. Colours validated for colour-blind separation and contrast, per mode. */
-  .gc { --s1: #14a6d6; --s2: #a43bff; --s3: #d08a10; --s4: #f23ac8; }
-  html.light .gc { --s1: #0b8fc0; --s2: #8a2be2; --s3: #b8780a; --s4: #d0249e; }
+  .gc { --s1: #ff4040; --s2: #f0a500; --s3: #119447; --s4: #5a8cff; }
+  html.light .gc { --s1: #e3262c; --s2: #e09500; --s3: #0e7536; --s4: #3d6cf0; }
   .gc-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-top: 32px; }
-  .gc-hero b { display: block; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.05em; line-height: .9; }
+  .gc-hero b { display: block; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.05em; line-height: .9; width: fit-content; background: linear-gradient(90deg, #ff1f2e, #ff5a1f, #ffd23a, #2cff7a, #1fd0ff, #2f7dff, #b02bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .gc-hero span { display: block; margin-top: 8px; color: var(--mute); font-size: 14px; max-width: 34ch; }
   .gc-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
   .gc-legend li { display: flex; align-items: center; gap: 8px; }
@@ -645,6 +682,27 @@
   </div>
 </section>
 
+<section id="reach" aria-labelledby="reach-title">
+  <div class="wrap">
+    <div class="label">Ask once</div>
+    <h2 id="reach-title">One question. Every note it touches.</h2>
+    <p class="lede">Each line around the ring is a note in one workspace; its bar shows how often it's been opened. Pick a question to see which notes Orbital draws on to answer it, coloured by where they live.</p>
+    <div class="reach" id="rv">
+      <div class="rv-fig" id="rv-fig">
+        <svg id="rv-svg" viewBox="-500 -500 1000 1000" role="img" aria-label="A ring of 96 notes in a sample workspace. The notes used for the selected question are listed beside the chart."></svg>
+        <div class="rv-tip" id="rv-tip"></div>
+      </div>
+      <div>
+        <div class="rv-qs" id="rv-qs" role="group" aria-label="Questions"></div>
+        <p class="rv-sum" id="rv-sum" aria-live="polite"></p>
+        <ul class="rv-list" id="rv-list"></ul>
+        <ul class="rv-key" id="rv-key" aria-label="Areas"></ul>
+      </div>
+    </div>
+    <p class="gc-foot">Sample workspace of 96 notes, for illustration. Hover any note to see what it links to.</p>
+  </div>
+</section>
+
 <section id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="label">Before and after</div>
@@ -892,6 +950,114 @@
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
     addEventListener("resize", () => { build(); update(); });
     build();
+  })();
+
+  // Reach: a radial map of a sample workspace. Choosing a question lights up the notes it draws on.
+  (() => {
+    const svg = document.getElementById("rv-svg");
+    if (!svg) return;
+    const AREAS = [
+      ["Research", ["Pricing survey results", "Competitor price grid", "User interviews May", "Churn analysis Q2", "Market sizing", "Onboarding funnel", "Survey raw data", "Feature usage stats", "Retention cohort", "NPS comments", "Pricing page A/B", "Support ticket themes"]],
+      ["Projects", ["Pro plan launch", "Website redesign", "Mobile app beta", "Referral program", "Billing migration", "Q3 roadmap", "Docs overhaul", "Search rebuild", "Hiring plan", "Partner API", "Status page", "Accessibility audit"]],
+      ["Meetings", ["Pricing sync Jun 3", "Design review", "Board prep", "Standup notes", "Sales pipeline call", "Launch retro", "1:1 with Sam", "Investor update call", "Roadmap planning", "Support handoff", "Legal review", "Marketing kickoff"]],
+      ["Clients", ["Brightline", "Northfield", "Halcyon Labs", "Kestrel & Co", "Meridian Clinic", "Bluepeak", "Cobalt Studio", "Lumen Goods", "Tidewater", "Ashgrove", "Quarry Systems", "Fernhill"]],
+      ["Ideas", ["Annual plan discount", "Team seats bundle", "Referral credits", "Student pricing", "Usage-based tier", "Free trial length", "Gift subscriptions", "Template gallery", "Weekly digest email", "Offline mode", "Shared spaces", "Voice notes"]],
+      ["Reading", ["Pricing psychology", "SaaS metrics guide", "Positioning notes", "Design essays", "Value metrics article", "Growth loops essay", "Onboarding teardown", "Jobs to be done", "Retention playbook", "Writing well", "Habit formation", "Network effects essay"]],
+      ["Writing", ["Pro plan announcement", "Pricing FAQ draft", "Why we built it", "Changelog June", "Investor letter", "Help: billing", "Launch email", "Brightline case study", "Release notes 2.0", "Docs: shortcuts", "Referral terms draft", "Newsletter #12"]],
+      ["Personal", ["Reading list", "Weekly review", "Goals 2027", "Journal June", "Travel plans", "Gym log", "Recipes", "Learning Spanish", "Book notes", "Gift ideas", "Budget", "Podcast ideas"]],
+    ];
+    const QS = [
+      ["How should we price the Pro plan?", ["Pricing survey results", "Competitor price grid", "Pricing page A/B", "Churn analysis Q2", "Pro plan launch", "Billing migration", "Pricing sync Jun 3", "Brightline", "Northfield", "Annual plan discount", "Team seats bundle", "Usage-based tier", "Pricing psychology", "Value metrics article", "Pricing FAQ draft", "Pro plan announcement"]],
+      ["What's overdue this week?", ["Website redesign", "Billing migration", "Docs overhaul", "Accessibility audit", "Launch retro", "Legal review", "Standup notes", "Halcyon Labs", "Changelog June", "Help: billing", "Weekly review", "Release notes 2.0"]],
+      ["Ideas for a referral program?", ["Referral program", "Referral credits", "Gift subscriptions", "Growth loops essay", "Network effects essay", "Retention cohort", "NPS comments", "Feature usage stats", "Marketing kickoff", "Referral terms draft", "Launch email", "Kestrel & Co", "User interviews May"]],
+    ];
+    const NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2;
+    const fig = document.getElementById("rv-fig"), tip = document.getElementById("rv-tip");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const mk = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+    const items = [], GAP = 1.6, SLOTS = 96 + 8 * GAP;
+    AREAS.forEach(([area, names], ai) => names.forEach((name, j) => {
+      const slot = ai * (12 + GAP) + j + GAP / 2, a = (slot / SLOTS) * TAU - Math.PI / 2;
+      items.push({ name, area, ai, a, used: Math.round(4 + Math.pow(rnd(), 1.6) * 60), links: [] });
+    }));
+    const byName = new Map(items.map((it) => [it.name, it]));
+    const pt = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+    const R0 = 248, RL = 258, RB = 384, BL = 106;
+    mk("circle", { class: "disc", r: 498 }, svg);
+    const gLinks = mk("g", {}, svg), gRays = mk("g", {}, svg), gItems = mk("g", {}, svg);
+    mk("circle", { class: "ring", r: R0 }, svg);
+    // Background links: mostly within an area, some across, as a real workspace grows.
+    const links = [];
+    items.forEach((it, i) => {
+      for (let k = 0; k < 2; k++) {
+        const same = rnd() < 0.62, j = same ? it.ai * 12 + Math.floor(rnd() * 12) : Math.floor(rnd() * 96);
+        if (j === i || links.some((l) => (l.a === i && l.b === j) || (l.a === j && l.b === i))) continue;
+        const A = items[i], B = items[j], [x1, y1] = pt(A.a, R0), [x2, y2] = pt(B.a, R0);
+        const el = mk("path", { class: "lnk", d: `M${x1},${y1} Q${(x1 + x2) * 0.18},${(y1 + y2) * 0.18} ${x2},${y2}` }, gLinks);
+        const l = { a: i, b: j, el }; links.push(l); A.links.push(l); B.links.push(l);
+      }
+    });
+    const maxUsed = Math.max(...items.map((it) => it.used)), bw = (TAU * RB / SLOTS) * 0.62;
+    items.forEach((it) => {
+      const deg = it.a * 180 / Math.PI, flip = Math.cos(it.a) < 0, g = mk("g", { class: "it" }, gItems);
+      const [bx1, by1] = pt(it.a, RB), [bx2, by2] = pt(it.a, RB + 8 + (it.used / maxUsed) * (BL - 8));
+      it.bar = mk("line", { class: "bar", x1: bx1, y1: by1, x2: bx2, y2: by2, "stroke-width": bw }, g);
+      const label = it.name.length > 22 ? it.name.slice(0, 21) + "…" : it.name;
+      mk("text", { class: "lbl", transform: `rotate(${flip ? deg + 180 : deg})`, x: flip ? -RL : RL, y: 3, "text-anchor": flip ? "end" : "start" }, g).textContent = label;
+      const [hx1, hy1] = pt(it.a, R0), [hx2, hy2] = pt(it.a, RB + BL);
+      const hit = mk("line", { x1: hx1, y1: hy1, x2: hx2, y2: hy2, stroke: "transparent", "stroke-width": 22 }, g);
+      it.g = g;
+      hit.addEventListener("pointerenter", (e) => hover(it, e));
+      hit.addEventListener("pointermove", (e) => place(e));
+      hit.addEventListener("pointerleave", () => hover(null));
+    });
+    const hub = mk("g", {}, svg);
+    mk("circle", { class: "hub", r: 74 }, hub);
+    const hubN = mk("text", { class: "hub-n", y: 8, "text-anchor": "middle" }, hub), hubT = mk("text", { class: "hub-t", y: 32, "text-anchor": "middle" }, hub);
+    hubT.textContent = "notes used";
+    const col = (it) => `var(--t${it.ai})`;
+    // Side panel: question buttons, area key.
+    const qsEl = document.getElementById("rv-qs"), sum = document.getElementById("rv-sum"), list = document.getElementById("rv-list");
+    document.getElementById("rv-key").innerHTML = AREAS.map(([a], i) => `<li style="--c:var(--t${i})"><i></i>${a}</li>`).join("");
+    const btns = QS.map(([q], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "rv-q"; b.textContent = q; b.addEventListener("click", () => { auto = false; show(i); }); qsEl.appendChild(b); return b; });
+    let current = -1, auto = true;
+    const show = (qi) => {
+      current = qi;
+      btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === qi)));
+      const lit = new Set(QS[qi][1].map((n) => byName.get(n)));
+      fig.classList.add("dim");
+      items.forEach((it) => { const on = lit.has(it); it.g.classList.toggle("lit", on); it.bar.style.stroke = on ? col(it) : ""; });
+      links.forEach((l) => { const A = items[l.a], B = items[l.b], on = lit.has(A) && lit.has(B); l.el.style.stroke = on ? col(A) : ""; l.el.style.opacity = on ? ".8" : ""; });
+      gRays.textContent = "";
+      [...lit].forEach((it, k) => {
+        const [x, y] = pt(it.a, R0), [cx, cy] = pt(it.a + 0.5, 150), [ex, ey] = pt(it.a, 74);
+        const p = mk("path", { class: "ray", d: `M${x},${y} Q${cx},${cy} ${ex},${ey}`, pathLength: 1 }, gRays);
+        p.style.stroke = col(it);
+        if (!reduced) { p.style.strokeDasharray = "1"; p.style.strokeDashoffset = "1"; p.style.transition = `stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1) ${k * 0.04}s`; requestAnimationFrame(() => requestAnimationFrame(() => (p.style.strokeDashoffset = "0"))); }
+      });
+      hubN.textContent = lit.size;
+      const areas = new Set([...lit].map((it) => it.area)).size;
+      sum.innerHTML = `Orbital drew on <b>${lit.size} notes</b> from <b>${areas} areas</b>:`;
+      list.innerHTML = [...lit].sort((a, b) => a.ai - b.ai).map((it) => `<li style="--c:${col(it)}"><i></i>${it.name}</li>`).join("");
+    };
+    const place = (e) => { const r = fig.getBoundingClientRect(), tw = tip.offsetWidth; let x = e.clientX - r.left + 14; if (x + tw > r.width) x = e.clientX - r.left - tw - 14; tip.style.left = Math.max(0, x) + "px"; tip.style.top = e.clientY - r.top + 14 + "px"; };
+    const hover = (it, e) => {
+      items.forEach((o) => o.g.classList.remove("hov"));
+      links.forEach((l) => l.el.classList.remove("hot"));
+      if (!it) { tip.classList.remove("on"); return; }
+      it.g.classList.add("hov");
+      it.links.forEach((l) => { l.el.classList.add("hot"); });
+      tip.innerHTML = `<b>${it.name}</b>${it.area} · opened ${it.used} times · linked to ${it.links.length} notes`;
+      tip.classList.add("on"); place(e);
+    };
+    show(0);
+    // Cycle through the questions while the section is on screen, until someone picks one.
+    let timer = null;
+    new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && !reduced) { if (!timer) timer = setInterval(() => { if (auto) show((current + 1) % QS.length); }, 6000); }
+      else { clearInterval(timer); timer = null; }
+    }, { threshold: 0.3 }).observe(svg);
   })();
 
   // Growth chart: stacked weekly bars that rise when scrolled into view, with a tooltip per week.
