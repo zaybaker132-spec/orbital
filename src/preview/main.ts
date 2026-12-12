@@ -138,6 +138,8 @@ export function mountNeuralCore(container: HTMLElement, opts: CoreOptions = {}) 
   const eased: Record<string, number> = { thinking: 0, researching: 0, learning: 0, connecting: 0, opportunity: 0 };
   const connect = { until: 0, a: 0, b: 1 };
   let pulseStart = -99;
+  // Morph set from outside (e.g. by scrolling): 0 = knowledge map, 1 = orb. Eased so it glides.
+  let morphTarget: number | null = null;
 
   const resize = () => {
     const w = container.clientWidth, h = container.clientHeight;
@@ -171,6 +173,10 @@ export function mountNeuralCore(container: HTMLElement, opts: CoreOptions = {}) 
       u.uMorph.value = Math.min(1, Math.max(0, (it - INTRO_HOLD) / INTRO_MORPH));
       u.uSpin.value = it * 0.45;
       if (it > INTRO_HOLD + INTRO_MORPH + 0.5) { introStart = null; u.uMorph.value = 1; }
+    }
+    if (introStart === null && morphTarget !== null) {
+      u.uMorph.value += (morphTarget - u.uMorph.value) * (reduced ? 1 : Math.min(1, dt * 6));
+      u.uSpin.value = u.uMorph.value * 1.6;
     }
     for (const s of STATES) eased[s] += ((state === s ? 1 : 0) - eased[s]) * Math.min(1, dt * (state === s ? 2.2 : 1.1));
     u.uThinking.value = eased.thinking; u.uResearch.value = eased.researching; u.uLearning.value = eased.learning;
@@ -223,6 +229,8 @@ export function mountNeuralCore(container: HTMLElement, opts: CoreOptions = {}) 
     /** Voice animations: listening (with the mic level 0..1), speaking (word() on each spoken word), transcribing. */
     setVoice(v: Partial<Omit<VoiceSignal, "speakKick">>) { Object.assign(voice, v); },
     word() { voice.speakKick = Date.now(); },
+    /** Drive the map-to-orb formation directly, 0 (map) … 1 (orb), e.g. from scroll position. */
+    setMorph(p: number) { morphTarget = Math.min(1, Math.max(0, p)); },
     replay() { if (!reduced && !graphOnly) { introStart = -1; uniforms.uMorph.value = 0; } },
     /** Dark: particles add light onto black. Light: see-through canvas, particles painted normally. */
     setTheme(light: boolean) {
