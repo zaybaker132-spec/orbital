@@ -180,6 +180,37 @@
   .demo-note { font-size: 12px; color: var(--soft); margin: auto 0 0; }
   @media (max-width: 900px) { .demo { grid-template-columns: 1fr; } .demo-qs { grid-auto-flow: row; } }
 
+  /* Growth chart: a sample workspace's meaningful activity, week by week. Colours validated for colour-blind separation and contrast, per mode. */
+  .gc { --s1: #14a6d6; --s2: #a43bff; --s3: #d08a10; --s4: #f23ac8; }
+  html.light .gc { --s1: #0b8fc0; --s2: #8a2be2; --s3: #b8780a; --s4: #d0249e; }
+  .gc-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-top: 32px; }
+  .gc-hero b { display: block; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.05em; line-height: .9; }
+  .gc-hero span { display: block; margin-top: 8px; color: var(--mute); font-size: 14px; max-width: 34ch; }
+  .gc-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
+  .gc-legend li { display: flex; align-items: center; gap: 8px; }
+  .gc-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+  .gc-plot { position: relative; margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 18px 18px 8px; }
+  .gc-plot svg { display: block; width: 100%; height: 340px; overflow: visible; }
+  .gc-plot .grid { stroke: var(--line); }
+  .gc-plot .axis { fill: var(--soft); font-size: 11.5px; font-family: var(--sans); }
+  .gc-plot .dl { fill: var(--mute); font-size: 12px; font-family: var(--sans); }
+  .gc-plot rect.seg { transition: opacity .15s; }
+  .gc-plot g.col:hover rect.seg, .gc-plot g.col.on rect.seg { opacity: 1; }
+  .gc-plot.hovering rect.seg { opacity: .55; }
+  .gc-plot.hovering g.col.on rect.seg { opacity: 1; }
+  .gc-tip { position: absolute; pointer-events: none; min-width: 190px; background: rgb(var(--bgc)); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 12px 30px rgb(0 0 0 / .25); opacity: 0; transition: opacity .12s; }
+  .gc-tip.on { opacity: 1; }
+  .gc-tip h5 { margin: 0 0 6px; font-size: 12.5px; font-weight: 500; }
+  .gc-tip p { margin: 2px 0; display: flex; gap: 8px; align-items: center; color: var(--mute); }
+  .gc-tip p i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .gc-tip p b { margin-left: auto; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .gc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 12px; font-size: 12.5px; color: var(--soft); }
+  .gc-foot summary { cursor: pointer; color: var(--mute); }
+  .gc table { margin-top: 10px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .gc th, .gc td { padding: 4px 12px 4px 0; text-align: right; border-bottom: 1px solid var(--line); }
+  .gc th:first-child, .gc td:first-child { text-align: left; }
+  .gc th { font-weight: 500; color: var(--mute); }
+
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; margin-top: 36px; }
   .cols h3 { margin: 0 0 6px; font-weight: 400; font-size: 16px; }
   .cols p { margin: 0; color: var(--mute); font-size: 14px; }
@@ -589,6 +620,31 @@
   </div>
 </section>
 
+<section id="growth" class="gc" aria-labelledby="growth-title">
+  <div class="wrap">
+    <div class="label">Knowledge that compounds</div>
+    <h2 id="growth-title">Twelve weeks in one workspace</h2>
+    <p class="lede">Orbital measures growth that means something, not just how much you saved: findings checked against their sources, connections you confirmed, answers that helped and questions you closed.</p>
+    <div class="gc-top">
+      <div class="gc-hero"><b>13×</b><span>more meaningful growth in week 12 than in week 1</span></div>
+      <ul class="gc-legend" aria-label="Legend">
+        <li style="--c:var(--s1)"><i></i>Verified findings</li>
+        <li style="--c:var(--s2)"><i></i>Confirmed connections</li>
+        <li style="--c:var(--s3)"><i></i>Helpful answers</li>
+        <li style="--c:var(--s4)"><i></i>Resolved questions</li>
+      </ul>
+    </div>
+    <div class="gc-plot" id="gc-plot">
+      <svg id="gc-svg" role="img" aria-label="Stacked bars for weeks 1 to 12. Weekly meaningful activity grows from 6 in week 1 to 81 in week 12; the table below has every value."></svg>
+      <div class="gc-tip" id="gc-tip" role="status"></div>
+    </div>
+    <div class="gc-foot">
+      <span>Sample workspace, for illustration. In the app, Core and activity shows the same chart from your own data.</span>
+      <details><summary>Show the numbers</summary><div id="gc-table"></div></details>
+    </div>
+  </div>
+</section>
+
 <section id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="label">Before and after</div>
@@ -836,6 +892,92 @@
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
     addEventListener("resize", () => { build(); update(); });
     build();
+  })();
+
+  // Growth chart: stacked weekly bars that rise when scrolled into view, with a tooltip per week.
+  (() => {
+    const svg = document.getElementById("gc-svg");
+    if (!svg) return;
+    const SERIES = [
+      ["Verified findings", "--s1", [3, 4, 4, 6, 7, 8, 9, 11, 12, 14, 15, 17]],
+      ["Confirmed connections", "--s2", [2, 3, 5, 6, 8, 10, 12, 15, 18, 21, 25, 29]],
+      ["Helpful answers", "--s3", [1, 2, 3, 5, 6, 8, 11, 13, 16, 19, 23, 27]],
+      ["Resolved questions", "--s4", [0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8]],
+    ];
+    const W = 12, totals = Array.from({ length: W }, (_, w) => SERIES.reduce((a, s) => a + s[2][w], 0));
+    const plot = document.getElementById("gc-plot"), tip = document.getElementById("gc-tip"), NS = "http://www.w3.org/2000/svg";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let grow = reduced ? 1 : 0, cols = [];
+    const mk = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); (p || svg).appendChild(n); return n; };
+    // Table view: every value, for screen readers and anyone who wants the numbers.
+    document.getElementById("gc-table").innerHTML = "<table><thead><tr><th>Week</th>" + SERIES.map((s) => `<th>${s[0]}</th>`).join("") + "<th>Total</th></tr></thead><tbody>" +
+      totals.map((t, w) => `<tr><td>${w + 1}</td>${SERIES.map((s) => `<td>${s[2][w]}</td>`).join("")}<td>${t}</td></tr>`).join("") + "</tbody></table>";
+    const draw = () => {
+      const width = svg.clientWidth, height = svg.clientHeight, narrow = width < 560;
+      const padL = 30, padR = narrow ? 8 : 170, padT = 10, padB = 26, ih = height - padT - padB, iw = width - padL - padR;
+      const max = 90, y = (v) => padT + ih - (v / max) * ih, band = iw / W, bw = Math.min(46, band * 0.62);
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.textContent = "";
+      for (const v of [0, 30, 60, 90]) {
+        mk("line", { class: "grid", x1: padL, x2: padL + iw, y1: y(v), y2: y(v) });
+        mk("text", { class: "axis", x: padL - 8, y: y(v) + 4, "text-anchor": "end" }).textContent = v;
+      }
+      cols = [];
+      for (let w = 0; w < W; w++) {
+        const x = padL + band * w + (band - bw) / 2, g = mk("g", { class: "col" });
+        if (!narrow || w % 2 === 1) mk("text", { class: "axis", x: x + bw / 2, y: height - 6, "text-anchor": "middle" }, g).textContent = (narrow ? "" : "W") + (w + 1);
+        let acc = 0;
+        const segs = SERIES.map((s, i) => {
+          const v = s[2][w], top = i === SERIES.length - 1 || SERIES.slice(i + 1).every((t) => t[2][w] === 0);
+          const r = mk("rect", { class: "seg", x, width: bw, rx: top ? 4 : 0 }, g);
+          r.style.fill = `var(${s[1]})`;
+          const seg = { r, from: acc, v, top }; acc += v; return seg;
+        });
+        // Hit area: the whole column, taller than the bars.
+        const hit = mk("rect", { x: padL + band * w, y: padT, width: band, height: ih, fill: "transparent" }, g);
+        hit.addEventListener("pointerenter", () => hover(w, x + bw / 2, g));
+        hit.addEventListener("pointerleave", () => hover(-1));
+        cols.push({ segs, g });
+      }
+      // Direct labels at the end of the last bar (wide screens).
+      if (!narrow) {
+        const x = padL + band * (W - 1) + (band + bw) / 2 + 10; let acc = 0;
+        SERIES.forEach((s) => { const mid = acc + s[2][W - 1] / 2; acc += s[2][W - 1]; mk("text", { class: "dl", x, y: y(mid) + 4 }).textContent = `${s[0]} ${s[2][W - 1]}`; });
+      }
+      paint();
+    };
+    // 2px gap between stacked segments; each week rises a little after the one before.
+    const paint = () => {
+      const height = svg.clientHeight, ih = height - 36, y = (v) => 10 + ih - (v / 90) * ih;
+      cols.forEach((c, w) => {
+        const k = Math.min(1, Math.max(0, grow * 1.6 - w * 0.05)), e = 1 - Math.pow(1 - k, 3);
+        c.segs.forEach((s) => {
+          const y0 = y(s.from * e), y1 = y((s.from + s.v) * e), h = Math.max(0, y0 - y1 - (s.v ? 2 : 0));
+          s.r.setAttribute("y", y1); s.r.setAttribute("height", s.v ? h : 0);
+        });
+      });
+    };
+    const hover = (w, cx, g) => {
+      cols.forEach((c) => c.g.classList.remove("on"));
+      plot.classList.toggle("hovering", w >= 0);
+      if (w < 0) { tip.classList.remove("on"); return; }
+      g.classList.add("on");
+      tip.innerHTML = `<h5>Week ${w + 1} · ${totals[w]} in total</h5>` + SERIES.map((s) => `<p style="--c:var(${s[1]})"><i></i>${s[0]}<b>${s[2][w]}</b></p>`).join("");
+      tip.classList.add("on");
+      const pw = plot.clientWidth, tw = tip.offsetWidth;
+      const px = cx + 18; tip.style.left = Math.max(8, px > pw / 2 ? px - tw - 34 : px + 34) + "px";
+      tip.style.top = "20px";
+    };
+    new ResizeObserver(draw).observe(svg);
+    if (!reduced) {
+      const io = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        const t0 = performance.now();
+        const step = (t) => { grow = Math.min(1, (t - t0) / 1400); paint(); if (grow < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }, { threshold: 0.35 });
+      io.observe(svg);
+    }
   })();
 
   // Before / after slider
