@@ -405,6 +405,8 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 4px rgb(var(--fgc) / 0.12); }
   .btn.ghost { color: var(--fg); background: transparent; border-color: var(--line-strong); }
   .btn small { font-weight: 400; opacity: .6; font-size: 12.5px; }
+  .dl-sub a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; pointer-events: auto; }
+  .dl-sub a:hover { color: var(--fg); text-decoration-color: currentColor; }
   .hero .cta { pointer-events: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
   .hero .cta .meta { font-size: 12.5px; color: var(--soft); }
   .hero .dl-sub { pointer-events: auto; margin: 10px 0 0; font-size: 12.5px; color: var(--soft); }
@@ -459,10 +461,10 @@
       <h1><span>Your</span><span>intelligence.</span><span>Compounding.</span></h1>
       <p class="sub">Orbital remembers what matters, connects your ideas and researches with verified sources. Free, and your data stays on your computer.</p>
       <div class="cta">
-        <a class="btn" href="#beta">Register for beta</a>
-        <a class="btn ghost" href="#tour">Take the tour</a>
+        <a class="btn" id="dl-now" href="https://github.com/zaybaker132-spec/orbital/releases/latest" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download now</a>
+        <a class="btn ghost" href="#beta">Register for beta</a>
       </div>
-      <p class="dl-sub">Beta for Mac, Windows and Linux</p>
+      <p class="dl-sub" id="dl-sub">Free beta for <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-AppleChip.dmg">Mac (Apple chip)</a>, <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Mac-Intel.dmg">Mac (Intel)</a>, <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Windows.exe">Windows</a> and <a href="https://github.com/zaybaker132-spec/orbital/releases/latest/download/Orbital-Linux.AppImage">Linux</a></p>
     </div>
   </div>
   <a class="scroll-cue" href="#why" aria-label="Scroll down to Why Orbital"></a>
@@ -1382,6 +1384,30 @@
       requestAnimationFrame(step);
     }, { threshold: 0.2 });
     io.observe(fig);
+  })();
+
+  // Download now: the latest release for this computer. Links point at /releases/latest so new versions need no edit.
+  (() => {
+    const btn = document.getElementById("dl-now"), sub = document.getElementById("dl-sub");
+    if (!btn) return;
+    const base = "https://github.com/zaybaker132-spec/orbital/releases/latest/download/";
+    const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const mobile = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(plat));
+    let file = null, label = "";
+    if (mobile) { btn.href = "#beta"; btn.removeAttribute("download"); btn.lastChild.textContent = "Register for beta"; btn.nextElementSibling.remove(); sub.innerHTML = "Orbital runs on Mac, Windows and Linux. Register and we'll email you a link for your computer."; return; }
+    if (/Mac/i.test(plat)) {
+      // Apple chip unless the graphics report Intel (Safari and Chrome on Intel Macs do).
+      let intel = false;
+      try { const gl = document.createElement("canvas").getContext("webgl"); const ext = gl && gl.getExtension("WEBGL_debug_renderer_info"); intel = !!ext && /Intel/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)); } catch {}
+      file = intel ? "Orbital-Mac-Intel.dmg" : "Orbital-Mac-AppleChip.dmg"; label = intel ? "Mac (Intel)" : "Mac (Apple chip)";
+    } else if (/Win/i.test(plat)) { file = "Orbital-Windows.exe"; label = "Windows"; }
+    else if (/Linux|X11/i.test(plat + ua)) { file = "Orbital-Linux.AppImage"; label = "Linux"; }
+    if (!file) return;
+    btn.href = base + file;
+    btn.lastChild.textContent = "Download now";
+    btn.setAttribute("aria-label", `Download Orbital for ${label}`);
+    const others = [...sub.querySelectorAll("a")].filter((a) => !a.href.endsWith(file));
+    sub.innerHTML = `Free beta for ${label}. Other versions: ` + others.map((a) => a.outerHTML).join(", ");
   })();
 
   // Growth chart: stacked weekly bars that rise when scrolled into view, with a tooltip per week.
