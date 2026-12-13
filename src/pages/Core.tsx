@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { NeuralCore } from "@/neural/NeuralCore";
 import { useResource, invalidate } from "@/lib/resource";
 import { api } from "@/lib/api";
@@ -11,6 +11,7 @@ import { Section } from "@/components/RightPanel";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { KnowledgeRing } from "@/components/KnowledgeRing";
 import { KnowledgeLayers } from "@/components/KnowledgeLayers";
+import { SourcesDisagree } from "@/components/SourcesDisagree";
 import { tx } from "@/i18n";
 
 const STATE_COPY: Record<string, string> = {
@@ -133,6 +134,7 @@ function Dashboard({ data }: { data: any }) {
       <div className="mt-10"><ContributionGraph title={tx("Your activity")} /></div>
       <KnowledgeRing suggestions={clusters.map((c: any) => c.label)} />
       <KnowledgeLayers />
+      <SourcesDisagree />
       <Timeline weekly={data.timeline.weekly} />
     </>
   );
@@ -185,7 +187,6 @@ function Timeline({ weekly }: { weekly: { week: string; type: string; n: number 
 
 function Maintenance() {
   const { data } = useResource<any>("/growth/maintenance");
-  const navigate = useNavigate();
   if (!data) return null;
   const resolve = async (id: string, status: "resolved" | "dismissed") => {
     try { await api.patch(`/gaps/${id}`, { status }); invalidate("/growth"); } catch (e) { toastError(e); }
@@ -193,9 +194,7 @@ function Maintenance() {
   const research = async (id: string) => {
     try { const r = await api.post(`/gaps/${id}/research`); toast(tx("Research started"), { action: { label: "Open", to: `/research/${r.id}` } }); invalidate("/research"); } catch (e) { toastError(e); }
   };
-  const edge = async (id: string, status: "confirmed" | "rejected") => {
-    try { await api.patch(`/edges/${id}`, { status }); invalidate("/growth", "/graph"); } catch (e) { toastError(e); }
-  };
+
   return (
     <>
       <section id="questions" className="mt-12 scroll-mt-6">
@@ -215,21 +214,6 @@ function Maintenance() {
         )}
       </section>
       <MaintenanceSummary />
-      {data.contradictions.length > 0 && (
-        <section className="mt-8">
-          <Group title={tx("Possible contradictions in your knowledge graph")}>
-            {data.contradictions.map((c: any) => (
-              <Row key={c.id} actions={<>
-                <Button size="sm" variant="ghost" onClick={async () => { try { const r = await api.post(`/edges/${c.id}/investigate`); invalidate("/research"); navigate(`/research/${r.id}`); } catch (e) { toastError(e); } }}>{tx("Investigate in the lab")}</Button>
-                {c.status === "suggested" ? <><Button size="sm" variant="ghost" onClick={() => edge(c.id, "confirmed")}>{tx("Confirm conflict")}</Button><Button size="sm" variant="ghost" onClick={() => edge(c.id, "rejected")}>{tx("Not a conflict")}</Button></> : <Badge tone="warn">{tx("confirmed")}</Badge>}
-              </>}>
-                <Link to={`/connections?node=${c.a_id}`} className="hover:underline">{c.a_title}</Link> <span className="text-mute">{tx("contradicts")}</span> <Link to={`/connections?node=${c.b_id}`} className="hover:underline">{c.b_title}</Link>
-                {c.rationale && <span className="mt-0.5 block text-[0.76rem] text-mute">{c.rationale}</span>}
-              </Row>
-            ))}
-          </Group>
-        </section>
-      )}
     </>
   );
 }
@@ -256,13 +240,6 @@ function MaintenanceSummary() {
     </section>
   );
 }
-
-const Group = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="mt-5"><h3 className="text-[0.84rem] text-white">{title}</h3><ul className="mt-2 divide-y divide-line">{children}</ul></div>
-);
-const Row = ({ children, actions }: { children: React.ReactNode; actions: React.ReactNode }) => (
-  <li className="flex items-start gap-4 py-2.5"><div className="min-w-0 flex-1 text-[0.86rem] leading-relaxed text-white/90">{children}</div><div className="flex shrink-0 items-center gap-1">{actions}</div></li>
-);
 
 function RecentActivity() {
   const { data } = useResource<any>("/growth");

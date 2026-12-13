@@ -2140,3 +2140,59 @@
 5160|Origine
 5161|Éléments
 5162|Part
+5163|Tout est à jour pour l'instant.
+5164|Demander à Orbital, avec les notes correspondantes jointes
+5165|La question joint le document le plus pertinent.
+5166|La question joint les {n} documents les plus pertinents.
+5167|Les deux sont justes
+5168|Cliquez pour les relier →
+5169|Conflit confirmé
+5170|Le relier à
+5171|Les notes reliées ressortent ensemble dans les réponses, la recherche et l'anneau.
+5172|Chaque élément de votre graphe a au moins un lien confirmé.
+5173|Tout ce que contient cet espace de travail, empilé par origine. L'épaisseur de chaque couche correspond à sa part de ce que vous avez enregistré. La couche grise du haut est ce qui n'est encore relié à rien : cliquez dessus pour relier ces éléments.
+5174|Tout est relié.
+5175|Terminer plus tard
+5176|Examiner
+5177|Garder celle-ci
+5178|Garder celle-ci · sans doute la plus récente
+5179|Les deux ont été gardées
+5180|Touches : 1–3 pour relier, → pour continuer
+5181|Relier
+5182|Relier {n} élément
+5183|Relier {n} éléments
+5184|Relié
+5185|Suivant
+5186|Sans rapport
+5187|Rien de proche pour le moment
+5188|Résolu ; l'autre a été archivée
+5189|Cherchez ci-dessous à quoi il se rattache, ou passez-le pour l'instant.
+5190|Chercher autre chose à quoi le relier…
+5191|Le voir sur le Noyau
+5192|Tout afficher ({n})
+5193|Afficher moins
+5194|Passer
+5195|Les sources se contredisent
+5196|Des éléments de votre savoir qui ne peuvent pas être vrais en même temps. Orbital met en évidence ce qui diffère ; vous décidez lequel est juste, et les réponses suivent votre choix dès lors.
+5197|Le voir grandir
+5198|Vous avez créé {n} nouveau lien.
+5199|Vous avez créé {n} nouveaux liens.
+5200|vient de
+5201|dépend de
+5202|approfondit
+5203|explique
+5204|pas encore relié à quoi que ce soit
+5205|lié à
+5206|semblable à
+5207|suggéré
+5208|appuie
+5209|{n} élément de votre graphe sans lien confirmé pour l'instant
+5210|{n} élément enregistré
+5211|{n} éléments de votre graphe sans lien confirmé pour l'instant
+5212|{n} éléments enregistrés
+5213|{n} lien créé
+5214|{n} liens créés
+5215|{n} autre élément attend la prochaine fois.
+5216|{n} autres éléments attendent la prochaine fois.
+5217|{n} sur {total}
+5218|{p} % de correspondance

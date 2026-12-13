@@ -11,11 +11,11 @@ import { tn, tx } from "@/i18n";
  * the material Orbital has to work with when answering it.
  */
 
-type Node = { id: string; kind: string; title: string; summary: string | null; access_count: number };
+type Node = { id: string; kind: string; title: string; summary: string | null; access_count: number; ref_type?: string | null; ref_id?: string | null };
 type Edge = { id: string; source_id: string; target_id: string; status: string };
 
 // The Core's palette, as on the Connections page; light mode uses deeper steps of the same hues.
-const KINDS: [string, string, string, string][] = [
+export const KINDS: [string, string, string, string][] = [
   ["concept", "Concepts", "#ff2bd6", "#c81f95"],
   ["note", "Notes", "#1fd0ff", "#0891b2"],
   ["document", "Documents", "#2f7dff", "#2563eb"],
@@ -109,6 +109,14 @@ export function KnowledgeRing({ suggestions = [] }: { suggestions?: string[] }) 
   const hoverLinks = hover ? new Set(items[hover.i].links) : null;
   const active = lit.size > 0;
   const kindsShown = [...new Set(items.map((it) => it.ki))].sort((a, b) => a - b);
+  // The documents that matched best (in score order) travel with the question, so the answer reads them in full.
+  const attachable = [...lit.entries()].filter(([, v]) => v === "match").map(([i]) => items[i].n)
+    .filter((n) => n.ref_type === "document" && n.ref_id).slice(0, 5);
+  const ask = () => {
+    const question = q.trim();
+    if (question.length < 3) return;
+    navigate("/", { state: { ask: question, attach: attachable.map((n) => ({ id: n.ref_id!, title: n.title })) } });
+  };
   const litList = [...lit.keys()].sort((a, b) => items[a].ki - items[b].ki || (lit.get(a) === "match" ? -1 : 1));
 
   return (
@@ -190,8 +198,16 @@ export function KnowledgeRing({ suggestions = [] }: { suggestions?: string[] }) 
         </div>
 
         <div>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Ask about something…")} aria-label={tx("Ask about something…")}
-            className="w-full rounded-xl border border-line bg-transparent px-4 py-3 text-[0.9rem] text-white outline-none transition-colors placeholder:text-mute-soft focus:border-line-strong" />
+          <form onSubmit={(e) => { e.preventDefault(); ask(); }} className="relative">
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Ask about something…")} aria-label={tx("Ask about something…")}
+              className="w-full rounded-xl border border-line bg-transparent py-3 pl-4 pr-[7.5rem] text-[0.9rem] text-white outline-none transition-colors placeholder:text-mute-soft focus:border-line-strong" />
+            {q.trim().length >= 3 && (
+              <button type="submit" title={tx("Ask Orbital, with the matching notes attached")}
+                className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-[0.78rem] font-medium text-black transition-opacity hover:opacity-90">
+                {tx("Ask Orbital")} <span aria-hidden="true">→</span>
+              </button>
+            )}
+          </form>
           {suggestions.length > 0 && (
             <div className="mt-2.5 flex flex-wrap gap-2">
               {suggestions.slice(0, 4).map((s) => (
@@ -207,6 +223,9 @@ export function KnowledgeRing({ suggestions = [] }: { suggestions?: string[] }) 
               : active ? tx("{n} matches and {m} connected items.", { n: [...lit.values()].filter((v) => v === "match").length, m: [...lit.values()].filter((v) => v === "near").length })
               : tx("Nothing in your graph matches that yet.")}
           </p>
+          {active && attachable.length > 0 && (
+            <p className="mt-1 text-[0.74rem] text-mute-soft">{tn(attachable.length, "Asking attaches the best-matching document.", "Asking attaches the {n} best-matching documents.")}</p>
+          )}
           {active && (
             <ul className="mt-3 max-h-[260px] columns-2 gap-4 overflow-y-auto text-[0.8rem]">
               {litList.map((i) => (

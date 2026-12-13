@@ -2140,3 +2140,59 @@
 5160|Origen
 5161|Elementos
 5162|Parte
+5163|Todo al día por ahora.
+5164|Preguntar a Orbital, con las notas coincidentes adjuntas
+5165|Al preguntar se adjunta el documento que mejor coincide.
+5166|Al preguntar se adjuntan los {n} documentos que mejor coinciden.
+5167|Las dos son correctas
+5168|Haz clic para vincularlos →
+5169|Conflicto confirmado
+5170|Conectarlo con
+5171|Las notas conectadas aparecen juntas en respuestas, búsquedas y el anillo.
+5172|Cada elemento de tu grafo tiene al menos un vínculo confirmado.
+5173|Todo lo que hay en este espacio de trabajo, apilado por origen. El grosor de cada capa es su parte de lo que has guardado. La capa gris de arriba es lo que aún no está conectado con nada: haz clic en ella para vincular esos elementos.
+5174|Todo está conectado.
+5175|Terminar más tarde
+5176|Investigar
+5177|Quedarme con esta
+5178|Quedarme con esta · probablemente actual
+5179|Se conservaron las dos
+5180|Teclas: 1–3 para vincular, → para seguir
+5181|Vincular
+5182|Vincular {n} elemento
+5183|Vincular {n} elementos
+5184|Vinculado
+5185|Siguiente
+5186|No relacionado
+5187|Nada parecido todavía
+5188|Resuelto; la otra se archivó
+5189|Busca abajo algo con lo que encaje, o sáltalo por ahora.
+5190|Busca otra cosa con la que conectarlo…
+5191|Verlo en el Núcleo
+5192|Mostrar las {n}
+5193|Mostrar menos
+5194|Saltar
+5195|Las fuentes no coinciden
+5196|Cosas de tu conocimiento que no pueden ser ciertas a la vez. Orbital resalta lo que difiere; tú decides cuál es correcta y, desde entonces, las respuestas usan tu elección.
+5197|Ver cómo crece
+5198|Has creado {n} conexión nueva.
+5199|Has creado {n} conexiones nuevas.
+5200|viene de
+5201|depende de
+5202|amplía
+5203|explica
+5204|aún sin conexión con nada
+5205|relacionado con
+5206|similar a
+5207|sugerido
+5208|respalda
+5209|{n} elemento de tu grafo aún sin vínculos confirmados
+5210|{n} elemento guardado
+5211|{n} elementos de tu grafo aún sin vínculos confirmados
+5212|{n} elementos guardados
+5213|{n} vínculo creado
+5214|{n} vínculos creados
+5215|Queda {n} elemento más para la próxima vez.
+5216|Quedan {n} elementos más para la próxima vez.
+5217|{n} de {total}
+5218|{p}% de coincidencia

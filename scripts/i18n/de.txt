@@ -2140,3 +2140,59 @@
 5160|Quelle
 5161|Einträge
 5162|Anteil
+5163|Für den Moment ist alles erledigt.
+5164|Orbital fragen, mit den passenden Notizen im Anhang
+5165|Beim Fragen wird das passendste Dokument angehängt.
+5166|Beim Fragen werden die {n} passendsten Dokumente angehängt.
+5167|Beide stimmen
+5168|Klicken, um sie zu verknüpfen →
+5169|Widerspruch bestätigt
+5170|Verknüpfen mit
+5171|Verknüpfte Notizen tauchen gemeinsam in Antworten, in der Suche und im Ring auf.
+5172|Jeder Eintrag in deinem Graphen hat mindestens eine bestätigte Verknüpfung.
+5173|Alles in diesem Arbeitsbereich, nach Quelle gestapelt. Die Dicke jeder Schicht ist ihr Anteil an dem, was du gespeichert hast. Die graue Schicht oben ist, was noch mit nichts verbunden ist: Klicke darauf, um diese Einträge zu verknüpfen.
+5174|Alles ist verknüpft.
+5175|Später fertig machen
+5176|Untersuchen
+5177|Diese behalten
+5178|Diese behalten · wohl aktuell
+5179|Beide behalten
+5180|Tasten: 1–3 zum Verknüpfen, → für weiter
+5181|Verknüpfen
+5182|{n} Eintrag verknüpfen
+5183|{n} Einträge verknüpfen
+5184|Verknüpft
+5185|Weiter
+5186|Kein Zusammenhang
+5187|Noch nichts Ähnliches
+5188|Gelöst; die andere wurde archiviert
+5189|Suche unten nach etwas, wozu es gehört, oder überspringe es vorerst.
+5190|Nach etwas anderem zum Verknüpfen suchen…
+5191|Im Kern ansehen
+5192|Alle {n} anzeigen
+5193|Weniger anzeigen
+5194|Überspringen
+5195|Quellen widersprechen sich
+5196|Dinge in deinem Wissen, die nicht beide stimmen können. Orbital hebt hervor, was sich unterscheidet; du entscheidest, was richtig ist, und Antworten nutzen ab dann deine Wahl.
+5197|Wachsen sehen
+5198|Du hast {n} neue Verknüpfung erstellt.
+5199|Du hast {n} neue Verknüpfungen erstellt.
+5200|stammt aus
+5201|hängt ab von
+5202|erweitert
+5203|erklärt
+5204|noch mit nichts verbunden
+5205|verwandt mit
+5206|ähnlich wie
+5207|vorgeschlagen
+5208|stützt
+5209|{n} Eintrag in deinem Graphen noch ohne bestätigte Verknüpfung
+5210|{n} Eintrag gespeichert
+5211|{n} Einträge in deinem Graphen noch ohne bestätigte Verknüpfung
+5212|{n} Einträge gespeichert
+5213|{n} Verknüpfung erstellt
+5214|{n} Verknüpfungen erstellt
+5215|{n} weiterer Eintrag wartet aufs nächste Mal.
+5216|{n} weitere Einträge warten aufs nächste Mal.
+5217|{n} von {total}
+5218|{p} % Übereinstimmung

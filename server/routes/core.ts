@@ -1,3 +1,4 @@
+import { countUnlinked, dismissPair, listUnlinked } from "../engines/linkup.js";
 import { Router } from "express";
 import { assertPro } from "../lib/plan.js";
 import crypto from "node:crypto";
@@ -333,18 +334,32 @@ api.get("/graph/layers", ah(async (req, res) => {
        (SELECT count(*) FROM memories WHERE workspace_id=$1)::int AS memories,
        (SELECT count(*) FROM research_sources WHERE workspace_id=$1)::int AS sources,
        (SELECT count(*) FROM media WHERE workspace_id=$1 AND status='complete')::int AS media,
-       (SELECT count(*) FROM knowledge_nodes n WHERE n.workspace_id=$1 AND NOT EXISTS (
-          SELECT 1 FROM knowledge_edges e WHERE e.workspace_id=$1 AND e.status <> 'rejected' AND (e.source_id=n.id OR e.target_id=n.id)))::int AS unlinked,
        (SELECT count(*) FROM knowledge_nodes WHERE workspace_id=$1)::int AS nodes`, [w]);
   const x = r.rows[0];
+  // When each item arrived, by month, for the "watch it grow" replay. Counts only.
+  const hist = await db().query<{ src: string; m: string; n: number }>(
+    `SELECT src, to_char(date_trunc('month', created_at), 'YYYY-MM') AS m, count(*)::int AS n FROM (
+       SELECT CASE WHEN kind='web_clip' THEN 'clips' WHEN kind IN ('pdf','docx','xlsx','pptx','image','text') THEN 'files' ELSE 'notes' END AS src, created_at FROM documents WHERE workspace_id=$1
+       UNION ALL SELECT 'chats', created_at FROM conversations WHERE workspace_id=$1
+       UNION ALL SELECT 'memories', created_at FROM memories WHERE workspace_id=$1
+       UNION ALL SELECT 'sources', retrieved_at FROM research_sources WHERE workspace_id=$1
+       UNION ALL SELECT 'media', created_at FROM media WHERE workspace_id=$1 AND status='complete'
+     ) t GROUP BY 1, 2 ORDER BY 2`, [w]);
   res.json({
+    history: hist.rows,
     layers: [
       { id: "notes", count: x.notes }, { id: "files", count: x.files }, { id: "clips", count: x.clips },
       { id: "chats", count: x.chats }, { id: "memories", count: x.memories }, { id: "sources", count: x.sources },
       { id: "media", count: x.media },
     ],
-    unlinked: x.unlinked, nodes: x.nodes,
+    unlinked: await countUnlinked(w), nodes: x.nodes,
   });
+}));
+
+// Link up: graph items with no confirmed connection, each with candidates to connect it to.
+api.get("/graph/unlinked", ah(async (req, res) => {
+  const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 24));
+  res.json(await listUnlinked(ws(req), limit));
 }));
 
 api.get("/nodes/:id", ah(async (req, res) => {
@@ -381,6 +396,14 @@ api.post("/edges", ah(async (req, res) => {
   const b = parse(z.object({ sourceId: z.uuid(), targetId: z.uuid(), relation: z.enum(RELATIONS), rationale: z.string().max(500).default("") }), req.body);
   if (b.sourceId === b.targetId) throw new HttpError(400, "A node can't connect to itself");
   res.status(201).json({ id: await createEdge(ws(req), b.sourceId, b.targetId, b.relation, b.rationale) });
+}));
+
+// "Not related": remembered so Link up doesn't offer the pair again.
+api.post("/edges/dismiss", ah(async (req, res) => {
+  const b = parse(z.object({ sourceId: z.uuid(), targetId: z.uuid() }), req.body);
+  if (b.sourceId === b.targetId) throw new HttpError(400, "A node can't connect to itself");
+  if (!(await dismissPair(ws(req), b.sourceId, b.targetId))) throw notFound("Node");
+  res.json({ ok: true });
 }));
 
 api.patch("/edges/:id", ah(async (req, res) => {

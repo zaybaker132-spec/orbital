@@ -131,6 +131,41 @@ test("graph: manual connections and suggestion review", async () => {
   if (suggested) assert.equal((await alice.req("PATCH", `/api/edges/${suggested.id}`, { status: "confirmed" })).data.id, suggested.id);
 });
 
+test("link up: unlinked items, candidates, link and dismiss", async () => {
+  const c = new Client();
+  assert.equal((await c.req("POST", "/api/auth/signup", { email: "carol@example.com", password: "a long enough password" })).status, 201);
+  for (const [title, body] of [
+    ["Pricing experiments", "Testing annual pricing and monthly pricing for the pro plan."],
+    ["Pricing page test", "A/B test of the pricing page: annual pricing shown first for the pro plan."],
+    ["Garden plans", "Tomatoes and basil along the south fence."],
+  ]) assert.equal((await c.req("POST", "/api/documents", { title, body })).status, 201);
+  await settle();
+
+  const first = await c.req("GET", "/api/graph/unlinked");
+  assert.equal(first.status, 200);
+  const layers = await c.req("GET", "/api/graph/layers");
+  assert.equal(first.data.total, layers.data.unlinked, "the grey layer and Link up agree");
+  const exp = first.data.items.find((i: any) => i.title === "Pricing experiments");
+  assert.ok(exp, "an unlinked note is listed");
+  const cand = exp.candidates.find((x: any) => x.title === "Pricing page test");
+  assert.ok(cand, "its closest note is offered");
+  assert.ok(Array.isArray(layers.data.history) && layers.data.history.some((h: any) => h.src === "notes" && /^\d{4}-\d{2}$/.test(h.m)), "monthly history for the replay");
+
+  // Dismissing remembers the decision; linking removes both notes from the grey layer.
+  const garden = first.data.items.find((i: any) => i.title === "Garden plans");
+  assert.equal((await c.req("POST", "/api/edges/dismiss", { sourceId: garden.id, targetId: exp.id })).status, 200);
+  if (cand.edgeId) assert.equal((await c.req("PATCH", `/api/edges/${cand.edgeId}`, { status: "confirmed" })).status, 200);
+  else assert.equal((await c.req("POST", "/api/edges", { sourceId: exp.id, targetId: cand.nodeId, relation: "related_to" })).status, 201);
+  const after = await c.req("GET", "/api/graph/unlinked");
+  assert.equal(after.data.total, first.data.total - 2, "both ends of the new link are now connected");
+  const g2 = after.data.items.find((i: any) => i.title === "Garden plans");
+  assert.ok(!g2?.candidates.some((x: any) => x.nodeId === exp.id), "a dismissed pair isn't offered again");
+
+  // Another account can't touch these items.
+  assert.equal((await bob.req("POST", "/api/edges/dismiss", { sourceId: garden.id, targetId: exp.id })).status, 404);
+  assert.equal((await bob.req("GET", "/api/graph/unlinked")).data.items.some((i: any) => i.id === exp.id), false);
+});
+
 test("projects: tasks, milestones, brief without AI", async () => {
   const p = await alice.req("POST", "/api/projects", { name: "Launch My SaaS", description: "Scheduling tool for local businesses", goals: "10 paying customers" });
   const ms = await alice.req("POST", `/api/projects/${p.data.id}/milestones`, { title: "Validate demand" });

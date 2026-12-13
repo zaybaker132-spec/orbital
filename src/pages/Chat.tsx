@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUp, Check, Copy, FileText, Paperclip, Square, ThumbsDown, ThumbsUp, Compass, X, FolderKanban, BookmarkPlus, Mic, AudioLines, Volume2 } from "lucide-react";
 import { api, streamPost } from "@/lib/api";
@@ -142,6 +142,18 @@ export function ChatPage() {
   };
 
   if (missing) return <NotFoundPage what="conversation" back={{ to: "/", label: "New conversation" }} />;
+  // "Ask this" from the knowledge ring: the question arrives with the notes it lit up, and is sent straight away.
+  const location = useLocation();
+  const asked = useRef(false);
+  useEffect(() => {
+    const st = location.state as { ask?: string; attach?: { id: string; title: string }[] } | null;
+    if (!st?.ask || asked.current || params.id) return;
+    asked.current = true;
+    navigate(location.pathname, { replace: true, state: null });
+    void send(st.ask.slice(0, 2000), (st.attach ?? []).slice(0, 5));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state]);
+
   return (
     <div className="flex h-full flex-col">
       {voice && <VoiceMode messages={messages} streaming={streaming} onSend={(t) => send(t, [])} onClose={() => setVoice(false)} onRemember={remember} canRemember={!!convId && can.write} />}

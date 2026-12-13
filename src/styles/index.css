@@ -126,3 +126,9 @@ html.light { --c-glow: 17 17 20; --glow-rim: 0.45; --glow-halo: 0.12; }
 .ring-ray { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ring-ray .9s cubic-bezier(.2, .7, .2, 1) forwards; }
 @keyframes ring-ray { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .ring-ray { animation: none; stroke-dashoffset: 0; } }
+
+/* Link up: each new item slides in; the disagreement line draws between the two cards. */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sd-dash { to { stroke-dashoffset: -16; } }
+.sd-line { animation: sd-dash 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sd-line { animation: none; } [class*="animate-[fadeIn"] { animation: none !important; } }

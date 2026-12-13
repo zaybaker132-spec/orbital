@@ -92,7 +92,8 @@ export async function maintenance(workspaceId: string) {
       [workspaceId],
     ),
     db().query(
-      `SELECT e.id, e.status, e.rationale, a.id AS a_id, a.title AS a_title, b.id AS b_id, b.title AS b_title
+      `SELECT e.id, e.status, e.rationale, a.id AS a_id, a.title AS a_title, a.kind AS a_kind, left(a.summary, 400) AS a_summary,
+         b.id AS b_id, b.title AS b_title, b.kind AS b_kind, left(b.summary, 400) AS b_summary
        FROM knowledge_edges e JOIN knowledge_nodes a ON a.id=e.source_id JOIN knowledge_nodes b ON b.id=e.target_id
        WHERE e.workspace_id=$1 AND e.relation='contradicts' AND e.status <> 'rejected' LIMIT 20`,
       [workspaceId],

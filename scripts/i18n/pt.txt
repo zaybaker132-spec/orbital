@@ -2140,3 +2140,59 @@
 5160|Origem
 5161|Itens
 5162|Parte
+5163|Tudo em dia por enquanto.
+5164|Perguntar ao Orbital, com as notas correspondentes anexadas
+5165|Ao perguntar, o documento mais relevante é anexado.
+5166|Ao perguntar, os {n} documentos mais relevantes são anexados.
+5167|As duas estão certas
+5168|Clique para ligá-los →
+5169|Conflito confirmado
+5170|Ligar a
+5171|Notas ligadas aparecem juntas nas respostas, na busca e no anel.
+5172|Cada item do seu grafo tem pelo menos uma ligação confirmada.
+5173|Tudo o que há neste espaço de trabalho, empilhado por origem. A espessura de cada camada é a sua parte do que você salvou. A camada cinza no topo é o que ainda não está ligado a nada: clique nela para ligar esses itens.
+5174|Tudo está ligado.
+5175|Terminar depois
+5176|Investigar
+5177|Manter esta
+5178|Manter esta · provavelmente a atual
+5179|As duas foram mantidas
+5180|Teclas: 1–3 para ligar, → para avançar
+5181|Ligar
+5182|Ligar {n} item
+5183|Ligar {n} itens
+5184|Ligado
+5185|Próximo
+5186|Não relacionado
+5187|Nada parecido ainda
+5188|Resolvido; a outra foi arquivada
+5189|Procure abaixo algo com que ele combine, ou pule por enquanto.
+5190|Procurar outra coisa para ligar…
+5191|Ver no Núcleo
+5192|Mostrar todas ({n})
+5193|Mostrar menos
+5194|Pular
+5195|As fontes discordam
+5196|Coisas no seu conhecimento que não podem ser verdade ao mesmo tempo. O Orbital destaca o que difere; você decide qual está certa, e as respostas passam a usar a sua escolha.
+5197|Ver crescer
+5198|Você criou {n} nova ligação.
+5199|Você criou {n} novas ligações.
+5200|vem de
+5201|depende de
+5202|amplia
+5203|explica
+5204|ainda não ligado a nada
+5205|relacionado a
+5206|semelhante a
+5207|sugerido
+5208|apoia
+5209|{n} item do seu grafo ainda sem ligações confirmadas
+5210|{n} item salvo
+5211|{n} itens do seu grafo ainda sem ligações confirmadas
+5212|{n} itens salvos
+5213|{n} ligação feita
+5214|{n} ligações feitas
+5215|Mais {n} item espera pela próxima vez.
+5216|Mais {n} itens esperam pela próxima vez.
+5217|{n} de {total}
+5218|{p}% de correspondência
