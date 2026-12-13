@@ -2196,3 +2196,116 @@
 5216|Mais {n} itens esperam pela próxima vez.
 5217|{n} de {total}
 5218|{p}% de correspondência
+5219|Um documento
+5220|Um projeto
+5221|Uma tese diz o que está bom, o que está ruim e o que precisa melhorar, e aponta as notas, tarefas e memórias por trás de cada ponto. O Orbital pode escrevê-la a partir do que você salvou, ou você escreve a sua e o Orbital confere com as suas notas.
+5222|Um tema
+5223|Adicionar um ponto
+5224|Adicionar
+5225|Adicionar tarefa
+5226|Adicionada às tarefas do projeto
+5227|Todas as camadas
+5228|Todas as teses
+5229|Outro ponto
+5230|Apoiado pelas suas notas
+5231|Maior = mais ligações
+5232|Trazer de volta
+5233|Trocar
+5234|Verificar de novo
+5235|Conferindo os seus números
+5236|Clique para abrir →
+5237|Criar um
+5238|Excluir tese
+5239|Excluir esta tese?
+5240|Tudo
+5241|Tudo o que há neste espaço de trabalho, empilhado por origem. A espessura de cada camada é a sua parte do que você salvou. Clique numa camada para abri-la e ver o que tem dentro. A camada cinza no topo é o que ainda não está ligado a nada: clique nela para ligar esses itens.
+5242|A partir das suas notas, tarefas e memórias, com as evidências de cada ponto.
+5243|Tenha uma leitura honesta sobre algo.
+5244|Pedir revisão ao Orbital
+5245|Ocultar pontos deixados de lado
+5246|Eu escrevo
+5247|Em Conexões
+5248|Ligado a {n} item
+5249|Ligado a {n} itens
+5250|Transformar em tarefa
+5251|Marcar como não resolvido
+5252|Marcar como resolvido
+5253|Mais ligados
+5254|Precisa melhorar
+5255|Novo ponto
+5256|Nova tese
+5257|Nenhuma tese ainda.
+5258|Ainda não ligado a nada
+5259|Nada sustenta isto
+5260|Nada nesta camada corresponde a “{q}”.
+5261|Nada corresponde.
+5262|Na sua lista de tarefas
+5263|Abrindo…
+5264|O Orbital revisou a sua tese
+5265|O Orbital acha que você deixou de fora
+5266|O Orbital escreve
+5267|A leitura do Orbital
+5268|Documento
+5269|Escolha um nó para ver o que tem dentro e a que ele se liga.
+5270|Ponto
+5271|Questionável
+5272|Verificação rápida, sem IA
+5273|Revisar de novo
+5274|Fazer uma verificação rápida
+5275|Salvar e pedir revisão ao Orbital
+5276|Diga numa frase
+5277|Buscar em {name}
+5278|Busque nas suas notas e documentos
+5279|Deixar de lado
+5280|Mostrando os {n} mais recentes. Busque para achar o resto.
+5281|Desde {when}
+5282|Resolvido:
+5283|Tarefa feita
+5284|As tarefas ficam em projetos, e você ainda não tem nenhum.
+5285|Arquivo de texto
+5286|Teses
+5287|Tese
+5288|Tese atualizada
+5289|Isso pode levar até um minuto.
+5290|Este documento
+5291|Este tipo de item não está no seu grafo de conhecimento, então não pode ser ligado.
+5292|Esta camada está vazia.
+5293|Tema
+5294|Recorte da web
+5295|Página da web
+5296|Sobre o quê?
+5297|O que está ruim
+5298|O que está bom
+5299|O bom, o ruim e o próximo passo
+5300|O que está bom, o que está ruim e o que precisa melhorar.
+5301|Quem escreve?
+5302|Por quê
+5303|Por quê (opcional)
+5304|Sem IA, é uma verificação rápida a partir dos seus números, para o seu espaço de trabalho ou um projeto.
+5305|Reescrever com o que você tem agora, mantendo o que continua valendo
+5306|Escrever a tese
+5307|Escreva a sua própria visão. O Orbital pode conferir cada ponto com as suas notas e dizer o que ficou de fora.
+5308|Escrever sobre um documento ou tema precisa de IA. Ative-a nas Configurações ou escreva a sua.
+5309|Escrita pelo Orbital
+5310|Você ainda não tem projetos.
+5311|A sua visão geral
+5312|A sua visão geral, em uma ou duas frases (opcional)
+5313|A sua tese
+5314|Todo o seu espaço de trabalho
+5315|ex.: meus preços, o plano de marketing, sono
+5316|revisada {when}
+5317|atualizada {when}
+5318|{done} de {all} problemas e pendências resolvidos
+5319|{g} bom, {b} ruim, {w} a fazer
+5320|{name} aberta: {n} itens mostrados como nós, unidos pelas suas ligações.
+5321|{n} ligados
+5322|{n} versão anterior
+5323|{n} versões anteriores
+5324|{n} ligação
+5325|{n} ligações
+5326|{n} ponto novo, marcado como Novo abaixo.
+5327|{n} pontos novos, marcados como Novo abaixo.
+5328|{n} ponto deixado de lado
+5329|{n} pontos deixados de lado
+5330|{n} ligação sugerida esperando em Conexões
+5331|{n} ligações sugeridas esperando em Conexões

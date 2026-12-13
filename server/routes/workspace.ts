@@ -590,6 +590,7 @@ workspace.get("/export", ah(async (req, res) => {
     knowledgeGaps: await t("SELECT * FROM knowledge_gaps WHERE workspace_id=$1"),
     feedback: await t("SELECT * FROM feedback WHERE workspace_id=$1"),
     hypotheses: await t("SELECT * FROM hypotheses WHERE workspace_id=$1"),
+    theses: await t("SELECT * FROM theses WHERE workspace_id=$1"),
     extractedKnowledge: await t("SELECT id, document_id, kind, title, detail, quote, subtype, date_text, sort_date, part, mentions, verified FROM extracted_items WHERE workspace_id=$1"),
     maintenance: await t("SELECT id, kind, title, reason, items, status, resolution, created_at, resolved_at FROM maintenance_suggestions WHERE workspace_id=$1"),
     // Personal to you, even in a shared workspace:

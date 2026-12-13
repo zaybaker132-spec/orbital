@@ -21,6 +21,8 @@ import { startAutomations } from "./engines/automation.js";
 import { startReminders } from "./engines/reminders.js";
 import { productivity } from "./routes/productivity.js";
 import { researchIntel } from "./routes/researchIntel.js";
+import { theses } from "./routes/theses.js";
+import { AIUnavailableError } from "./ai/provider.js";
 import { startFreshnessChecks } from "./engines/freshness.js";
 import { startMaintenance } from "./engines/maintenance.js";
 import "./engines/extraction.js";
@@ -122,6 +124,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", meetings);
   app.use("/api", productivity);
   app.use("/api", researchIntel);
+  app.use("/api", theses);
   app.use("/api", docs);
   app.use("/api", ops);
   app.use("/api", weather);
@@ -147,6 +150,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
 
   app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.message, code: err.code, ...((err as any).feature ? { feature: (err as any).feature } : {}) });
+    if (err instanceof AIUnavailableError) return res.status(503).json({ error: err.message, code: "ai_unavailable" });
     if (err?.type === "entity.too.large" || err?.code === "LIMIT_FILE_SIZE") return res.status(413).json({ error: "That upload is too large.", code: "too_large" });
     if (err?.type === "entity.parse.failed") return res.status(400).json({ error: "The request body isn't valid JSON.", code: "invalid_json" });
     if (err?.code === "LIMIT_UNEXPECTED_FILE" || err?.code === "LIMIT_FILE_COUNT") return res.status(400).json({ error: "Send one file in the \"file\" field.", code: "invalid_upload" });

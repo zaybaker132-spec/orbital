@@ -143,3 +143,39 @@ test("the API key never reaches the browser", async () => {
   const exp = await req("GET", "/api/export");
   assert.doesNotMatch(exp.text, /test-key-not-real/);
 });
+
+test("theses: Orbital writes one with evidence, reviews yours, and revisits keeping what still stands", async () => {
+  const p = await req("POST", "/api/projects", { name: "Salon scheduler", description: "Booking app for salons", goals: "10 paying salons" });
+  await req("POST", `/api/projects/${p.data.id}/tasks`, { title: "Interview owners" });
+  const t = await req("POST", "/api/theses", { subject: { type: "project", id: p.data.id }, mode: "ai" });
+  assert.equal(t.status, 201);
+  assert.equal(t.data.origin, "ai");
+  assert.equal(t.data.title, "Mock thesis");
+  assert.deepEqual(t.data.counts, { good: 1, bad: 1, work: 1 });
+  const good = t.data.points.find((x: any) => x.kind === "good");
+  assert.deepEqual(good.evidence, [{ type: "project", id: p.data.id, title: "Salon scheduler" }], "labels map to real items; unknown labels are dropped");
+  const call = mock.calls.at(-1)!;
+  assert.match(JSON.stringify(call.body), /Interview owners/, "the project's tasks are in the context");
+
+  // Mark the "bad" point done, then revisit: the good point keeps its id, the fixed one is recorded.
+  const bad = t.data.points.find((x: any) => x.kind === "bad");
+  await req("PATCH", `/api/theses/${t.data.id}/points/${bad.id}`, { status: "done" });
+  const re = await req("POST", `/api/theses/${t.data.id}/revisit`);
+  assert.equal(re.status, 200);
+  assert.ok(re.data.points.some((x: any) => x.id === good.id && x.fresh === false));
+  assert.deepEqual(re.data.history[0].fixed, ["Overdue work"]);
+
+  // Your own thesis, reviewed.
+  const mine = await req("POST", "/api/theses", { subject: { type: "workspace" }, mode: "user", points: [{ kind: "good", text: "I write a lot" }, { kind: "bad", text: "I never finish" }] });
+  const r = await req("POST", `/api/theses/${mine.data.id}/review`);
+  assert.equal(r.status, 200);
+  assert.equal(r.data.review_note, "Half of it holds up.");
+  assert.equal(r.data.points[0].review.verdict, "supported");
+  assert.equal(r.data.points[1].review.verdict, "unsupported");
+  const sug = r.data.points.find((x: any) => x.status === "suggested");
+  assert.equal(sug.text, "Mock missing point");
+  assert.deepEqual(r.data.counts, { good: 1, bad: 1, work: 0 }, "suggestions don't count until accepted");
+  const again = await req("POST", `/api/theses/${mine.data.id}/review`);
+  assert.equal(again.data.points.filter((x: any) => x.status === "suggested").length, 1, "re-reviewing replaces old suggestions");
+});
+

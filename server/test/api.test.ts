@@ -161,6 +161,20 @@ test("link up: unlinked items, candidates, link and dismiss", async () => {
   const g2 = after.data.items.find((i: any) => i.title === "Garden plans");
   assert.ok(!g2?.candidates.some((x: any) => x.nodeId === exp.id), "a dismissed pair isn't offered again");
 
+  // Opening the Notes layer lists what's inside, how connected each item is, and the links between them.
+  const notes = await c.req("GET", "/api/graph/layers/notes/items");
+  assert.equal(notes.status, 200);
+  const layersNow = await c.req("GET", "/api/graph/layers");
+  assert.equal(notes.data.total, layersNow.data.layers.find((l: any) => l.id === "notes").count, "the open layer and its slab agree");
+  const pe = notes.data.items.find((i: any) => i.title === "Pricing experiments");
+  const pt = notes.data.items.find((i: any) => i.title === "Pricing page test");
+  assert.ok(pe.links >= 1 && pe.nodeId && pe.href === `/knowledge/${pe.id}`);
+  assert.ok(notes.data.edges.some(([a, b]: string[]) => (a === pe.id && b === pt.id) || (a === pt.id && b === pe.id)), "the new link shows inside the layer");
+  const searched = await c.req("GET", "/api/graph/layers/notes/items?q=garden");
+  assert.deepEqual(searched.data.items.map((i: any) => i.title), ["Garden plans"]);
+  assert.equal((await c.req("GET", "/api/graph/layers/nope/items")).status, 404);
+  assert.equal((await bob.req("GET", "/api/graph/layers/notes/items")).data.items.some((i: any) => i.id === pe.id), false);
+
   // Another account can't touch these items.
   assert.equal((await bob.req("POST", "/api/edges/dismiss", { sourceId: garden.id, targetId: exp.id })).status, 404);
   assert.equal((await bob.req("GET", "/api/graph/unlinked")).data.items.some((i: any) => i.id === exp.id), false);
@@ -176,6 +190,59 @@ test("projects: tasks, milestones, brief without AI", async () => {
   const brief = await alice.req("GET", `/api/projects/${p.data.id}/brief`);
   assert.equal(brief.data.aiGenerated, false);
   assert.deepEqual(brief.data.facts.recentlyCompleted, ["Interview 5 salon owners"]);
+});
+
+test("theses without AI: a count-based check, your own thesis, points, tasks, and who can see them", async () => {
+  const p = await alice.req("POST", "/api/projects", { name: "Thesis project", description: "Testing theses", goals: "" });
+  const late = await alice.req("POST", `/api/projects/${p.data.id}/tasks`, { title: "Late task", dueDate: "2020-01-01" });
+  assert.equal(late.status, 201);
+
+  const basic = await alice.req("POST", "/api/theses", { subject: { type: "project", id: p.data.id }, mode: "ai" });
+  assert.equal(basic.status, 201);
+  assert.equal(basic.data.origin, "basic");
+  assert.ok(basic.data.points.some((x: any) => x.kind === "bad" && /Late task/.test(x.text) && x.evidence[0]?.id === late.data.id), "an overdue task is named, with evidence");
+  assert.ok(basic.data.points.some((x: any) => x.kind === "work" && /deadline/i.test(x.text)));
+  const wsBasic = await alice.req("POST", "/api/theses", { subject: { type: "workspace" }, mode: "ai" });
+  assert.equal(wsBasic.status, 201);
+  assert.equal((await alice.req("POST", "/api/theses", { subject: { type: "topic", topic: "pricing" }, mode: "ai" })).status, 503, "topics need AI");
+
+  // Your own thesis.
+  const mine = await alice.req("POST", "/api/theses", { subject: { type: "project", id: p.data.id }, mode: "user", statement: "Promising but slow.",
+    points: [{ kind: "good", text: "Good idea" }, { kind: "work", text: "Ship the beta" }] });
+  assert.equal(mine.status, 201);
+  assert.equal(mine.data.origin, "user");
+  assert.deepEqual(mine.data.counts, { good: 1, bad: 0, work: 1 });
+  assert.equal((await alice.req("POST", `/api/theses/${mine.data.id}/review`)).status, 503, "reviewing needs AI, and says so");
+  const added = await alice.req("POST", `/api/theses/${mine.data.id}/points`, { kind: "bad", text: "No users yet" });
+  assert.equal(added.data.counts.bad, 1);
+  const work = mine.data.points.find((x: any) => x.kind === "work");
+  const task = await alice.req("POST", `/api/theses/${mine.data.id}/points/${work.id}/task`, {});
+  assert.equal(task.status, 201);
+  assert.equal(task.data.task.project_id, p.data.id, "the task lands on the thesis's project");
+  const done = await alice.req("PATCH", `/api/theses/${mine.data.id}/points/${work.id}`, { status: "done" });
+  assert.equal(done.data.points.find((x: any) => x.id === work.id).status, "done");
+  const full = await alice.req("GET", `/api/theses/${mine.data.id}`);
+  assert.equal(full.data.tasks[task.data.task.id].done, false);
+
+  // Revisit without AI keeps the same points by their text.
+  const re = await alice.req("POST", `/api/theses/${basic.data.id}/revisit`);
+  assert.equal(re.status, 200);
+  assert.equal(re.data.history.length, 1);
+  const lateBefore = basic.data.points.find((x: any) => /Late task/.test(x.text));
+  assert.ok(re.data.points.some((x: any) => x.id === lateBefore.id), "a point that still stands keeps its identity");
+
+  const list = await alice.req("GET", `/api/theses?subjectType=project&subjectId=${p.data.id}`);
+  assert.equal(list.data.length, 2);
+  assert.ok(list.data.every((x: any) => !("points" in x) && x.counts));
+
+  // Another account sees nothing and can't touch it.
+  assert.equal((await bob.req("GET", `/api/theses/${mine.data.id}`)).status, 404);
+  assert.equal((await bob.req("POST", `/api/theses/${mine.data.id}/points`, { kind: "bad", text: "x" })).status, 404);
+  assert.equal((await bob.req("POST", "/api/theses", { subject: { type: "project", id: p.data.id }, mode: "user", points: [{ kind: "good", text: "x" }] })).status, 404);
+  assert.equal((await bob.req("GET", "/api/theses")).data.some((x: any) => x.id === mine.data.id), false);
+
+  assert.equal((await alice.req("DELETE", `/api/theses/${mine.data.id}`)).status, 204);
+  assert.equal((await alice.req("GET", `/api/theses/${mine.data.id}`)).status, 404);
 });
 
 test("opportunities: discovery refuses without AI; manual tracking works", async () => {

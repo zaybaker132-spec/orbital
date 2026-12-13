@@ -31,6 +31,7 @@ const MeetingsPage = lazy(() => import("./pages/Meetings").then((m) => ({ defaul
 const MeetingRoomPage = lazy(() => import("./pages/MeetingRoom").then((m) => ({ default: m.MeetingRoomPage })));
 const RemindersPage = lazy(() => import("./pages/Reminders").then((m) => ({ default: m.RemindersPage })));
 const FocusPage = lazy(() => import("./pages/Focus").then((m) => ({ default: m.FocusPage })));
+const ThesesPage = lazy(() => import("./pages/Theses").then((m) => ({ default: m.ThesesPage })));
 const HypothesesPage = lazy(() => import("./pages/Hypotheses").then((m) => ({ default: m.HypothesesPage })));
 const MaintenancePage = lazy(() => import("./pages/Maintenance").then((m) => ({ default: m.MaintenancePage })));
 const SearchPage = lazy(() => import("./pages/Search").then((m) => ({ default: m.SearchPage })));
@@ -126,6 +127,8 @@ function AppRoutes() {
               <Route path="/hypotheses" element={<HypothesesPage />} />
               <Route path="/maintenance" element={<MaintenancePage />} />
               <Route path="/hypotheses/:id" element={<HypothesesPage />} />
+              <Route path="/theses" element={<ThesesPage />} />
+              <Route path="/theses/:id" element={<ThesesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { FileText, FolderPlus, Plus, Search, Trash2, Upload, Eye, PenLine, Check, X, Folder, Hash, Layers, Archive, Link2, Scissors, HeartPulse } from "lucide-react";
+import { FileText, FolderPlus, Plus, Search, Trash2, Upload, Eye, PenLine, Check, X, Folder, Hash, Layers, Archive, Link2, Scissors, HeartPulse, Scale } from "lucide-react";
 import { api, getWorkspaceId } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
 import { usePanel, toast, toastError } from "@/state/ui";
@@ -257,6 +257,7 @@ function DocumentEditor({ id }: { id: string }) {
                 className={cx("-mb-px flex items-center gap-1.5 border-b px-3 pb-2 text-[0.84rem] transition-colors", view === k ? "border-white text-white" : "border-transparent text-mute hover:text-white")}>
                 {k === "extraction" && <Layers size={13} />}{tx(label)}</button>
             ))}
+            {doc.body && <Link to={`/theses?subject=document&id=${id}&title=${encodeURIComponent(doc.title)}`} className="-mb-px ml-auto flex items-center gap-1.5 border-b border-transparent px-3 pb-2 text-[0.84rem] text-mute transition-colors hover:text-white"><Scale size={13} />{tx("Thesis")}</Link>}
           </div>
           {view === "extraction" ? <div className="mt-6"><ExtractionView docId={id} focusItem={params.get("item")} canWrite={can.write} /></div> : (
           <div className="mt-6">

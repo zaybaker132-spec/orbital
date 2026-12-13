@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Plus, Trash2, Compass, MessageSquarePlus, FileText, Check, Flag, Target, CalendarClock, ExternalLink } from "lucide-react";
+import { Plus, Trash2, Compass, MessageSquarePlus, FileText, Check, Flag, Target, CalendarClock, ExternalLink, Scale } from "lucide-react";
 import { api } from "@/lib/api";
 import { invalidate, useResource } from "@/lib/resource";
 import { usePanel, toast, toastError } from "@/state/ui";
@@ -144,6 +144,7 @@ function ProjectDetail({ id }: { id: string }) {
           <Button size="sm" icon={<MessageSquarePlus size={13} />} onClick={newChat}>{tx("Discuss with Orbital")}</Button>
           <Button size="sm" icon={<Compass size={13} />} onClick={() => navigate(`/research?q=${encodeURIComponent(p.name + ": ")}`)}>{tx("Research for this project")}</Button>
           <Button size="sm" icon={<Target size={13} />} onClick={() => navigate(`/focus?project=${id}`)}>{tx("Focus on this")}</Button>
+          <Button size="sm" icon={<Scale size={13} />} onClick={() => navigate(`/theses?subject=project&id=${id}`)}>{tx("What's good, bad, and next")}</Button>
           <Button size="sm" icon={<FileText size={13} />} onClick={async () => { const d = await api.post("/documents", { title: `${p.name} — note`, body: "", projectId: id }); invalidate("/documents"); navigate(`/knowledge/${d.id}`); }}>{tx("Add note")}</Button>
         </div>
 

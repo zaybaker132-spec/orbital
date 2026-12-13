@@ -2196,3 +2196,116 @@
 5216|{n} autres éléments attendent la prochaine fois.
 5217|{n} sur {total}
 5218|{p} % de correspondance
+5219|Un document
+5220|Un projet
+5221|Une thèse dit ce qui va bien, ce qui va mal et ce qui reste à améliorer, et renvoie aux notes, tâches et souvenirs derrière chaque point. Orbital peut la rédiger à partir de ce que vous avez enregistré, ou vous écrivez la vôtre et Orbital la confronte à vos notes.
+5222|Un sujet
+5223|Ajouter un point
+5224|L’ajouter
+5225|Ajouter la tâche
+5226|Ajoutée aux tâches du projet
+5227|Toutes les couches
+5228|Toutes les thèses
+5229|Un autre point
+5230|Appuyé par vos notes
+5231|Plus grand = plus de liens
+5232|Rétablir
+5233|Changer
+5234|Revérifier
+5235|Vérification de vos chiffres
+5236|Cliquez pour l’ouvrir →
+5237|En créer un
+5238|Supprimer la thèse
+5239|Supprimer cette thèse ?
+5240|Tout
+5241|Tout ce que contient cet espace de travail, empilé par origine. L'épaisseur de chaque couche correspond à sa part de ce que vous avez enregistré. Cliquez sur une couche pour l'ouvrir et voir ce qu'elle contient. La couche grise du haut est ce qui n'est encore relié à rien : cliquez dessus pour relier ces éléments.
+5242|À partir de vos notes, tâches et souvenirs, avec les preuves de chaque point.
+5243|Obtenez un avis honnête sur quelque chose.
+5244|La faire relire par Orbital
+5245|Masquer les points mis de côté
+5246|Je l’écris
+5247|Dans Connexions
+5248|Relié à {n} élément
+5249|Relié à {n} éléments
+5250|En faire une tâche
+5251|Marquer comme non réglé
+5252|Marquer comme réglé
+5253|Les plus reliés
+5254|À améliorer
+5255|Nouveau point
+5256|Nouvelle thèse
+5257|Pas encore de thèse.
+5258|Relié à rien pour l’instant
+5259|Rien ne l’appuie
+5260|Rien dans cette couche ne correspond à « {q} ».
+5261|Aucun résultat.
+5262|Dans votre liste de tâches
+5263|Ouverture…
+5264|Orbital a relu votre thèse
+5265|Orbital pense que vous avez oublié
+5266|Orbital l’écrit
+5267|L’avis d’Orbital
+5268|Document
+5269|Choisissez un nœud pour voir ce qu’il contient et à quoi il est relié.
+5270|Point
+5271|Discutable
+5272|Vérification rapide, sans IA
+5273|Relire à nouveau
+5274|Lancer une vérification rapide
+5275|Enregistrer et faire relire par Orbital
+5276|Dites-le en une phrase
+5277|Chercher dans {name}
+5278|Cherchez dans vos notes et documents
+5279|Mettre de côté
+5280|Les {n} plus récents sont affichés. Cherchez pour trouver les autres.
+5281|Depuis {when}
+5282|Réglé :
+5283|Tâche faite
+5284|Les tâches vivent dans des projets, et vous n’en avez pas encore.
+5285|Fichier texte
+5286|Thèses
+5287|Thèse
+5288|Thèse mise à jour
+5289|Cela peut prendre jusqu’à une minute.
+5290|Ce document
+5291|Ce type d’élément n’est pas dans votre graphe de connaissances, il ne peut donc pas être relié.
+5292|Cette couche est vide.
+5293|Sujet
+5294|Extrait web
+5295|Page web
+5296|À propos de quoi ?
+5297|Ce qui va mal
+5298|Ce qui va bien
+5299|Le bon, le mauvais et la suite
+5300|Ce qui va bien, ce qui va mal et ce qui reste à améliorer.
+5301|Qui l’écrit ?
+5302|Pourquoi
+5303|Pourquoi (facultatif)
+5304|Sans IA, c’est une vérification rapide à partir de vos chiffres, pour votre espace de travail ou un projet.
+5305|La réécrire à partir de ce que vous avez maintenant, en gardant ce qui tient toujours
+5306|Rédiger la thèse
+5307|Écrivez votre propre avis. Orbital peut confronter chaque point à vos notes et dire ce que vous avez oublié.
+5308|Écrire sur un document ou un sujet nécessite l’IA. Activez-la dans les Réglages, ou écrivez la vôtre.
+5309|Rédigée par Orbital
+5310|Vous n’avez pas encore de projet.
+5311|Votre avis global
+5312|Votre avis global, en une ou deux phrases (facultatif)
+5313|Votre thèse
+5314|Tout votre espace de travail
+5315|p. ex. mes tarifs, le plan marketing, le sommeil
+5316|relue {when}
+5317|mise à jour {when}
+5318|{done} sur {all} problèmes et tâches réglés
+5319|{g} bien, {b} mal, {w} à faire
+5320|{name} ouverte : {n} éléments affichés en nœuds, reliés par leurs liens.
+5321|{n} reliés
+5322|{n} version précédente
+5323|{n} versions précédentes
+5324|{n} lien
+5325|{n} liens
+5326|{n} nouveau point, marqué Nouveau ci-dessous.
+5327|{n} nouveaux points, marqués Nouveau ci-dessous.
+5328|{n} point mis de côté
+5329|{n} points mis de côté
+5330|{n} lien suggéré en attente dans Connexions
+5331|{n} liens suggérés en attente dans Connexions

@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X,
-} from "lucide-react";
+import { Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X, Scale } from "lucide-react";
 import { useApp } from "@/state/app";
 import { useCore } from "@/state/core";
 import { useToasts } from "@/state/ui";
@@ -27,6 +25,7 @@ export const NAV: { id: NavKey; to: string; label: string; icon: typeof Brain; k
   { id: "dashboard", to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, key: "h" },
   { id: "core", to: "/core", label: "Core", icon: Brain, key: "n" },
   { id: "research", to: "/research", label: "Research", icon: Compass, key: "r" },
+  { id: "theses", to: "/theses", label: "Theses", icon: Scale, key: "e" },
   { id: "papers", to: "/papers", label: "Papers", icon: FileText, key: "d" },
   { id: "media", to: "/media", label: "Media", icon: Clapperboard, key: "v" },
   { id: "knowledge", to: "/knowledge", label: "Knowledge", icon: BookOpen, key: "k" },

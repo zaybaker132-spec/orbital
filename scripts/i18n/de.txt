@@ -2196,3 +2196,116 @@
 5216|{n} weitere Einträge warten aufs nächste Mal.
 5217|{n} von {total}
 5218|{p} % Übereinstimmung
+5219|Ein Dokument
+5220|Ein Projekt
+5221|Eine These sagt, was gut ist, was schlecht ist und woran noch zu arbeiten ist, und verweist auf die Notizen, Aufgaben und Erinnerungen hinter jedem Punkt. Orbital kann sie aus deinem Gespeicherten schreiben, oder du schreibst deine eigene und Orbital prüft sie an deinen Notizen.
+5222|Ein Thema
+5223|Punkt hinzufügen
+5224|Hinzufügen
+5225|Aufgabe hinzufügen
+5226|Zu den Aufgaben des Projekts hinzugefügt
+5227|Alle Schichten
+5228|Alle Thesen
+5229|Weiterer Punkt
+5230|Durch deine Notizen belegt
+5231|Größer = mehr Verknüpfungen
+5232|Zurückholen
+5233|Ändern
+5234|Erneut prüfen
+5235|Deine Zahlen werden geprüft
+5236|Klicken zum Öffnen →
+5237|Eins erstellen
+5238|These löschen
+5239|Diese These löschen?
+5240|Alles
+5241|Alles in diesem Arbeitsbereich, nach Quelle gestapelt. Die Dicke jeder Schicht ist ihr Anteil an dem, was du gespeichert hast. Klicke auf eine Schicht, um sie zu öffnen und zu sehen, was darin ist. Die graue Schicht oben ist, was noch mit nichts verbunden ist: Klicke darauf, um diese Einträge zu verknüpfen.
+5242|Aus deinen Notizen, Aufgaben und Erinnerungen, mit den Belegen für jeden Punkt.
+5243|Hol dir eine ehrliche Einschätzung.
+5244|Von Orbital prüfen lassen
+5245|Zurückgestellte Punkte ausblenden
+5246|Ich schreibe sie
+5247|In Verbindungen
+5248|Mit {n} Eintrag verknüpft
+5249|Mit {n} Einträgen verknüpft
+5250|Als Aufgabe anlegen
+5251|Als ungelöst markieren
+5252|Als gelöst markieren
+5253|Am stärksten verknüpft
+5254|Zu tun
+5255|Neuer Punkt
+5256|Neue These
+5257|Noch keine Thesen.
+5258|Noch mit nichts verknüpft
+5259|Nichts belegt das
+5260|Nichts in dieser Schicht passt zu „{q}“.
+5261|Keine Treffer.
+5262|Auf deiner Aufgabenliste
+5263|Wird geöffnet…
+5264|Orbital hat deine These geprüft
+5265|Orbital meint, das fehlt noch
+5266|Orbital schreibt sie
+5267|Orbitals Einschätzung
+5268|Dokument
+5269|Wähle einen Knoten, um zu sehen, was darin ist und womit er verknüpft ist.
+5270|Punkt
+5271|Fraglich
+5272|Schnellcheck, ohne KI
+5273|Erneut prüfen lassen
+5274|Schnellcheck starten
+5275|Speichern und von Orbital prüfen lassen
+5276|In einem Satz
+5277|In {name} suchen
+5278|Notizen und Dokumente durchsuchen
+5279|Zurückstellen
+5280|Die neuesten {n} werden gezeigt. Suche, um den Rest zu finden.
+5281|Seit {when}
+5282|Erledigt:
+5283|Aufgabe erledigt
+5284|Aufgaben gehören zu Projekten, und du hast noch keins.
+5285|Textdatei
+5286|Thesen
+5287|These
+5288|These aktualisiert
+5289|Das kann bis zu einer Minute dauern.
+5290|Dieses Dokument
+5291|Diese Art Eintrag ist nicht in deinem Wissensgraphen und kann daher nicht verknüpft werden.
+5292|Diese Schicht ist leer.
+5293|Thema
+5294|Webausschnitt
+5295|Webseite
+5296|Worüber?
+5297|Was schlecht ist
+5298|Was gut ist
+5299|Gut, schlecht und als Nächstes
+5300|Was gut ist, was schlecht ist und woran zu arbeiten ist.
+5301|Wer schreibt sie?
+5302|Warum
+5303|Warum (optional)
+5304|Ohne KI ist das ein Schnellcheck anhand deiner Zahlen, für deinen Arbeitsbereich oder ein Projekt.
+5305|Neu schreiben mit dem, was du jetzt hast, und behalten, was weiter gilt
+5306|These schreiben
+5307|Schreib deine eigene Sicht. Orbital kann jeden Punkt an deinen Notizen prüfen und sagen, was fehlt.
+5308|Für ein Dokument oder Thema braucht es KI. Schalte sie in den Einstellungen ein oder schreib deine eigene.
+5309|Von Orbital geschrieben
+5310|Du hast noch keine Projekte.
+5311|Deine Gesamteinschätzung
+5312|Deine Gesamteinschätzung in ein, zwei Sätzen (optional)
+5313|Deine These
+5314|Dein ganzer Arbeitsbereich
+5315|z. B. meine Preise, der Marketingplan, Schlaf
+5316|geprüft {when}
+5317|aktualisiert {when}
+5318|{done} von {all} Problemen und Aufgaben erledigt
+5319|{g} gut, {b} schlecht, {w} zu tun
+5320|{name} geöffnet: {n} Einträge als Knoten, verbunden durch ihre Verknüpfungen.
+5321|{n} verknüpft
+5322|{n} frühere Version
+5323|{n} frühere Versionen
+5324|{n} Verknüpfung
+5325|{n} Verknüpfungen
+5326|{n} neuer Punkt, unten als Neu markiert.
+5327|{n} neue Punkte, unten als Neu markiert.
+5328|{n} Punkt zurückgestellt
+5329|{n} Punkte zurückgestellt
+5330|{n} vorgeschlagene Verknüpfung wartet in Verbindungen
+5331|{n} vorgeschlagene Verknüpfungen warten in Verbindungen

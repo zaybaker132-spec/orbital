@@ -244,7 +244,7 @@ function MaintenanceSummary() {
 function RecentActivity() {
   const { data } = useResource<any>("/growth");
   const items = data?.timeline.recent ?? [];
-  const to = (e: any) => e.ref_type === "research" ? `/research/${e.ref_id}` : e.ref_type === "document" ? `/knowledge/${e.ref_id}` : e.ref_type === "project" ? `/projects/${e.ref_id}` : e.ref_type === "memory" ? "/knowledge?tab=memory" : e.ref_type === "opportunity" ? "/opportunities" : e.ref_type === "node" ? `/connections?node=${e.ref_id}` : null;
+  const to = (e: any) => e.ref_type === "research" ? `/research/${e.ref_id}` : e.ref_type === "document" ? `/knowledge/${e.ref_id}` : e.ref_type === "project" ? `/projects/${e.ref_id}` : e.ref_type === "memory" ? "/knowledge?tab=memory" : e.ref_type === "opportunity" ? "/opportunities" : e.ref_type === "node" ? `/connections?node=${e.ref_id}` : e.ref_type === "thesis" ? `/theses/${e.ref_id}` : null;
   return (
     <Section title={tx("Recent changes")}>
       {items.length === 0 ? <p className="text-[0.82rem] text-mute">{tx("No activity yet.")}</p> : (

@@ -356,6 +356,54 @@ api.get("/graph/layers", ah(async (req, res) => {
   });
 }));
 
+// Open one layer: the items inside it, how connected each one is, and the links between them.
+const FILE_KINDS = "('pdf','docx','xlsx','pptx','image','text')";
+const LAYER_SQL: Record<string, { sql: string; refType: string | null }> = {
+  notes: { refType: "document", sql: `SELECT id, title, left(body, 400) AS preview, kind, created_at, NULL::uuid AS parent FROM documents WHERE workspace_id=$1 AND kind NOT IN ${FILE_KINDS.slice(0, -1)},'web_clip')` },
+  files: { refType: "document", sql: `SELECT id, title, left(body, 400) AS preview, kind, created_at, NULL::uuid AS parent FROM documents WHERE workspace_id=$1 AND kind IN ${FILE_KINDS}` },
+  clips: { refType: "document", sql: "SELECT id, title, left(body, 400) AS preview, kind, created_at, NULL::uuid AS parent FROM documents WHERE workspace_id=$1 AND kind='web_clip'" },
+  chats: { refType: "conversation", sql: `SELECT c.id, c.title, COALESCE((SELECT left(m.content, 400) FROM messages m WHERE m.conversation_id=c.id ORDER BY m.created_at LIMIT 1), '') AS preview, c.mode AS kind, c.created_at, NULL::uuid AS parent FROM conversations c WHERE c.workspace_id=$1` },
+  memories: { refType: "memory", sql: "SELECT id, left(content, 160) AS title, content AS preview, category AS kind, created_at, NULL::uuid AS parent FROM memories WHERE workspace_id=$1" },
+  sources: { refType: null, sql: "SELECT id, title, left(excerpt, 400) AS preview, source_type AS kind, retrieved_at AS created_at, research_id AS parent FROM research_sources WHERE workspace_id=$1" },
+  media: { refType: null, sql: "SELECT id, CASE WHEN title='' THEN kind ELSE title END AS title, left(transcript, 400) AS preview, kind, created_at, NULL::uuid AS parent FROM media WHERE workspace_id=$1 AND status='complete'" },
+};
+const itemHref = (layer: string, it: any) =>
+  layer === "chats" ? `/c/${it.id}` : layer === "memories" ? "/knowledge?tab=memory" : layer === "sources" ? `/research/${it.parent}`
+    : layer === "media" ? `/media/${it.id}` : it.kind === "doc" ? `/papers/${it.id}` : `/knowledge/${it.id}`;
+
+api.get("/graph/layers/:layer/items", ah(async (req, res) => {
+  const layer = String(req.params.layer);
+  const def = LAYER_SQL[layer];
+  if (!def) throw notFound("Layer");
+  const w = ws(req);
+  const limit = Math.min(400, Math.max(1, Number(req.query.limit) || 300));
+  const q = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 200) : "";
+  const where = q ? " WHERE (t.title ILIKE '%' || $2 || '%' OR t.preview ILIKE '%' || $2 || '%')" : "";
+  const params = q ? [w, q] : [w];
+  const total = (await db().query<{ n: number }>(`SELECT count(*)::int AS n FROM (${def.sql}) t${where}`, params)).rows[0].n;
+  const rows = (await db().query<any>(`SELECT * FROM (${def.sql}) t${where} ORDER BY created_at DESC LIMIT ${limit}`, params)).rows;
+  // Each item's place in the graph, and how many confirmed and suggested links it has.
+  const nodes = def.refType && rows.length ? (await db().query<any>(
+    `SELECT n.id, n.ref_id, n.summary,
+            (SELECT count(*) FROM knowledge_edges e WHERE e.workspace_id=$1 AND e.status='confirmed' AND (e.source_id=n.id OR e.target_id=n.id))::int AS links,
+            (SELECT count(*) FROM knowledge_edges e WHERE e.workspace_id=$1 AND e.status='suggested' AND (e.source_id=n.id OR e.target_id=n.id))::int AS suggested
+     FROM knowledge_nodes n WHERE n.workspace_id=$1 AND n.ref_type=$2 AND n.ref_id = ANY($3::uuid[])`, [w, def.refType, rows.map((r) => r.id)])).rows : [];
+  const byRef = new Map(nodes.map((n: any) => [n.ref_id, n]));
+  const nodeIds = nodes.map((n: any) => n.id);
+  const edges = nodeIds.length ? (await db().query<any>(
+    `SELECT source_id, target_id FROM knowledge_edges WHERE workspace_id=$1 AND status='confirmed' AND source_id = ANY($2::uuid[]) AND target_id = ANY($2::uuid[])`, [w, nodeIds])).rows : [];
+  const itemOfNode = new Map(nodes.map((n: any) => [n.id, n.ref_id]));
+  res.json({
+    layer, total,
+    items: rows.map((r) => {
+      const n = byRef.get(r.id);
+      return { id: r.id, title: r.title || "Untitled", preview: (r.preview || n?.summary || "").replace(/\s+/g, " ").trim(), kind: r.kind, created_at: r.created_at,
+        href: itemHref(layer, r), nodeId: n?.id ?? null, links: n?.links ?? 0, suggested: n?.suggested ?? 0 };
+    }),
+    edges: edges.map((e: any) => [itemOfNode.get(e.source_id), itemOfNode.get(e.target_id)]),
+  });
+}));
+
 // Link up: graph items with no confirmed connection, each with candidates to connect it to.
 api.get("/graph/unlinked", ah(async (req, res) => {
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 24));

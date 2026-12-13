@@ -2196,3 +2196,116 @@
 5216|Quedan {n} elementos más para la próxima vez.
 5217|{n} de {total}
 5218|{p}% de coincidencia
+5219|Un documento
+5220|Un proyecto
+5221|Una tesis dice qué va bien, qué va mal y qué hay que mejorar, y señala las notas, tareas y recuerdos que respaldan cada punto. Orbital puede escribirla a partir de lo que has guardado, o la escribes tú y Orbital la contrasta con tus notas.
+5222|Un tema
+5223|Añadir un punto
+5224|Añadirlo
+5225|Añadir tarea
+5226|Añadida a las tareas del proyecto
+5227|Todas las capas
+5228|Todas las tesis
+5229|Otro punto
+5230|Respaldado por tus notas
+5231|Más grande = más vínculos
+5232|Recuperar
+5233|Cambiar
+5234|Revisar de nuevo
+5235|Revisando tus cifras
+5236|Haz clic para abrirla →
+5237|Crea uno
+5238|Eliminar tesis
+5239|¿Eliminar esta tesis?
+5240|Todo
+5241|Todo lo que hay en este espacio de trabajo, apilado por origen. El grosor de cada capa es su parte de lo que has guardado. Haz clic en una capa para abrirla y ver qué contiene. La capa gris de arriba es lo que aún no está conectado con nada: haz clic en ella para vincular esos elementos.
+5242|A partir de tus notas, tareas y recuerdos, con las pruebas de cada punto.
+5243|Obtén una opinión honesta sobre algo.
+5244|Que Orbital la revise
+5245|Ocultar los puntos apartados
+5246|La escribo yo
+5247|En Conexiones
+5248|Vinculado a {n} elemento
+5249|Vinculado a {n} elementos
+5250|Convertir en tarea
+5251|Marcar como pendiente
+5252|Marcar como resuelto
+5253|Lo más conectado
+5254|Por mejorar
+5255|Punto nuevo
+5256|Nueva tesis
+5257|Aún no hay tesis.
+5258|Aún sin vínculos
+5259|Nada lo respalda
+5260|Nada en esta capa coincide con «{q}».
+5261|No hay coincidencias.
+5262|En tu lista de tareas
+5263|Abriendo…
+5264|Orbital revisó tu tesis
+5265|Orbital cree que te dejaste
+5266|La escribe Orbital
+5267|La lectura de Orbital
+5268|Documento
+5269|Elige un nodo para ver qué contiene y con qué se vincula.
+5270|Punto
+5271|Discutible
+5272|Revisión rápida, sin IA
+5273|Revisar otra vez
+5274|Hacer una revisión rápida
+5275|Guardar y que Orbital la revise
+5276|Dilo en una frase
+5277|Buscar en {name}
+5278|Busca en tus notas y documentos
+5279|Apartar
+5280|Se muestran los {n} más recientes. Busca para encontrar el resto.
+5281|Desde {when}
+5282|Resuelto:
+5283|Tarea hecha
+5284|Las tareas viven en proyectos, y aún no tienes ninguno.
+5285|Archivo de texto
+5286|Tesis
+5287|Tesis
+5288|Tesis actualizada
+5289|Puede tardar hasta un minuto.
+5290|Este documento
+5291|Este tipo de elemento no está en tu grafo de conocimiento, así que no se puede vincular.
+5292|Esta capa está vacía.
+5293|Tema
+5294|Recorte web
+5295|Página web
+5296|¿Sobre qué?
+5297|Lo que va mal
+5298|Lo que va bien
+5299|Lo bueno, lo malo y lo siguiente
+5300|Qué va bien, qué va mal y qué hay que mejorar.
+5301|¿Quién la escribe?
+5302|Por qué
+5303|Por qué (opcional)
+5304|Sin IA es una revisión rápida a partir de tus cifras, para tu espacio de trabajo o un proyecto.
+5305|Volver a escribirla con lo que tienes ahora, conservando lo que sigue en pie
+5306|Escribir la tesis
+5307|Escribe tu propia opinión. Orbital puede contrastar cada punto con tus notas y decirte qué te dejaste.
+5308|Escribir sobre un documento o un tema requiere IA. Actívala en Ajustes o escribe la tuya.
+5309|Escrita por Orbital
+5310|Aún no tienes proyectos.
+5311|Tu opinión general
+5312|Tu opinión general, en una o dos frases (opcional)
+5313|Tu tesis
+5314|Todo tu espacio de trabajo
+5315|p. ej. mis precios, el plan de marketing, el sueño
+5316|revisada {when}
+5317|actualizada {when}
+5318|{done} de {all} problemas y pendientes resueltos
+5319|{g} bien, {b} mal, {w} por hacer
+5320|{name} abierta: {n} elementos como nodos, unidos por sus vínculos.
+5321|{n} conectados
+5322|{n} versión anterior
+5323|{n} versiones anteriores
+5324|{n} vínculo
+5325|{n} vínculos
+5326|{n} punto nuevo, marcado como Nuevo abajo.
+5327|{n} puntos nuevos, marcados como Nuevo abajo.
+5328|{n} punto apartado
+5329|{n} puntos apartados
+5330|{n} vínculo sugerido esperando en Conexiones
+5331|{n} vínculos sugeridos esperando en Conexiones

@@ -57,6 +57,10 @@ Prefix: `/api/auth/*` for the first block (signup…sessions/revoke-others, me),
 | DELETE | /memories/:id |  |  |
 | POST | /memories/merge |  |  |
 | GET | /graph |  |  |
+| GET | /graph/layers |  | Counts per source, the unlinked count and monthly history for the Core layers chart |
+| GET | /graph/layers/:layer/items |  | One layer's items (`?q=`, `?limit=` up to 400), each with its link counts, plus the confirmed links between them |
+| GET | /graph/unlinked |  | Items with no confirmed link, each with up to 3 candidates (Link up) |
+| POST | /edges/dismiss |  | Remember that two items aren't related |
 | GET | /nodes/:id |  |  |
 | POST | /nodes |  |  |
 | PATCH | /nodes/:id |  |  |
@@ -234,6 +238,17 @@ Prefix: `/api`
 | DELETE | /hypotheses/:id |  |  |
 | POST | /hypotheses/:id/test |  |  |
 | POST | /hypotheses/:id/next-test |  |  |
+| GET | /theses |  | Optional `?subjectType=` and `?subjectId=` |
+| POST | /theses | member | `mode: "ai"` (Orbital writes it; a count-based check without AI, for the workspace or a project) or `mode: "user"` (your own points) |
+| GET | /theses/:id |  | Includes where any tasks made from its points stand |
+| PATCH | /theses/:id | member | Title and statement |
+| DELETE | /theses/:id | member |  |
+| POST | /theses/:id/points | member | Add a point |
+| PATCH | /theses/:id/points/:pid | member | Status (open, done, dismissed), kind, text, detail |
+| DELETE | /theses/:id/points/:pid | member |  |
+| POST | /theses/:id/points/:pid/task | member | Turn a point into a project task |
+| POST | /theses/:id/review | member | Needs AI: a verdict on each of your points, plus what you left out |
+| POST | /theses/:id/revisit | member | Write it again from what the workspace holds now, keeping what still stands |
 | POST | /documents/:id/extract |  |  |
 | GET | /documents/:id/extraction |  |  |
 | GET | /maintenance |  |  |
