@@ -2123,3 +2123,20 @@
 5143|{n} coincidencias y {m} elementos conectados.
 5144|Otros
 5145|abierto una vez
+5146|Archivos y PDF
+5147|Conversaciones con IA
+5148|Fuentes de investigación
+5149|Grabaciones y voz
+5150|Aún sin vincular
+5151|De dónde viene tu conocimiento
+5152|Todo lo que hay en este espacio de trabajo, apilado por origen. El grosor de cada capa es su parte de lo que has guardado. La capa gris de arriba es lo que Orbital aún no ha vinculado con nada.
+5153|Capas apiladas que muestran {n} elementos por origen.
+5154|{n} elemento de tu grafo aún sin vínculos
+5155|{n} elementos de tu grafo aún sin vínculos
+5156|{n} elemento
+5157|{n} elementos
+5158|{p} de lo que has guardado
+5159|Mostrar como tabla
+5160|Origen
+5161|Elementos
+5162|Parte

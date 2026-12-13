@@ -2123,3 +2123,20 @@
 5143|{n} correspondências e {m} itens conectados.
 5144|Outros
 5145|aberto uma vez
+5146|Arquivos e PDFs
+5147|Conversas com IA
+5148|Fontes de pesquisa
+5149|Gravações e voz
+5150|Ainda sem ligação
+5151|De onde vem o seu conhecimento
+5152|Tudo o que há neste espaço de trabalho, empilhado por origem. A espessura de cada camada é a sua parte do que você salvou. A camada cinza no topo é o que o Orbital ainda não ligou a nada.
+5153|Camadas empilhadas mostrando {n} itens por origem.
+5154|{n} item do seu grafo ainda sem ligações
+5155|{n} itens do seu grafo ainda sem ligações
+5156|{n} item
+5157|{n} itens
+5158|{p} do que você salvou
+5159|Mostrar como tabela
+5160|Origem
+5161|Itens
+5162|Parte

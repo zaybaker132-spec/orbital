@@ -320,6 +320,33 @@ api.get("/graph", ah(async (req, res) => {
   res.json(await getGraph(ws(req), { kinds, includeSuggested: req.query.suggested !== "false" }));
 }));
 
+// What the workspace holds, by where it came from, plus how many graph items have no links yet.
+// Counts only — no titles or content — so it is cheap and safe to show on the dashboard.
+api.get("/graph/layers", ah(async (req, res) => {
+  const w = ws(req);
+  const r = await db().query(
+    `SELECT
+       (SELECT count(*) FROM documents WHERE workspace_id=$1 AND kind NOT IN ('pdf','docx','xlsx','pptx','image','text','web_clip'))::int AS notes,
+       (SELECT count(*) FROM documents WHERE workspace_id=$1 AND kind IN ('pdf','docx','xlsx','pptx','image','text'))::int AS files,
+       (SELECT count(*) FROM documents WHERE workspace_id=$1 AND kind='web_clip')::int AS clips,
+       (SELECT count(*) FROM conversations WHERE workspace_id=$1)::int AS chats,
+       (SELECT count(*) FROM memories WHERE workspace_id=$1)::int AS memories,
+       (SELECT count(*) FROM research_sources WHERE workspace_id=$1)::int AS sources,
+       (SELECT count(*) FROM media WHERE workspace_id=$1 AND status='complete')::int AS media,
+       (SELECT count(*) FROM knowledge_nodes n WHERE n.workspace_id=$1 AND NOT EXISTS (
+          SELECT 1 FROM knowledge_edges e WHERE e.workspace_id=$1 AND e.status <> 'rejected' AND (e.source_id=n.id OR e.target_id=n.id)))::int AS unlinked,
+       (SELECT count(*) FROM knowledge_nodes WHERE workspace_id=$1)::int AS nodes`, [w]);
+  const x = r.rows[0];
+  res.json({
+    layers: [
+      { id: "notes", count: x.notes }, { id: "files", count: x.files }, { id: "clips", count: x.clips },
+      { id: "chats", count: x.chats }, { id: "memories", count: x.memories }, { id: "sources", count: x.sources },
+      { id: "media", count: x.media },
+    ],
+    unlinked: x.unlinked, nodes: x.nodes,
+  });
+}));
+
 api.get("/nodes/:id", ah(async (req, res) => {
   const d = await getNodeDetail(ws(req), idParam(req));
   if (!d) throw notFound("Node");

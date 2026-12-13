@@ -76,6 +76,12 @@ test("knowledge: notes are indexed, wiki-linked, searchable", async () => {
   assert.ok(graph.data.nodes.length >= 2, "notes became graph nodes");
   const wiki = graph.data.edges.find((e: any) => e.status === "confirmed" && e.origin === "user");
   assert.ok(wiki, "wiki link produced a confirmed connection");
+  const layers = await alice.req("GET", "/api/graph/layers");
+  assert.equal(layers.status, 200);
+  assert.equal(layers.data.layers.find((l: any) => l.id === "notes").count, 2, "both notes counted");
+  assert.equal(layers.data.nodes, graph.data.nodes.length);
+  assert.ok(layers.data.unlinked >= 0 && layers.data.unlinked < layers.data.nodes, "linked notes are not counted as unlinked");
+  assert.equal((await bob.req("GET", "/api/graph/layers")).data.layers.find((l: any) => l.id === "notes").count, 0, "counts stay inside the workspace");
   const search = await alice.req("GET", "/api/search?q=scheduling");
   assert.ok(search.data.some((r: any) => r.type === "document"));
   const docs = await alice.req("GET", "/api/documents?q=invoicing");

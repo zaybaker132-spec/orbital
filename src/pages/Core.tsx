@@ -10,6 +10,7 @@ import { label, timeAgo } from "@/lib/format";
 import { Section } from "@/components/RightPanel";
 import { ContributionGraph } from "@/components/ContributionGraph";
 import { KnowledgeRing } from "@/components/KnowledgeRing";
+import { KnowledgeLayers } from "@/components/KnowledgeLayers";
 import { tx } from "@/i18n";
 
 const STATE_COPY: Record<string, string> = {
@@ -131,6 +132,7 @@ function Dashboard({ data }: { data: any }) {
 
       <div className="mt-10"><ContributionGraph title={tx("Your activity")} /></div>
       <KnowledgeRing suggestions={clusters.map((c: any) => c.label)} />
+      <KnowledgeLayers />
       <Timeline weekly={data.timeline.weekly} />
     </>
   );

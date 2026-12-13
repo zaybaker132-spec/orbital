@@ -2123,3 +2123,20 @@
 5143|{n} Treffer und {m} verbundene Elemente.
 5144|Sonstiges
 5145|einmal geöffnet
+5146|Dateien & PDFs
+5147|KI-Unterhaltungen
+5148|Recherchequellen
+5149|Aufnahmen & Sprache
+5150|Noch nicht verknüpft
+5151|Woher dein Wissen kommt
+5152|Alles in diesem Arbeitsbereich, nach Quelle gestapelt. Die Dicke jeder Schicht ist ihr Anteil an dem, was du gespeichert hast. Die graue Schicht oben ist, was Orbital noch mit nichts verknüpft hat.
+5153|Gestapelte Schichten mit {n} Einträgen nach Quelle.
+5154|{n} Eintrag in deinem Graphen noch ohne Verknüpfungen
+5155|{n} Einträge in deinem Graphen noch ohne Verknüpfungen
+5156|{n} Eintrag
+5157|{n} Einträge
+5158|{p} von dem, was du gespeichert hast
+5159|Als Tabelle anzeigen
+5160|Quelle
+5161|Einträge
+5162|Anteil

@@ -2123,3 +2123,20 @@
 5143|{n} correspondances et {m} éléments liés.
 5144|Autres
 5145|ouvert une fois
+5146|Fichiers et PDF
+5147|Conversations avec l'IA
+5148|Sources de recherche
+5149|Enregistrements et voix
+5150|Pas encore relié
+5151|D'où vient votre savoir
+5152|Tout ce que contient cet espace de travail, empilé par origine. L'épaisseur de chaque couche correspond à sa part de ce que vous avez enregistré. La couche grise du haut est ce qu'Orbital n'a encore relié à rien.
+5153|Couches empilées montrant {n} éléments par origine.
+5154|{n} élément de votre graphe sans lien pour l'instant
+5155|{n} éléments de votre graphe sans lien pour l'instant
+5156|{n} élément
+5157|{n} éléments
+5158|{p} de ce que vous avez enregistré
+5159|Afficher sous forme de tableau
+5160|Origine
+5161|Éléments
+5162|Part
