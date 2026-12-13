@@ -42,6 +42,21 @@ const Entry = z.object({
 
 export const CONSENT_TEXT = "Email me about my Orbital access and product updates. I can unsubscribe any time.";
 
+/**
+ * How many people have applied, for the website's "N applications so far". Only a number: nobody's details.
+ * Unsubscribed people and test addresses (@example.com, reserved for testing) aren't counted. Cached for a minute.
+ */
+let countCache: { n: number; at: number } | null = null;
+export const resetWaitlistCountCache = () => { countCache = null; };
+waitlistPublic.get("/waitlist/count", rateLimit({ windowMs: 10 * 60_000, max: 120, key: "ip", name: "waitlist-count" }), ah(async (_req, res) => {
+  if (!countCache || Date.now() - countCache.at > 60_000) {
+    const r = await db().query<{ n: string }>("SELECT count(*)::text AS n FROM waitlist WHERE unsubscribed_at IS NULL AND email NOT LIKE '%@example.com'");
+    countCache = { n: Number(r.rows[0]?.n ?? 0), at: Date.now() };
+  }
+  res.setHeader("cache-control", "public, max-age=60");
+  res.json({ count: countCache.n });
+}));
+
 waitlistPublic.post("/waitlist", rateLimit({ windowMs: 60 * 60_000, max: 8, key: "ip", name: "waitlist" }), ah(async (req, res) => {
   const e = parse(Entry, req.body);
   if (e.website) return res.status(201).json({ ok: true, position: null, confirmation: "skipped" }); // quietly drop bots

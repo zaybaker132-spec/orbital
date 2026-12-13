@@ -262,6 +262,15 @@
   }
   @media (prefers-reduced-motion: reduce) { .sd *, .sd-svg path { transition: none !important; animation: none !important; } }
 
+  /* Beta: live count of applications. */
+  .wl-count { display: flex; align-items: center; gap: 14px; margin: 18px 0 6px; }
+  .wl-count b { font: 700 clamp(40px, 4.4vw, 56px)/1 "Geist", var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .wl-count > span { display: flex; align-items: center; gap: 8px; color: var(--mute); font-size: 15px; }
+  .wl-count i { width: 8px; height: 8px; border-radius: 50%; background: #2cff7a; box-shadow: 0 0 0 0 rgb(44 255 122 / .6); animation: wl-pulse 2s infinite; }
+  html.light .wl-count i { background: #0e9a4a; }
+  @keyframes wl-pulse { 70% { box-shadow: 0 0 0 8px rgb(44 255 122 / 0); } 100% { box-shadow: 0 0 0 0 rgb(44 255 122 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .wl-count i { animation: none; } }
+
   /* Growth chart: a sample workspace's meaningful activity, week by week. Colours validated for colour-blind separation and contrast, per mode. */
   .gc { --s1: #ff4040; --s2: #f0a500; --s3: #119447; --s4: #5a8cff; }
   html.light .gc { --s1: #e3262c; --s2: #e09500; --s3: #0e7536; --s4: #3d6cf0; }
@@ -869,6 +878,7 @@
     <div class="wl-side">
       <div class="label">Beta</div>
       <h2>Register for the Orbital beta.</h2>
+      <p class="wl-count" id="wl-count" hidden aria-live="polite"><b id="wl-count-n">0</b><span><i aria-hidden="true"></i><span id="wl-count-t">applications so far</span></span></p>
       <p>Orbital is opening to a first group of people. Tell us a little about how you work and we'll email you when your place in the beta is ready.</p>
       <p>Everything you write and save stays on your computer. AI is optional: Orbital works as your knowledge base without it.</p>
     </div>
@@ -1512,12 +1522,28 @@
         flash("Couldn't reach Orbital. Check your connection and try again.", true);
       } finally { clearTimeout(slow); submit.disabled = false; }
     });
-    // Wake the server as soon as someone heads for the form, so it's ready by the time they submit.
+    // "N applications so far": read when someone heads for the form (which also wakes a sleeping server).
+    const countEl = $("wl-count"), countN = $("wl-count-n"), countT = $("wl-count-t");
+    let shown = 0;
+    const showCount = (n) => {
+      if (!(n > 0)) return;
+      countT.textContent = n === 1 ? "application so far" : "applications so far";
+      countEl.hidden = false;
+      const from = shown, t0 = performance.now(), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      shown = n;
+      const step = (t) => {
+        const k = reduced ? 1 : Math.min(1, (t - t0) / 1200), v = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3)));
+        countN.textContent = v.toLocaleString("en-US");
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
     if (ORBITAL_API) {
       const wake = new IntersectionObserver((es) => {
         if (!es.some((e) => e.isIntersecting)) return;
         wake.disconnect();
-        fetch(ORBITAL_API.replace(/\/$/, "") + "/api/health", { mode: "no-cors", credentials: "omit" }).catch(() => {});
+        fetch(ORBITAL_API.replace(/\/$/, "") + "/api/public/waitlist/count", { credentials: "omit" })
+          .then((r) => (r.ok ? r.json() : null)).then((b) => b && showCount(b.count)).catch(() => {});
       }, { rootMargin: "800px 0px" });
       wake.observe(document.getElementById("beta"));
     }

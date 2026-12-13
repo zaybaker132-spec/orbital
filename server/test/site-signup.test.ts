@@ -98,3 +98,24 @@ test("other sites and other routes stay closed", async () => {
   const noHeader = await fetch(`${base}/api/public/waitlist`, { method: "POST", headers: { origin: "https://orbitalai.us", "content-type": "application/json" }, body: JSON.stringify({ ...entry, email: "b2@example.test" }) });
   assert.equal(noHeader.status, 403, "the request header is still required");
 });
+
+test("orbitalai.us can show how many have applied, without anyone's details", async () => {
+  const { resetWaitlistCountCache } = await import("../routes/waitlist.js");
+  resetWaitlistCountCache();
+  const get = () => fetch(`${base}/api/public/waitlist/count`, { headers: { origin: "https://orbitalai.us" } });
+  const start = (await (await get()).json()) as { count: number };
+  // Test addresses at example.com don't count; a real-looking one does.
+  for (const email of ["someone@example.com", "count-me@example.test"]) {
+    const r = await fetch(`${base}/api/public/waitlist`, { method: "POST", headers: { "content-type": "application/json", "x-orbital-request": "1", origin: "https://orbitalai.us" }, body: JSON.stringify({ ...entry, email }) });
+    assert.equal(r.status, 201);
+  }
+  resetWaitlistCountCache();
+  const r = await get();
+  assert.equal(r.headers.get("access-control-allow-origin"), "https://orbitalai.us");
+  const body = (await r.json()) as { count: number };
+  assert.deepEqual(Object.keys(body), ["count"]);
+  assert.equal(body.count, start.count + 1);
+  // Other sites get the number too (it's public) but no CORS header, so their pages can't read it.
+  const other = await fetch(`${base}/api/public/waitlist/count`, { headers: { origin: "https://evil.example" } });
+  assert.equal(other.headers.get("access-control-allow-origin"), null);
+});

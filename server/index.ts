@@ -86,11 +86,11 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use(cookieParser());
   // Token-authenticated public API: no cookies, so no CSRF exposure; mounted before the session middleware.
   app.use("/api/v1", v1, (_req: express.Request, _res: express.Response, next: express.NextFunction) => next(new HttpError(404, "Not found", "not_found")));
-  // The website (orbitalai.us) signs people up for the beta from its own page. Only that one route is open to it,
+  // The website (orbitalai.us) signs people up for the beta from its own page, and shows how many have. Only those two routes are open to it,
   // without cookies; other sites get no CORS headers, so browsers keep blocking them.
   app.use("/api/public/waitlist", (req, res, next) => {
     const origin = req.get("origin");
-    if (req.path !== "/" || !origin || !config.siteOrigins.includes(origin)) return next();
+    if ((req.path !== "/" && req.path !== "/count") || !origin || !config.siteOrigins.includes(origin)) return next();
     res.setHeader("access-control-allow-origin", origin);
     res.setHeader("vary", "Origin");
     if (req.method === "OPTIONS") {
