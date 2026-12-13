@@ -1263,7 +1263,7 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     // Particles live in a unit slab: x, z across the footprint, y through the thickness.
-    LAYERS.forEach((L) => { L.pts = []; const n = L.raw ? 11000 : 900 + L.share * 380; for (let i = 0; i < n; i++) L.pts.push([rnd(), rnd(), rnd(), rnd()]); });
+    LAYERS.forEach((L) => { L.pts = []; const n = L.raw ? 8000 : 700 + L.share * 300; for (let i = 0; i < n; i++) L.pts.push([rnd(), rnd(), rnd(), rnd()]); });
     document.getElementById("ly-table").innerHTML = "<table><thead><tr><th>Layer</th><th>Items</th><th>Share of connected</th></tr></thead><tbody>" +
       LAYERS.map((L) => `<tr><td>${L.name}</td><td>${L.items.toLocaleString("en-US")}</td><td>${L.raw ? "–" : L.share + "%"}</td></tr>`).join("") + "</tbody></table>";
     const labels = LAYERS.map((L, i) => {
@@ -1276,8 +1276,8 @@
     let geo = null, prog = reduced ? 1 : 0, hot = -1;
     const colours = () => { const cs = getComputedStyle(fig); return LAYERS.map((L, i) => cs.getPropertyValue(L.raw ? "--raw" : `--l${i - 1}`).trim()); };
     const layout = () => {
-      const w = fig.clientWidth, h = fig.clientHeight, narrow = w < 760, dpr = Math.min(2, devicePixelRatio || 1);
-      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = fig.clientWidth, h = fig.clientHeight, narrow = w < 760, dpr = Math.min(1.5, devicePixelRatio || 1);
+      canvas.width = w * dpr; canvas.height = h * dpr; col = colours(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const side = narrow ? 120 : 230;
       const W = Math.min(w - side * 2, 620), D = W * (narrow ? 0.34 : 0.2);   // footprint: width across, depth (screen height of the rhombus)
       const cx = narrow ? side + W / 2 + 4 : w / 2;
@@ -1290,37 +1290,77 @@
       geo = { w, h, W, D, cx, thick, ys };
       LAYERS.forEach((L, i) => { const mid = ys[i] + thick[i] / 2 + D / 2; labels[i][0].style.top = mid + "px"; labels[i][1].style.top = mid + "px"; });
     };
+    // Motion: the stack turns slowly (drag to spin it), particles shimmer, and specks drift down from the
+    // grey "not connected" cloud into the layers below: saved material becoming connected knowledge.
+    let theta = 0.0, spin = reduced ? 0 : 0.12, last = performance.now(), now = 0, visible = false, dragging = null;
+    const flying = [];
+    const totalShare = LAYERS.reduce((a, L) => a + (L.share || 0), 0);
+    const pickLayer = () => { let r = rnd() * totalShare; for (let i = 1; i < LAYERS.length; i++) { r -= LAYERS[i].share; if (r <= 0) return i; } return 1; };
+    const proj = (x, z, yy, i, drop) => {
+      const c = Math.cos(theta), sn = Math.sin(theta), dx = x - 0.5, dz = z - 0.5;
+      const u = dx * c - dz * sn + 0.5, v = dx * sn + dz * c + 0.5;
+      return [geo.cx + (u - v) * geo.W / 2, geo.ys[i] + drop + (u + v) * geo.D / 2 + yy * geo.thick[i]];
+    };
+    let col = [];
     const draw = () => {
       if (!geo) return;
-      const { w, h, W, D, cx, thick, ys } = geo, col = colours();
+      const { w, h } = geo;
+      if (!col.length) col = colours();
       ctx.clearRect(0, 0, w, h);
       const dark = !document.documentElement.classList.contains("light");
-      // Bottom layer first so the ones above sit on top.
+      const c = Math.cos(theta), sn = Math.sin(theta), { W, D, cx, thick, ys } = geo;
       for (let i = LAYERS.length - 1; i >= 0; i--) {
         const L = LAYERS[i];
         const k = Math.min(1, Math.max(0, prog * 1.8 - (LAYERS.length - 1 - i) * 0.1)), e = 1 - Math.pow(1 - k, 3);
         if (k <= 0) continue;
         const drop = (1 - e) * -160, alphaBase = e * (hot === -1 || hot === i ? 1 : 0.35);
-        const y0 = ys[i] + drop, t = thick[i];
+        const y0 = ys[i] + drop, t = thick[i], tw = now * 0.0015;
         ctx.fillStyle = col[i];
-        for (const [x, z, yy, v] of L.pts) {
-          const sx = cx + (x - z) * W / 2, sy = y0 + (x + z) * D / 2 + yy * t;
-          const size = L.raw ? 1.6 + v * 1.6 : 1.4 + v * 1.8;
-          ctx.globalAlpha = alphaBase * (L.raw ? 0.25 + v * 0.65 : 0.35 + v * 0.65);
-          ctx.fillRect(sx, sy, size, size);
+        const pts = L.pts;
+        for (let j = 0; j < pts.length; j++) {
+          const p = pts[j], dx = p[0] - 0.5, dz = p[1] - 0.5, u = dx * c - dz * sn + 0.5, v = dx * sn + dz * c + 0.5, q = p[3];
+          const size = L.raw ? 1.6 + q * 1.6 : 1.4 + q * 1.8;
+          ctx.globalAlpha = alphaBase * (L.raw ? 0.25 + q * 0.65 : 0.35 + q * 0.65) * (reduced ? 1 : 0.78 + 0.22 * Math.sin(tw + q * 40));
+          ctx.fillRect(cx + (u - v) * W / 2, y0 + (u + v) * D / 2 + p[2] * t, size, size);
         }
-        // A few bright specks, as in a dense particle field.
         ctx.fillStyle = dark ? "#ffffff" : "#000000";
-        for (let j = 0; j < L.pts.length; j += 23) {
-          const [x, z, yy, v] = L.pts[j];
-          ctx.globalAlpha = alphaBase * 0.5 * v;
-          ctx.fillRect(cx + (x - z) * W / 2, y0 + (x + z) * D / 2 + yy * t, 1.4, 1.4);
+        for (let j = 0; j < pts.length; j += 23) {
+          const p = pts[j], dx = p[0] - 0.5, dz = p[1] - 0.5, u = dx * c - dz * sn + 0.5, v = dx * sn + dz * c + 0.5;
+          ctx.globalAlpha = alphaBase * 0.5 * p[3] * (reduced ? 1 : 0.5 + 0.5 * Math.sin(tw * 2 + p[3] * 60));
+          ctx.fillRect(cx + (u - v) * W / 2, y0 + (u + v) * D / 2 + p[2] * t, 1.4, 1.4);
         }
+      }
+      // Specks on their way down, fading from grey to their layer's colour.
+      for (const f of flying) {
+        const k = Math.min(1, (now - f.t0) / f.dur), e = k * k * (3 - 2 * k);
+        const [x0, y0] = proj(f.x, f.z, f.y0, 0, 0), [x1, y1] = proj(f.x, f.z, f.y1, f.to, 0);
+        const x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e;
+        ctx.globalAlpha = (k < 0.15 ? k / 0.15 : k > 0.85 ? (1 - k) / 0.15 : 1) * 0.95;
+        ctx.fillStyle = k < 0.35 ? col[0] : col[f.to];
+        ctx.fillRect(x - 1, y - 1, 2.6, 2.6);
+        ctx.globalAlpha *= 0.35;
+        ctx.fillRect(x - 0.6, y - 9, 1.4, 8);
       }
       ctx.globalAlpha = 1;
     };
+    const tick = (t) => {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t; now = t;
+      if (!dragging) theta += spin * dt;
+      if (prog >= 1 && flying.length < 36 && Math.random() < dt * 9) flying.push({ x: rnd(), z: rnd(), y0: 0.3 + rnd() * 0.7, y1: rnd(), to: pickLayer(), t0: t, dur: 1400 + rnd() * 1100 });
+      for (let i = flying.length - 1; i >= 0; i--) if (t - flying[i].t0 > flying[i].dur) flying.splice(i, 1);
+      draw();
+      if (visible) requestAnimationFrame(tick);
+    };
+    const start = () => { if (visible || reduced) return; visible = true; last = performance.now(); requestAnimationFrame(tick); };
+    new IntersectionObserver((es) => { if (es[0].isIntersecting) start(); else visible = false; }, { rootMargin: "100px 0px" }).observe(fig);
+    canvas.addEventListener("pointerdown", (e) => { dragging = { x: e.clientX, th: theta }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+    canvas.addEventListener("pointermove", (e) => { if (dragging) { theta = dragging.th + (e.clientX - dragging.x) * 0.01; if (reduced) draw(); } });
+    const endDrag = () => { dragging = null; canvas.style.cursor = "grab"; };
+    canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
+    canvas.style.cursor = "grab";
+    canvas.style.touchAction = "pan-y";
     const ro = new ResizeObserver(() => { layout(); draw(); }); ro.observe(fig);
-    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => { col = colours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     // Hover: the layer under the pointer, by its vertical band.
     const pick = (y) => { if (!geo) return -1; for (let i = 0; i < LAYERS.length; i++) { const a = geo.ys[i], b = a + geo.thick[i] + geo.D; if (y >= a && y <= b) return i; } return -1; };
     const setHot = (i, ev) => {
@@ -1339,7 +1379,7 @@
     const io = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return; io.disconnect(); fig.classList.add("in");
       const t0 = performance.now();
-      const step = (t) => { prog = Math.min(1, (t - t0) / 2200); draw(); if (prog < 1) requestAnimationFrame(step); };
+      const step = (t) => { prog = Math.min(1, (t - t0) / 2200); if (reduced || !visible) draw(); if (prog < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }, { threshold: 0.2 });
     io.observe(fig);
