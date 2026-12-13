@@ -1263,7 +1263,7 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     // Particles live in a unit slab: x, z across the footprint, y through the thickness.
-    LAYERS.forEach((L) => { L.pts = []; const n = L.raw ? 8000 : 700 + L.share * 300; for (let i = 0; i < n; i++) L.pts.push([rnd(), rnd(), rnd(), rnd()]); });
+    LAYERS.forEach((L) => { L.pts = []; const n = L.raw ? 8000 : 700 + L.share * 300; for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, sp = (L.raw ? 0.012 : 0.02) + rnd() * 0.035; L.pts.push([rnd(), rnd(), rnd(), rnd(), Math.cos(a) * sp, Math.sin(a) * sp]); } });
     document.getElementById("ly-table").innerHTML = "<table><thead><tr><th>Layer</th><th>Items</th><th>Share of connected</th></tr></thead><tbody>" +
       LAYERS.map((L) => `<tr><td>${L.name}</td><td>${L.items.toLocaleString("en-US")}</td><td>${L.raw ? "–" : L.share + "%"}</td></tr>`).join("") + "</tbody></table>";
     const labels = LAYERS.map((L, i) => {
@@ -1290,9 +1290,9 @@
       geo = { w, h, W, D, cx, thick, ys };
       LAYERS.forEach((L, i) => { const mid = ys[i] + thick[i] / 2 + D / 2; labels[i][0].style.top = mid + "px"; labels[i][1].style.top = mid + "px"; });
     };
-    // Motion: the stack turns slowly (drag to spin it), particles shimmer, and specks drift down from the
+    // Motion: inside each layer the particles drift and bob within the slab's shape, and specks fall from the
     // grey "not connected" cloud into the layers below: saved material becoming connected knowledge.
-    let theta = 0.0, spin = reduced ? 0 : 0.12, last = performance.now(), now = 0, visible = false, dragging = null;
+    const theta = 0, last0 = performance.now(); let last = last0, now = 0, visible = false;
     const flying = [];
     const totalShare = LAYERS.reduce((a, L) => a + (L.share || 0), 0);
     const pickLayer = () => { let r = rnd() * totalShare; for (let i = 1; i < LAYERS.length; i++) { r -= LAYERS[i].share; if (r <= 0) return i; } return 1; };
@@ -1321,7 +1321,7 @@
           const p = pts[j], dx = p[0] - 0.5, dz = p[1] - 0.5, u = dx * c - dz * sn + 0.5, v = dx * sn + dz * c + 0.5, q = p[3];
           const size = L.raw ? 1.6 + q * 1.6 : 1.4 + q * 1.8;
           ctx.globalAlpha = alphaBase * (L.raw ? 0.25 + q * 0.65 : 0.35 + q * 0.65) * (reduced ? 1 : 0.78 + 0.22 * Math.sin(tw + q * 40));
-          ctx.fillRect(cx + (u - v) * W / 2, y0 + (u + v) * D / 2 + p[2] * t, size, size);
+          ctx.fillRect(cx + (u - v) * W / 2, y0 + (u + v) * D / 2 + (reduced ? p[2] : 0.1 + p[2] * 0.8 + 0.1 * Math.sin(tw * 1.3 + q * 50)) * t, size, size);
         }
         ctx.fillStyle = dark ? "#ffffff" : "#000000";
         for (let j = 0; j < pts.length; j += 23) {
@@ -1345,7 +1345,12 @@
     };
     const tick = (t) => {
       const dt = Math.min(0.05, (t - last) / 1000); last = t; now = t;
-      if (!dragging) theta += spin * dt;
+      // Drift every particle across its slab, bouncing off the edges so each layer keeps its shape.
+      for (const L of LAYERS) for (const p of L.pts) {
+        p[0] += p[4] * dt; p[1] += p[5] * dt;
+        if (p[0] < 0) { p[0] = -p[0]; p[4] = -p[4]; } else if (p[0] > 1) { p[0] = 2 - p[0]; p[4] = -p[4]; }
+        if (p[1] < 0) { p[1] = -p[1]; p[5] = -p[5]; } else if (p[1] > 1) { p[1] = 2 - p[1]; p[5] = -p[5]; }
+      }
       if (prog >= 1 && flying.length < 36 && Math.random() < dt * 9) flying.push({ x: rnd(), z: rnd(), y0: 0.3 + rnd() * 0.7, y1: rnd(), to: pickLayer(), t0: t, dur: 1400 + rnd() * 1100 });
       for (let i = flying.length - 1; i >= 0; i--) if (t - flying[i].t0 > flying[i].dur) flying.splice(i, 1);
       draw();
@@ -1353,12 +1358,6 @@
     };
     const start = () => { if (visible || reduced) return; visible = true; last = performance.now(); requestAnimationFrame(tick); };
     new IntersectionObserver((es) => { if (es[0].isIntersecting) start(); else visible = false; }, { rootMargin: "100px 0px" }).observe(fig);
-    canvas.addEventListener("pointerdown", (e) => { dragging = { x: e.clientX, th: theta }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
-    canvas.addEventListener("pointermove", (e) => { if (dragging) { theta = dragging.th + (e.clientX - dragging.x) * 0.01; if (reduced) draw(); } });
-    const endDrag = () => { dragging = null; canvas.style.cursor = "grab"; };
-    canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
-    canvas.style.cursor = "grab";
-    canvas.style.touchAction = "pan-y";
     const ro = new ResizeObserver(() => { layout(); draw(); }); ro.observe(fig);
     new MutationObserver(() => { col = colours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     // Hover: the layer under the pointer, by its vertical band.
