@@ -87,7 +87,9 @@
           var when = r.published_at ? new Date(r.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
           return '<article class="cl-item"><div class="cl-meta"><b>' + esc(r.name || r.tag_name) + '</b><span>' + esc(when) + (r.prerelease ? ' · pre-release' : '') + '</span><a href="' + esc(r.html_url) + '">On GitHub</a></div><div class="cl-body">' + (md(r.body) || '<p>No notes for this release.</p>') + '</div></article>';
         }).join("");
-      }).catch(function () {});
+      }).catch(function () {
+        box.innerHTML = '<p class="lede">The release notes couldn\'t be loaded right now. See <a href="https://github.com/zaybaker132-spec/orbital/releases">all releases on GitHub</a>.</p>';
+      });
   })();
 </script>
 </main>

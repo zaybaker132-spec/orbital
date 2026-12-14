@@ -553,7 +553,10 @@
     new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
   // Mounted shortly before it scrolls into view; the graph-to-orb gathering replays each time it's reached.
-  new IntersectionObserver(function (es) { if (es[0].isIntersecting) mountCore(); }, { rootMargin: "600px 0px" }).observe(block);
+  var near = false;
+  new IntersectionObserver(function (es) { near = es[0].isIntersecting; if (near) mountCore(); }, { rootMargin: "600px 0px" }).observe(block);
+  // The Core's script loads after the first paint; mount then if this block is already close.
+  addEventListener("orbitalcore", function () { if (near) mountCore(); });
   new IntersectionObserver(function (es) {
     var e = es[0];
     coreVisible = e.isIntersecting;
