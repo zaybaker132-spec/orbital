@@ -24,8 +24,8 @@ Against real Postgres: `TEST_DATABASE_URL=postgres://… npx tsx --test server/t
 | `NODE_ENV` | `production` | Secure cookies, JSON logs, static app serving |
 | `DATABASE_URL` | Supabase *Session pooler* string | Postgres 15+ with pgvector. SSL is on automatically for hosted databases |
 | `ORBITAL_SECRET_KEY` | 32+ random characters | Encrypts connector secrets. Generate once, back up, never change |
-| `ORBITAL_PUBLIC_URL` | `https://orbital.example.com` | Base of every emailed link; turns on https enforcement + HSTS |
-| `ORBITAL_TRUST_PROXY` | `1` | Render/Fly/Heroku put one proxy in front: needed for real client IPs (rate limits) and https detection |
+| `ORBITAL_PUBLIC_URL` | `https://orbital.example.com` | Base of every emailed link; turns on https enforcement + HSTS. On Render, defaults to the service's own address (`RENDER_EXTERNAL_URL`) |
+| `ORBITAL_TRUST_PROXY` | `1` | Render/Fly/Heroku put one proxy in front: needed for real client IPs (rate limits) and https detection. Defaults to `1` on Render |
 | `ORBITAL_ADMIN_EMAILS` | `you@example.com` | Server admins: waitlist, server status, failed jobs, AI usage across workspaces |
 
 ### Strongly recommended

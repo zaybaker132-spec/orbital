@@ -5,15 +5,33 @@ import path from "node:path";
 const envPath = path.resolve(process.cwd(), ".env");
 if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
 
+/**
+ * Keys pasted into a hosting dashboard often carry stray spaces, a newline, quotes, or the
+ * "NAME=" prefix. The SDK reads the environment directly, so clean it once here.
+ */
+for (const name of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]) {
+  const raw = process.env[name];
+  if (raw === undefined) continue;
+  const unquote = (v: string) => v.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  const clean = unquote(unquote(raw).replace(new RegExp(`^${name}\\s*=\\s*`), ""));
+  if (clean) process.env[name] = clean; else delete process.env[name];
+}
+
 const bool = (v: string | undefined, d: boolean) => (v === undefined || v === "" ? d : /^(1|true|yes|on)$/i.test(v));
 
 function resolveProvider(): "anthropic" | "openai" | "none" {
-  const explicit = (process.env.AI_PROVIDER || "").toLowerCase();
+  const explicit = (process.env.AI_PROVIDER || "").trim().toLowerCase();
   if (explicit === "anthropic" || explicit === "openai" || explicit === "none") return explicit;
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return "anthropic";
   if (process.env.OPENAI_API_KEY || process.env.OPENAI_BASE_URL) return "openai";
   return "none";
 }
+
+/**
+ * The public address. ORBITAL_PUBLIC_URL wins; on Render, fall back to the address Render gives the
+ * service (RENDER_EXTERNAL_URL), so links, HSTS and sign-in redirects work before anyone sets it.
+ */
+const publicUrlEnv = process.env.ORBITAL_PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "";
 
 const pkgVersion = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8")).version as string; } catch { return ""; } })();
 
@@ -32,7 +50,7 @@ export const config = {
   /** Where the built web app lives (the desktop app ships it inside its bundle). */
   staticDir: path.resolve(process.env.ORBITAL_STATIC_DIR || "dist"),
   /** Public base URL, used for invite links. Defaults to the request origin. */
-  publicUrl: (process.env.ORBITAL_PUBLIC_URL || "").replace(/\/$/, ""),
+  publicUrl: publicUrlEnv.replace(/\/$/, ""),
   /** Websites allowed to send beta sign-ups to the public waitlist from their own pages (comma-separated origins). */
   siteOrigins: (process.env.ORBITAL_SITE_ORIGINS ?? "https://orbitalai.us,https://www.orbitalai.us").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean),
   /** Where people download the desktop app (shown in Settings). */
@@ -78,10 +96,10 @@ export const config = {
    * so client IPs (rate limits) and https detection are right. `forceHttps`: redirect http to https and
    * send HSTS; on by default in production when the public URL is https.
    */
-  trustProxy: process.env.ORBITAL_TRUST_PROXY ?? "loopback",
+  trustProxy: process.env.ORBITAL_TRUST_PROXY ?? (process.env.RENDER ? "1" : "loopback"),
   /** Run background jobs and schedules in this process (turn off on extra web instances). */
   runJobs: bool(process.env.ORBITAL_RUN_JOBS, true),
-  forceHttps: bool(process.env.ORBITAL_FORCE_HTTPS, process.env.NODE_ENV === "production" && /^https:/.test(process.env.ORBITAL_PUBLIC_URL || "")),
+  forceHttps: bool(process.env.ORBITAL_FORCE_HTTPS, process.env.NODE_ENV === "production" && /^https:/.test(publicUrlEnv)),
   /** Structured JSON logs (one line per event) in production; readable lines in development. */
   logFormat: (process.env.LOG_FORMAT || (process.env.NODE_ENV === "production" ? "json" : "pretty")) as "json" | "pretty",
   /** Optional Slack-compatible webhook for operational alerts (server errors, failing background jobs). */

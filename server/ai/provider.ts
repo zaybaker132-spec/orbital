@@ -79,9 +79,29 @@ export async function requireLLM(): Promise<LLMProvider> {
   return llm;
 }
 
+/**
+ * Why AI is or isn't working, in words a person can act on. Never includes any part of a key.
+ * null when nothing looks wrong.
+ */
+export function aiProblem(): string | null {
+  const explicit = (process.env.AI_PROVIDER || "").trim().toLowerCase();
+  const key = process.env.ANTHROPIC_API_KEY || "";
+  if (config.ai.provider === "none") {
+    if (explicit === "none") return key ? "AI_PROVIDER is set to none, which turns AI off even though ANTHROPIC_API_KEY is set. Remove AI_PROVIDER or set it to anthropic." : "AI_PROVIDER is set to none, which turns AI off.";
+    if (explicit && explicit !== "none") return `AI_PROVIDER is set to "${explicit.slice(0, 20)}", which isn't one Orbital knows (use anthropic). Remove it or fix it.`;
+    return "No ANTHROPIC_API_KEY is set on the server.";
+  }
+  if (config.ai.provider === "anthropic") {
+    if (!key && !process.env.ANTHROPIC_AUTH_TOKEN) return "AI_PROVIDER is anthropic but ANTHROPIC_API_KEY is empty.";
+    if (key && /^sk-ant-/.test(key) && !/^sk-ant-api/.test(key)) return "ANTHROPIC_API_KEY doesn't look like an API key from console.anthropic.com (those start with sk-ant-api). Create one under API Keys.";
+  }
+  return null;
+}
+
 export function aiStatus() {
   return {
     provider: config.ai.provider,
+    problem: aiProblem(),
     model: config.ai.provider === "anthropic" ? config.ai.anthropicModel : config.ai.provider === "openai" ? config.ai.openaiModel : null,
     webSearch: config.ai.provider === "anthropic" && config.research.webSearch,
     embeddings: config.embeddings.provider === "openai" ? `${config.embeddings.model} (remote)` : "local hashed features (lexical)",

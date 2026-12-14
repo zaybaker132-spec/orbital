@@ -25,7 +25,7 @@ source of truth for the rest.
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | /api/health | Liveness. Always plain http-allowed for platform probes. |
+| GET | /api/health | Liveness. Always plain http-allowed for platform probes. `ai.problem` says in words why AI is off or likely to fail (no key, `AI_PROVIDER=none`, wrong kind of key), or null; it never includes any part of a key. |
 | GET | /api/health/ready | Readiness: pings the database. 503 if unreachable. Use as the load-balancer health check. |
 
 ## Auth, account, chat, memory, graph

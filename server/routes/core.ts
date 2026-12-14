@@ -24,6 +24,9 @@ import { log } from "../lib/log.js";
 
 export const authRouter = Router();
 const authLimit = rateLimit({ windowMs: 15 * 60_000, max: 20, key: "ip", name: "auth" });
+// Sign-in gets more room per address: many people can share one (an office, a school, a phone network),
+// and guessing one account's password is already stopped by the per-account limit (assertNotLockedOut).
+const loginLimit = rateLimit({ windowMs: 15 * 60_000, max: 100, key: "ip", name: "login" });
 
 authRouter.use("/oauth", oauthRouter);
 
@@ -46,7 +49,7 @@ authRouter.post("/signup", authLimit, ah(async (req, res) => {
   res.status(201).json({ ok: true });
 }));
 
-authRouter.post("/login", authLimit, ah(async (req, res) => {
+authRouter.post("/login", loginLimit, ah(async (req, res) => {
   const body = parse(Credentials, req.body);
   await assertNotLockedOut(body.email);
   const u = (await db().query<{ id: string; password_hash: string }>("SELECT id, password_hash FROM users WHERE email=$1", [body.email])).rows[0];
