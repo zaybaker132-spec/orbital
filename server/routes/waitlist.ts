@@ -4,7 +4,7 @@ import { db } from "../db/client.js";
 import { config } from "../config.js";
 import { ah, HttpError, isUuid, parse } from "../lib/http.js";
 import { rateLimit } from "../lib/rateLimit.js";
-import { randomToken, sha256 } from "../lib/crypto.js";
+import { decrypt, encrypt, randomToken, sha256 } from "../lib/crypto.js";
 import { linkBase } from "../lib/authEvents.js";
 import { layout, sendEmail } from "../lib/email.js";
 import { AI_TOOLS, COMPUTERS, DEVICES, HEARD_FROM, MAX_RANKED, NOTES_APPS, PERSONAS, REMEMBER, SCALE } from "../../shared/waitlist.js";
@@ -13,32 +13,58 @@ import { AI_TOOLS, COMPUTERS, DEVICES, HEARD_FROM, MAX_RANKED, NOTES_APPS, PERSO
 export const waitlistPublic = Router();
 
 const handle = (max: number) => z.string().trim().max(max + 1).transform((s) => s.replace(/^@/, "")).pipe(z.string().regex(/^[A-Za-z0-9_.]*$/, "Use letters, numbers, dots or underscores").max(max));
-const many = <T extends readonly [string, ...string[]]>(opts: T, label: string) =>
-  z.array(z.enum(opts)).min(1, `Pick at least one: ${label}`).max(opts.length).refine((a) => new Set(a).size === a.length, "Duplicate choice");
+const many = <T extends readonly [string, ...string[]]>(opts: T) =>
+  z.array(z.enum(opts)).max(opts.length).refine((a) => new Set(a).size === a.length, "Duplicate choice").default([]);
 /** Ranked picks ("main one first, then up to two more"); "None" stands alone. */
-const ranked = <T extends readonly [string, ...string[]]>(opts: T, label: string) =>
-  many(opts, label).refine((a) => a.length <= MAX_RANKED, `Pick at most ${MAX_RANKED}`).refine((a) => !a.includes("None") || a.length === 1, "“None” can't be combined with other choices");
+const ranked = <T extends readonly [string, ...string[]]>(opts: T) =>
+  z.array(z.enum(opts)).max(opts.length).refine((a) => new Set(a).size === a.length, "Duplicate choice")
+    .refine((a) => a.length <= MAX_RANKED, `Pick at most ${MAX_RANKED}`).refine((a) => !a.includes("None") || a.length === 1, "“None” can't be combined with other choices").default([]);
+const oneOf = <T extends readonly [string, ...string[]]>(opts: T) => z.union([z.enum(opts), z.literal("")]).default("");
 
-const Entry = z.object({
-  email: z.string().trim().toLowerCase().max(200).pipe(z.email("Enter a valid email address")),
-  persona: z.enum(PERSONAS, "Tell us what you are"),
-  remember: z.array(z.enum(REMEMBER)).max(REMEMBER.length).default([]),
+/**
+ * Everything about how someone works is optional: the website asks for an email first and the rest
+ * afterwards (POST /waitlist/answers). Answers left out never erase ones given before.
+ */
+const Answers = z.object({
+  persona: oneOf(PERSONAS),
+  remember: many(REMEMBER),
   rememberOther: z.string().trim().max(200).default(""),
-  scale: z.enum(SCALE, "Pick who it's for"),
-  aiTools: many(AI_TOOLS, "AI tools"),
-  notesApps: many(NOTES_APPS, "where you keep notes"),
-  computers: ranked(COMPUTERS, "computers"),
-  devices: ranked(DEVICES, "phones or tablets"),
-  heardFrom: z.enum(HEARD_FROM, "Tell us how you heard about Orbital"),
+  scale: oneOf(SCALE),
+  aiTools: many(AI_TOOLS),
+  notesApps: many(NOTES_APPS),
+  computers: ranked(COMPUTERS),
+  devices: ranked(DEVICES),
+  heardFrom: oneOf(HEARD_FROM),
   discord: handle(37).default(""),
   instagram: handle(30).default(""),
   tiktok: handle(30).default(""),
   compound: z.string().trim().max(500).default(""),
+});
+
+const Entry = Answers.extend({
+  email: z.string().trim().toLowerCase().max(200).pipe(z.email("Enter a valid email address")),
   /** Spam trap: hidden from people, filled by bots. */
   website: z.string().max(200).default(""),
   /** Explicit permission to email them about Orbital (recorded with the wording they agreed to). */
   consent: z.literal(true, "Agree to hear from us about Orbital to join the waitlist"),
-}).refine((e) => e.remember.length > 0 || e.rememberOther.length > 0, { message: "Pick at least one thing for Orbital to compound, or tell us", path: ["remember"] });
+});
+
+/** Keep the earlier answer when a field is sent empty (SQL for one column). */
+const keep = (col: string, arr = false) => `${col}=CASE WHEN EXCLUDED.${col} = ${arr ? "'{}'" : "''"} THEN waitlist.${col} ELSE EXCLUDED.${col} END`;
+
+/**
+ * Lets the browser that just joined add its answers for a couple of hours, without exposing the
+ * confirmation token. Sealed with the server key (AES-GCM), so it can't be forged or read.
+ */
+const ANSWERS_TTL_MS = 2 * 60 * 60_000;
+const answersToken = (id: string) => encrypt(JSON.stringify({ k: "wl-answers", id, exp: Date.now() + ANSWERS_TTL_MS }));
+function readAnswersToken(t: unknown): string | null {
+  if (typeof t !== "string" || t.length > 400) return null;
+  try {
+    const v = JSON.parse(decrypt(t));
+    return v?.k === "wl-answers" && isUuid(v.id) && typeof v.exp === "number" && v.exp > Date.now() ? v.id : null;
+  } catch { return null; }
+}
 
 export const CONSENT_TEXT = "Email me about my Orbital access and product updates. I can unsubscribe any time.";
 
@@ -62,19 +88,19 @@ waitlistPublic.post("/waitlist", rateLimit({ windowMs: 60 * 60_000, max: 8, key:
   if (e.website) return res.status(201).json({ ok: true, position: null, confirmation: "skipped" }); // quietly drop bots
   // Re-joining with the same email updates the answers, unless that address was already confirmed by its
   // owner: then nobody else can rewrite them by typing the address.
-  const r = await db().query<{ created_at: string; token: string; confirmed_at: string | null }>(
+  const r = await db().query<{ id: string; created_at: string; token: string; confirmed_at: string | null }>(
     `INSERT INTO waitlist(email, persona, remember, remember_other, scale, ai_tools, notes_apps, computers, devices, heard_from, discord, instagram, tiktok, compound, ip_hash, user_agent, consent_at, consent_text, token)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16, now(), $17, $18)
-     ON CONFLICT (email) DO UPDATE SET persona=EXCLUDED.persona, remember=EXCLUDED.remember, remember_other=EXCLUDED.remember_other, scale=EXCLUDED.scale,
-       ai_tools=EXCLUDED.ai_tools, notes_apps=EXCLUDED.notes_apps, computers=EXCLUDED.computers, devices=EXCLUDED.devices, heard_from=EXCLUDED.heard_from,
-       discord=EXCLUDED.discord, instagram=EXCLUDED.instagram, tiktok=EXCLUDED.tiktok, compound=EXCLUDED.compound, updated_at=now(),
+     ON CONFLICT (email) DO UPDATE SET ${keep("persona")}, ${keep("remember", true)}, ${keep("remember_other")}, ${keep("scale")},
+       ${keep("ai_tools", true)}, ${keep("notes_apps", true)}, ${keep("computers", true)}, ${keep("devices", true)}, ${keep("heard_from")},
+       ${keep("discord")}, ${keep("instagram")}, ${keep("tiktok")}, ${keep("compound")}, updated_at=now(),
        consent_at=now(), consent_text=EXCLUDED.consent_text, unsubscribed_at=NULL, token=COALESCE(waitlist.token, EXCLUDED.token)
      WHERE waitlist.confirmed_at IS NULL
-     RETURNING created_at, token, confirmed_at`,
+     RETURNING id, created_at, token, confirmed_at`,
     [e.email, e.persona, e.remember, e.rememberOther, e.scale, e.aiTools, e.notesApps, e.computers, e.devices, e.heardFrom,
      e.discord, e.instagram, e.tiktok, e.compound, sha256(`waitlist:${req.ip}`).slice(0, 24), (req.get("user-agent") ?? "").slice(0, 300), CONSENT_TEXT, randomToken(24)],
   );
-  const row = r.rows[0] ?? (await db().query<any>("SELECT created_at, token, confirmed_at FROM waitlist WHERE email=$1", [e.email])).rows[0];
+  const row = r.rows[0] ?? (await db().query<any>("SELECT id, created_at, token, confirmed_at FROM waitlist WHERE email=$1", [e.email])).rows[0];
   // Compared inside the database: a timestamp sent back from JavaScript loses its microseconds (Postgres).
   const pos = await db().query<{ n: number }>("SELECT count(*)::int AS n FROM waitlist WHERE created_at <= (SELECT created_at FROM waitlist WHERE email=$1)", [e.email]);
   // Ask the person to confirm the address (also proves the sign-up was theirs). Already confirmed: nothing to send.
@@ -96,7 +122,28 @@ waitlistPublic.post("/waitlist", rateLimit({ windowMs: 60 * 60_000, max: 8, key:
       confirmation = sent.status === "sent" ? "sent" : sent.status === "skipped" ? "not_configured" : "failed";
     }
   }
-  res.status(201).json({ ok: true, position: pos.rows[0].n, confirmation });
+  // Answers can be added afterwards only while the address is unconfirmed: a confirmed entry belongs to its
+  // owner, and typing their address mustn't let anyone else rewrite it.
+  res.status(201).json({ ok: true, position: pos.rows[0].n, confirmation, answersToken: row.confirmed_at ? null : answersToken(row.id) });
+}));
+
+/** Step two on the website: the optional questions, for the entry just created. */
+waitlistPublic.post("/waitlist/answers", rateLimit({ windowMs: 60 * 60_000, max: 20, key: "ip", name: "waitlist-answers" }), ah(async (req, res) => {
+  const id = readAnswersToken(req.body?.answersToken);
+  if (!id) throw new HttpError(403, "This sign-up can't be changed from here any more. Sign up again with the same email to update it.", "token_invalid");
+  const a = parse(Answers, req.body);
+  const r = await db().query(
+    `UPDATE waitlist SET persona=COALESCE(NULLIF($2,''), persona), remember=CASE WHEN $3::text[] = '{}' THEN remember ELSE $3 END,
+       remember_other=COALESCE(NULLIF($4,''), remember_other), scale=COALESCE(NULLIF($5,''), scale),
+       ai_tools=CASE WHEN $6::text[] = '{}' THEN ai_tools ELSE $6 END, notes_apps=CASE WHEN $7::text[] = '{}' THEN notes_apps ELSE $7 END,
+       computers=CASE WHEN $8::text[] = '{}' THEN computers ELSE $8 END, devices=CASE WHEN $9::text[] = '{}' THEN devices ELSE $9 END,
+       heard_from=COALESCE(NULLIF($10,''), heard_from), discord=COALESCE(NULLIF($11,''), discord), instagram=COALESCE(NULLIF($12,''), instagram),
+       tiktok=COALESCE(NULLIF($13,''), tiktok), compound=COALESCE(NULLIF($14,''), compound), updated_at=now()
+     WHERE id=$1 AND confirmed_at IS NULL AND unsubscribed_at IS NULL RETURNING id`,
+    [id, a.persona, a.remember, a.rememberOther, a.scale, a.aiTools, a.notesApps, a.computers, a.devices, a.heardFrom, a.discord, a.instagram, a.tiktok, a.compound],
+  );
+  if (!r.rows.length) throw new HttpError(409, "This sign-up is already confirmed, so it can't be changed from here.", "locked");
+  res.json({ ok: true });
 }));
 
 const tokenParam = (v: unknown) => (typeof v === "string" && /^[\w-]{20,64}$/.test(v) ? v : null);

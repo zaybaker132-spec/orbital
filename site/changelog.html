@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog · Orbital</title>
+<meta name="description" content="Every Orbital release, from the release notes on GitHub.">
+<link rel="canonical" href="https://orbitalai.us/changelog.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Changelog · Orbital">
+<meta property="og:description" content="Every Orbital release, from the release notes on GitHub.">
+<meta property="og:image" content="https://orbitalai.us/media/orbital-board-intro-poster.jpg">
+<script>
+  (function () { var t = null; try { t = localStorage.getItem("orbital.site.theme"); } catch (e) {}
+    var light = t ? t === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+    document.documentElement.classList.toggle("light", light); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;700&family=Geist:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Orbital home">
+      <svg class="brand-mark" width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><circle cx="47.2" cy="52.6" r="1.6" fill="#4b6ef0"/><circle cx="50.6" cy="43.4" r="1.7" fill="#f0594b"/><circle cx="55.2" cy="56.8" r="1.7" fill="#4bf089"/><circle cx="40.0" cy="48.2" r="1.8" fill="#b94bf0"/><circle cx="59.7" cy="43.8" r="1.8" fill="#f0e94b"/><circle cx="46.7" cy="62.3" r="1.8" fill="#4bc7f0"/><circle cx="43.6" cy="37.7" r="1.9" fill="#f04b97"/><circle cx="63.9" cy="55.1" r="1.9" fill="#67f04b"/><circle cx="35.4" cy="56.0" r="2.0" fill="#604bf0"/><circle cx="57.1" cy="34.9" r="2.0" fill="#f0904b"/><circle cx="55.3" cy="66.8" r="2.0" fill="#4bf0c0"/><circle cx="34.1" cy="40.8" r="2.1" fill="#f04bf0"/><circle cx="68.7" cy="45.9" r="2.1" fill="#c0f04b"/><circle cx="38.5" cy="66.3" r="2.2" fill="#4b90f0"/><circle cx="47.3" cy="29.5" r="2.2" fill="#f04b60"/><circle cx="66.3" cy="63.8" r="2.2" fill="#4bf067"/><circle cx="28.0" cy="50.9" r="2.3" fill="#974bf0"/><circle cx="66.1" cy="34.0" r="2.3" fill="#f0c74b"/><circle cx="48.9" cy="73.3" r="2.4" fill="#4be9f0"/><circle cx="34.7" cy="31.6" r="2.4" fill="#f04bb9"/><circle cx="74.3" cy="53.3" r="2.4" fill="#89f04b"/><circle cx="29.4" cy="64.4" r="2.5" fill="#4b58f0"/><circle cx="55.6" cy="24.9" r="2.5" fill="#f06e4b"/><circle cx="63.1" cy="72.8" r="2.6" fill="#4bf09e"/><circle cx="24.4" cy="41.8" r="2.6" fill="#ce4bf0"/><circle cx="74.9" cy="38.5" r="2.6" fill="#e2f04b"/><circle cx="39.2" cy="75.7" r="2.7" fill="#4bb2f0"/><circle cx="40.4" cy="23.2" r="2.7" fill="#f04b82"/><circle cx="75.6" cy="63.5" r="2.8" fill="#51f04b"/><circle cx="21.5" cy="57.5" r="2.8" fill="#754bf0"/><circle cx="66.2" cy="24.8" r="2.8" fill="#f0a54b"/><circle cx="55.2" cy="80.0" r="2.9" fill="#4bf0d5"/><circle cx="25.6" cy="31.1" r="2.9" fill="#f04bdb"/><circle cx="81.3" cy="47.4" r="3.0" fill="#abf04b"/><circle cx="28.4" cy="73.4" r="3.0" fill="#4b7bf0"/><circle cx="50.2" cy="17.7" r="3.0" fill="#f04c4b"/><circle cx="72.0" cy="74.3" r="3.1" fill="#4bf07c"/><circle cx="16.9" cy="46.9" r="3.1" fill="#ac4bf0"/><circle cx="76.8" cy="29.7" r="3.2" fill="#f0dc4b"/><circle cx="43.9" cy="83.5" r="3.2" fill="#4bd4f0"/><circle cx="31.6" cy="20.8" r="3.2" fill="#f04ba4"/><circle cx="83.7" cy="59.2" r="3.3" fill="#74f04b"/><circle cx="18.6" cy="66.1" r="3.3" fill="#534bf0"/><circle cx="62.4" cy="16.5" r="3.4" fill="#f0834b"/><circle cx="63.6" cy="83.5" r="3.4" fill="#4bf0b3"/><circle cx="16.9" cy="34.3" r="3.4" fill="#e34bf0"/><circle cx="85.3" cy="39.1" r="3.5" fill="#cdf04b"/><circle cx="31.1" cy="82.2" r="3.5" fill="#4b9df0"/><circle cx="42.1" cy="13.1" r="3.6" fill="#f04b6d"/><circle cx="81.1" cy="72.1" r="3.6" fill="#4bf05a"/><circle cx="11.8" cy="54.8" r="3.6" fill="#8a4bf0"/><circle cx="75.2" cy="20.4" r="3.7" fill="#f0ba4b"/><circle cx="51.4" cy="89.3" r="3.7" fill="#4bf0ea"/><circle cx="22.2" cy="21.8" r="3.8" fill="#f04bc6"/><circle cx="90.0" cy="52.0" r="3.8" fill="#96f04b"/><circle cx="18.9" cy="75.7" r="3.8" fill="#4b65f0"/><circle cx="55.6" cy="9.6" r="3.9" fill="#f0614b"/><circle cx="73.3" cy="83.9" r="3.9" fill="#4bf091"/><circle cx="9.6" cy="40.7" r="4.0" fill="#c14bf0"/><circle cx="86.4" cy="29.4" r="4.0" fill="#eff04b"/></svg>
+      <span class="wordmark">orbital</span>
+    </a>
+    <nav class="links" id="site-nav" aria-label="Sections">
+      <a href="index.html#why">Product</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#everyday">Features</a>
+      <a href="business.html">Business</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#download" class="nav-dl">Download</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="label">Changelog</div>
+    <h1>What's new in Orbital</h1>
+    <p class="lede">Every release, from the release notes on GitHub. The desktop app updates itself when a new version is out.</p>
+  </div>
+</section>
+<section aria-labelledby="cl-list">
+  <div class="wrap">
+    <h2 id="cl-list" class="label" style="font-size:11px;font-weight:400;letter-spacing:.14em">Releases</h2>
+    <div id="releases" class="cl" aria-live="polite"><p class="lede">Loading releases… If they don't appear, see <a href="https://github.com/zaybaker132-spec/orbital/releases">all releases on GitHub</a>.</p></div>
+  </div>
+</section>
+<script>
+  // Release notes come straight from GitHub releases, so this page never says anything the releases don't.
+  (function () {
+    var box = document.getElementById("releases");
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    // A small, safe Markdown subset: headings, bullets, bold, code and links (http/https only).
+    function md(src) {
+      var out = [], list = false;
+      String(src || "").split(/\r?\n/).forEach(function (line) {
+        var t = esc(line).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+        var m;
+        if ((m = /^\s*[-*]\s+(.*)/.exec(t))) { if (!list) { out.push("<ul>"); list = true; } out.push("<li>" + m[1] + "</li>"); return; }
+        if (list) { out.push("</ul>"); list = false; }
+        if ((m = /^#{1,6}\s+(.*)/.exec(t))) out.push("<h4>" + m[1] + "</h4>");
+        else if (t.trim()) out.push("<p>" + t + "</p>");
+      });
+      if (list) out.push("</ul>");
+      return out.join("");
+    }
+    fetch("https://api.github.com/repos/zaybaker132-spec/orbital/releases?per_page=20", { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (list) {
+        list = (list || []).filter(function (r) { return !r.draft; });
+        if (!list.length) return;
+        box.innerHTML = list.map(function (r) {
+          var when = r.published_at ? new Date(r.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
+          return '<article class="cl-item"><div class="cl-meta"><b>' + esc(r.name || r.tag_name) + '</b><span>' + esc(when) + (r.prerelease ? ' · pre-release' : '') + '</span><a href="' + esc(r.html_url) + '">On GitHub</a></div><div class="cl-body">' + (md(r.body) || '<p>No notes for this release.</p>') + '</div></article>';
+        }).join("");
+      }).catch(function () {});
+  })();
+</script>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand"><span class="wordmark">orbital</span><span>Your intelligence. Compounding.</span></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><b>Product</b><a href="index.html#download">Download</a><a href="index.html#how">How it works</a><a href="index.html#tour">Tour</a><a href="pricing.html">Pricing</a><a href="changelog.html">Changelog</a></div>
+      <div><b>Business</b><a href="business.html">Orbital for business</a><a href="index.html#data">Where your data lives</a><a href="index.html#beta">Join the web beta</a></div>
+      <div><b>Help</b><a href="index.html#faq">FAQ</a><a href="https://github.com/zaybaker132-spec/orbital/tree/main/docs">Documentation</a><a href="https://github.com/zaybaker132-spec/orbital/issues">Support and contact</a><a href="https://github.com/zaybaker132-spec/orbital">GitHub</a></div>
+      <div><b>Legal</b><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </nav>
+  </div>
+</footer>
+<script src="chrome.js" defer></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
   /* ---------------------------------------------------------------- Translations */
   var T = {
     es: {
-      nav: "Por qué Orbital",
+      nav: "Producto",
       q: "¿Por qué Orbital?",
       lead: "Tu conocimiento nunca debió estar disperso.",
       o1: "Hemos construido nuestra vida digital en decenas de lugares desconectados. Notas en una aplicación, documentos en otra, investigaciones enterradas en pestañas del navegador e ideas perdidas en alguna conversación.",
@@ -80,10 +80,10 @@
       tg0: "Tu inteligencia.", tg1: "Multiplicándose.",
       fh0: "Deja de empezar de cero.", fh1: "Empieza a construir sobre todo.",
       fp: "Tus ideas, tu conocimiento, tus investigaciones y tu trabajo merecen algo más que lugares desconectados. Dale a todo un lugar donde reunirse con Orbital.",
-      b0: "Registrarse en la beta", b1: "Ver el recorrido", bm: "Beta para Mac, Windows y Linux",
+      b0: "Descargar Orbital", b1: "Ver el recorrido", bm: "Gratis para Mac, Windows y Linux",
     },
     fr: {
-      nav: "Pourquoi Orbital",
+      nav: "Produit",
       q: "Pourquoi Orbital ?",
       lead: "Vos connaissances n'ont jamais été faites pour être dispersées.",
       o1: "Nous avons bâti nos vies numériques sur des dizaines d'endroits sans lien entre eux. Des notes dans une application, des documents dans une autre, des recherches enfouies dans des onglets du navigateur et des idées perdues quelque part dans des conversations.",
@@ -152,10 +152,10 @@
       tg0: "Votre intelligence.", tg1: "Démultipliée.",
       fh0: "Arrêtez de repartir de zéro.", fh1: "Bâtissez sur tout ce que vous savez.",
       fp: "Vos idées, vos connaissances, vos recherches et votre travail méritent mieux que des endroits sans lien. Donnez à tout un lieu où se rejoindre, avec Orbital.",
-      b0: "S’inscrire à la bêta", b1: "Faire la visite", bm: "Bêta pour Mac, Windows et Linux",
+      b0: "Télécharger Orbital", b1: "Faire la visite", bm: "Gratuit pour Mac, Windows et Linux",
     },
     pt: {
-      nav: "Por que Orbital",
+      nav: "Produto",
       q: "Por que Orbital?",
       lead: "Seu conhecimento nunca foi feito para ficar espalhado.",
       o1: "Construímos nossa vida digital em dezenas de lugares desconectados. Notas em um aplicativo, documentos em outro, pesquisas enterradas em abas do navegador e ideias perdidas em alguma conversa.",
@@ -224,10 +224,10 @@
       tg0: "Sua inteligência.", tg1: "Multiplicando.",
       fh0: "Pare de começar do zero.", fh1: "Comece a construir sobre tudo.",
       fp: "Suas ideias, seu conhecimento, suas pesquisas e seu trabalho merecem mais do que lugares desconectados. Dê a tudo um lugar para se juntar, com o Orbital.",
-      b0: "Inscrever-se na beta", b1: "Fazer o tour", bm: "Beta para Mac, Windows e Linux",
+      b0: "Baixar Orbital", b1: "Fazer o tour", bm: "Grátis para Mac, Windows e Linux",
     },
     de: {
-      nav: "Warum Orbital",
+      nav: "Produkt",
       q: "Warum Orbital?",
       lead: "Dein Wissen war nie dafür gedacht, verstreut zu sein.",
       o1: "Wir haben unser digitales Leben auf Dutzende voneinander getrennte Orte verteilt. Notizen in einer App, Dokumente in einer anderen, Recherchen in Browser-Tabs vergraben und Ideen irgendwo in Unterhaltungen verloren.",
@@ -296,7 +296,7 @@
       tg0: "Deine Intelligenz.", tg1: "Wachsend.",
       fh0: "Hör auf, bei null anzufangen.", fh1: "Bau auf allem auf.",
       fp: "Deine Ideen, dein Wissen, deine Recherchen und deine Arbeit verdienen mehr als getrennte Orte. Gib allem einen Ort, an dem es zusammenkommt: mit Orbital.",
-      b0: "Für die Beta registrieren", b1: "Zur Tour", bm: "Beta für Mac, Windows und Linux",
+      b0: "Orbital herunterladen", b1: "Zur Tour", bm: "Kostenlos für Mac, Windows und Linux",
     },
   };
   var LANGS = ["en", "es", "fr", "pt", "de"];

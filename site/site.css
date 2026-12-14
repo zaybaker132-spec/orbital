@@ -1,0 +1,169 @@
+/* Shared components added in the December 2026 site overhaul: availability badges, the "how it works"
+   strip, where-your-data-lives, the two-step beta form, FAQ, download panel and the mobile menu.
+   Uses the colour tokens defined in index.html (and redefined for .light there). */
+
+/* ---------- Availability badges ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; line-height: 1; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--mute); white-space: nowrap; vertical-align: 2px; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.now { color: #2cd47a; border-color: rgb(44 212 122 / .35); }
+.badge.ai { color: #b98cff; border-color: rgb(185 140 255 / .35); }
+.badge.beta { color: #f0b429; border-color: rgb(240 180 41 / .35); }
+.badge.planned { color: var(--mute); }
+html.light .badge.now { color: #0f7a43; border-color: rgb(15 122 67 / .35); }
+html.light .badge.ai { color: #6d28d9; border-color: rgb(109 40 217 / .35); }
+html.light .badge.beta { color: #8a5a00; border-color: rgb(138 90 0 / .35); }
+.badge-key { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
+.badge-key li { display: flex; align-items: center; gap: 8px; }
+h3 .badge { margin-left: 8px; }
+
+/* ---------- How it works: three steps under the hero ---------- */
+.how { padding-block: 56px; }
+.how-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; counter-reset: how; }
+.how-steps li { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 20px; background: var(--panel); min-width: 0; }
+.how-steps h3 { margin: 10px 0 6px; font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+.how-steps p { margin: 0; color: var(--mute); font-size: 14px; }
+.how-num { font-family: var(--mono); font-size: 11px; color: var(--soft); letter-spacing: .12em; }
+.how-fig { display: block; width: 100%; height: 120px; margin-top: 14px; }
+.how-fig .n { fill: var(--fg); opacity: .9; }
+.how-fig .n.c1 { fill: #ff5a1f; } .how-fig .n.c2 { fill: #2f7dff; } .how-fig .n.c3 { fill: #ffd23a; } .how-fig .n.c4 { fill: #ff2bd6; } .how-fig .n.c5 { fill: #1fd0ff; }
+.how-fig .e { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
+.how-fig .q { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.how-fig text { font: 11px var(--sans); fill: var(--mute); }
+.how-foot { margin: 14px 0 0; font-size: 12.5px; color: var(--soft); }
+/* Step 1 scatter → step 2 connect → step 3 answer, played once when visible. */
+.how.go .how-fig .e { stroke-dasharray: 120; stroke-dashoffset: 120; animation: how-draw 1.1s ease forwards; animation-delay: var(--d, 0s); }
+.how.go .how-fig .pulse { animation: how-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes how-draw { to { stroke-dashoffset: 0; } }
+@keyframes how-pulse { 50% { transform: scale(1.35); opacity: .6; } }
+@media (max-width: 760px) { .how-steps { grid-template-columns: 1fr; } }
+
+/* ---------- Where your data lives ---------- */
+.data-tbl-wrap { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-tbl th, .data-tbl td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.data-tbl tr:last-child th, .data-tbl tr:last-child td { border-bottom: 0; }
+.data-tbl thead th { font-weight: 500; font-size: 15px; color: var(--fg); background: rgb(var(--fgc) / .03); }
+.data-tbl thead th small { display: block; font-weight: 400; color: var(--mute); font-size: 12.5px; margin-top: 4px; }
+.data-tbl tbody th { font-weight: 400; color: var(--mute); width: 18%; font-size: 13px; }
+.data-tbl td { color: var(--fg); width: 27%; line-height: 1.5; }
+.data-tbl td .badge { margin-top: 2px; }
+.data-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.data-notes h3 { margin: 0 0 6px; font-size: 15px; font-weight: 500; }
+.data-notes p { margin: 0; color: var(--mute); font-size: 14px; }
+@media (max-width: 900px) {
+  /* Each column becomes a card on narrow screens. */
+  .data-tbl thead { display: none; }
+  .data-tbl, .data-tbl tbody, .data-tbl tr, .data-tbl th, .data-tbl td { display: block; width: auto; }
+  .data-tbl tbody tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .data-tbl tbody th { padding: 0 0 6px; border: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .data-tbl td { padding: 6px 0; border: 0; }
+  .data-tbl td::before { content: attr(data-col); display: block; font-size: 12px; color: var(--mute); }
+  .data-notes { grid-template-columns: 1fr; }
+}
+
+/* ---------- Statistics context ---------- */
+.stat-note { margin: 22px 0 0; font-size: 12.5px; color: var(--soft); max-width: 80ch; }
+.gc-how { font-size: 13px; color: var(--mute); margin: 10px 0 0; max-width: 72ch; }
+.gc-how b { color: var(--fg); font-weight: 500; }
+
+/* ---------- Beta: two steps ---------- */
+.wl-step1 { display: grid; gap: 18px; }
+.wl-one { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.wl-one .wl-q { flex: 1 1 260px; }
+.wl-steps { display: flex; gap: 8px; margin: 0 0 4px; padding: 0; list-style: none; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.wl-steps li[aria-current="step"] { color: var(--fg); }
+.wl-steps li + li::before { content: "→"; margin-right: 8px; color: var(--soft); }
+.wl-extra { display: grid; gap: 26px; }
+.wl-extra[hidden], .wl-step1[hidden] { display: none; }
+.wl-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.wl-skip { font: inherit; font-size: 14px; color: var(--mute); background: none; border: 0; padding: 11px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.wl-skip:hover { color: var(--fg); }
+.wl-done .wl-check-anim { width: 44px; height: 44px; }
+.wl-check-anim circle { fill: none; stroke: #2cd47a; stroke-width: 2; stroke-dasharray: 126; stroke-dashoffset: 126; animation: how-draw .7s ease forwards; }
+.wl-check-anim path { fill: none; stroke: #2cd47a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: how-draw .45s .55s ease forwards; }
+.wl-share { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.wl-share .chip { font-size: 13.5px; }
+.wl-note { font-size: 13.5px; color: var(--mute); margin: 0; }
+.wl-note a { color: var(--fg); }
+
+/* ---------- FAQ ---------- */
+.faq { margin-top: 28px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 18px 2px; font-size: 16px; color: var(--fg); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--mute); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .a { padding: 0 2px 20px; color: var(--mute); max-width: 76ch; }
+.faq .a p { margin: 0 0 10px; }
+.faq .a a { color: var(--fg); }
+
+/* ---------- Download panel ---------- */
+.dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.dl-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--panel); display: grid; gap: 8px; align-content: start; min-width: 0; }
+.dl-card.mine { border-color: var(--line-strong); box-shadow: 0 0 0 1px var(--line-strong) inset; }
+.dl-card h3 { margin: 0; font-size: 16px; font-weight: 500; }
+.dl-card .meta { font-size: 12.5px; color: var(--mute); }
+.dl-card a.btn { justify-content: center; font-size: 14px; padding: 10px 16px; }
+.dl-card ol { margin: 4px 0 0; padding-left: 18px; color: var(--mute); font-size: 13px; }
+.dl-card ol li { margin: 2px 0; }
+.dl-ver { margin: 16px 0 0; font-size: 13px; color: var(--mute); }
+.dl-ver a { color: var(--fg); }
+@media (max-width: 1000px) { .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dl-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Mobile menu ---------- */
+.menu-btn { display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; place-items: center; }
+.menu-btn svg { width: 18px; height: 18px; }
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  header.top nav.links { display: none; }
+  header.top.open nav.links { display: flex; position: absolute; top: 56px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px 16px; background: rgb(var(--bgc) / .97); border-bottom: 1px solid var(--line); }
+  header.top.open nav.links a { padding: 12px 4px; font-size: 16px; border-bottom: 1px solid var(--line); }
+  header.top .theme-toggle { margin-left: 8px; }
+}
+header.top.scrolled:not(.over-hero) { background: rgb(var(--bgc) / 0.88); box-shadow: 0 1px 0 var(--line); }
+
+/* ---------- Secondary pages (business, pricing, changelog) ---------- */
+.page-hero { padding-block: 96px 56px; }
+.page-hero h1 { margin: 10px 0 0; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(38px, 5.4vw, 76px); line-height: .98; letter-spacing: -.04em; max-width: 16ch; }
+.page-hero .lede { margin-top: 20px; font-size: 17px; }
+.page-hero .cta { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.todo-owner { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 14px 16px; color: var(--mute); font-size: 14px; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .how.go .how-fig .e, .how.go .how-fig .pulse, .wl-check-anim circle, .wl-check-anim path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Hero: one primary action, the beta as a quiet secondary link. */
+.hero .cta .hero-alt { color: var(--mute); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; padding: 8px 4px; }
+.hero .cta .hero-alt:hover { color: var(--fg); text-decoration-color: currentColor; }
+.hero .btn small { margin-left: -2px; }
+
+/* ---------- Footer ---------- */
+footer .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 32px; padding-block: 48px 56px; }
+.foot-brand { display: grid; gap: 8px; align-content: start; color: var(--mute); font-size: 13.5px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.foot-cols div { display: grid; gap: 8px; align-content: start; }
+.foot-cols b { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 400; margin-bottom: 4px; }
+.foot-cols a { color: var(--mute); text-decoration: none; font-size: 14px; }
+.foot-cols a:hover { color: var(--fg); }
+@media (max-width: 800px) { footer .foot { grid-template-columns: 1fr; } .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Changelog ---------- */
+.cl { display: grid; gap: 0; margin-top: 16px; }
+.cl-item { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.cl-meta { display: grid; gap: 4px; align-content: start; font-size: 13.5px; color: var(--mute); }
+.cl-meta b { color: var(--fg); font-weight: 500; font-size: 16px; }
+.cl-meta a { color: var(--mute); }
+.cl-body { color: var(--mute); font-size: 14.5px; min-width: 0; overflow-wrap: anywhere; }
+.cl-body h4 { color: var(--fg); font-weight: 500; margin: 14px 0 6px; font-size: 15px; }
+.cl-body h4:first-child { margin-top: 0; }
+.cl-body ul { margin: 0 0 10px; padding-left: 18px; }
+.cl-body p { margin: 0 0 10px; }
+.cl-body a { color: var(--fg); }
+@media (max-width: 700px) { .cl-item { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 860px) { main .dl-grid[style] { grid-template-columns: 1fr !important; } }
+
+/* Keyboard focus is always visible, including on the comparison slider and the film. */
+input[type="range"]:focus-visible, video:focus-visible { outline: 1.5px solid rgb(var(--fgc) / 0.7); outline-offset: 3px; }
