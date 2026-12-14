@@ -38,7 +38,7 @@
     --raised: #111111;
     --fg: rgb(var(--fgc));
     --mute: #8a8a93;
-    --soft: #5c5c66;
+    --soft: #82828c;
     --line: rgb(var(--fgc) / 0.09);
     --line-strong: rgb(var(--fgc) / 0.18);
     --spark: #b02bff;
@@ -246,12 +246,12 @@
   .sd-svg circle { fill: #ff1f2e; opacity: 0; transition: opacity .3s; }
   .sd.clash .sd-svg circle { opacity: 1; }
   @keyframes sd-march { to { stroke-dashoffset: -20; } }
-  .sd-pill { position: absolute; z-index: 3; transform: translate(-50%, -50%) scale(.6); opacity: 0; background: #ff1f2e; color: #fff; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; white-space: nowrap; transition: opacity .3s .25s, transform .4s .25s cubic-bezier(.3,1.6,.5,1); }
+  .sd-pill { position: absolute; z-index: 3; transform: translate(-50%, -50%) scale(.6); opacity: 0; background: #d90f1d; color: #fff; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; white-space: nowrap; transition: opacity .3s .25s, transform .4s .25s cubic-bezier(.3,1.6,.5,1); }
   .sd.clash .sd-pill { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .sd-read { margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; opacity: 0; transform: translateY(12px); transition: opacity .6s .9s, transform .6s .9s; }
   .sd.clash .sd-read { opacity: 1; transform: none; }
   .sd-read .brand-mark { margin-top: 2px; }
-  .sd-read h4 { margin: 0 0 10px; font-size: 15px; font-weight: 500; }
+  .sd-read h3 { margin: 0 0 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 1.4; }
   .sd-read dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 8px 18px; font-size: 14px; line-height: 1.55; }
   .sd-read dt { color: var(--soft); font-size: 12px; font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
   .sd-read dd { margin: 0; color: var(--mute); }
@@ -416,7 +416,7 @@
   html.light {
     color-scheme: light;
     --fgc: 17 17 20; --bgc: 255 255 255;
-    --panel: #f7f7f8; --raised: #ededf0; --mute: #62626b; --soft: #8c8c95;
+    --panel: #f7f7f8; --raised: #ededf0; --mute: #62626b; --soft: #6b6b74;
   }
   .theme-toggle { margin-left: 4px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
   .theme-toggle:hover { color: var(--fg); border-color: var(--line-strong); }
@@ -429,6 +429,7 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Orbital">
@@ -451,6 +452,7 @@
   </div>
 </header>
 
+<main id="main">
 <div class="hero-pin" id="hero-pin">
 <div class="hero" id="top">
   <div id="core" role="img" aria-label="The Core: tens of thousands of particles forming a map of knowledge, coloured by topic"></div>
@@ -690,7 +692,7 @@
       </div>
       <div class="sd-read" aria-live="polite">
         <svg class="brand-mark" width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><circle cx="47.2" cy="52.6" r="1.6" fill="#4b6ef0"/><circle cx="50.6" cy="43.4" r="1.7" fill="#f0594b"/><circle cx="55.2" cy="56.8" r="1.7" fill="#4bf089"/><circle cx="40.0" cy="48.2" r="1.8" fill="#b94bf0"/><circle cx="59.7" cy="43.8" r="1.8" fill="#f0e94b"/><circle cx="46.7" cy="62.3" r="1.8" fill="#4bc7f0"/><circle cx="43.6" cy="37.7" r="1.9" fill="#f04b97"/><circle cx="63.9" cy="55.1" r="1.9" fill="#67f04b"/><circle cx="35.4" cy="56.0" r="2.0" fill="#604bf0"/><circle cx="57.1" cy="34.9" r="2.0" fill="#f0904b"/><circle cx="55.3" cy="66.8" r="2.0" fill="#4bf0c0"/><circle cx="34.1" cy="40.8" r="2.1" fill="#f04bf0"/><circle cx="68.7" cy="45.9" r="2.1" fill="#c0f04b"/><circle cx="38.5" cy="66.3" r="2.2" fill="#4b90f0"/><circle cx="47.3" cy="29.5" r="2.2" fill="#f04b60"/><circle cx="66.3" cy="63.8" r="2.2" fill="#4bf067"/><circle cx="28.0" cy="50.9" r="2.3" fill="#974bf0"/><circle cx="66.1" cy="34.0" r="2.3" fill="#f0c74b"/><circle cx="48.9" cy="73.3" r="2.4" fill="#4be9f0"/><circle cx="34.7" cy="31.6" r="2.4" fill="#f04bb9"/><circle cx="74.3" cy="53.3" r="2.4" fill="#89f04b"/><circle cx="29.4" cy="64.4" r="2.5" fill="#4b58f0"/><circle cx="55.6" cy="24.9" r="2.5" fill="#f06e4b"/><circle cx="63.1" cy="72.8" r="2.6" fill="#4bf09e"/><circle cx="24.4" cy="41.8" r="2.6" fill="#ce4bf0"/><circle cx="74.9" cy="38.5" r="2.6" fill="#e2f04b"/><circle cx="39.2" cy="75.7" r="2.7" fill="#4bb2f0"/><circle cx="40.4" cy="23.2" r="2.7" fill="#f04b82"/><circle cx="75.6" cy="63.5" r="2.8" fill="#51f04b"/><circle cx="21.5" cy="57.5" r="2.8" fill="#754bf0"/><circle cx="66.2" cy="24.8" r="2.8" fill="#f0a54b"/><circle cx="55.2" cy="80.0" r="2.9" fill="#4bf0d5"/><circle cx="25.6" cy="31.1" r="2.9" fill="#f04bdb"/><circle cx="81.3" cy="47.4" r="3.0" fill="#abf04b"/><circle cx="28.4" cy="73.4" r="3.0" fill="#4b7bf0"/><circle cx="50.2" cy="17.7" r="3.0" fill="#f04c4b"/><circle cx="72.0" cy="74.3" r="3.1" fill="#4bf07c"/><circle cx="16.9" cy="46.9" r="3.1" fill="#ac4bf0"/><circle cx="76.8" cy="29.7" r="3.2" fill="#f0dc4b"/><circle cx="43.9" cy="83.5" r="3.2" fill="#4bd4f0"/><circle cx="31.6" cy="20.8" r="3.2" fill="#f04ba4"/><circle cx="83.7" cy="59.2" r="3.3" fill="#74f04b"/><circle cx="18.6" cy="66.1" r="3.3" fill="#534bf0"/><circle cx="62.4" cy="16.5" r="3.4" fill="#f0834b"/><circle cx="63.6" cy="83.5" r="3.4" fill="#4bf0b3"/><circle cx="16.9" cy="34.3" r="3.4" fill="#e34bf0"/><circle cx="85.3" cy="39.1" r="3.5" fill="#cdf04b"/><circle cx="31.1" cy="82.2" r="3.5" fill="#4b9df0"/><circle cx="42.1" cy="13.1" r="3.6" fill="#f04b6d"/><circle cx="81.1" cy="72.1" r="3.6" fill="#4bf05a"/><circle cx="11.8" cy="54.8" r="3.6" fill="#8a4bf0"/><circle cx="75.2" cy="20.4" r="3.7" fill="#f0ba4b"/><circle cx="51.4" cy="89.3" r="3.7" fill="#4bf0ea"/><circle cx="22.2" cy="21.8" r="3.8" fill="#f04bc6"/><circle cx="90.0" cy="52.0" r="3.8" fill="#96f04b"/><circle cx="18.9" cy="75.7" r="3.8" fill="#4b65f0"/><circle cx="55.6" cy="9.6" r="3.9" fill="#f0614b"/><circle cx="73.3" cy="83.9" r="3.9" fill="#4bf091"/><circle cx="9.6" cy="40.7" r="4.0" fill="#c14bf0"/><circle cx="86.4" cy="29.4" r="4.0" fill="#eff04b"/></svg>
-        <div><h4 data-k="verdict"></h4><dl data-k="dl"></dl></div>
+        <div><h3 data-k="verdict"></h3><dl data-k="dl"></dl></div>
       </div>
     </div>
     <p class="gc-foot">A scripted example with a sample workspace, for illustration.</p>
@@ -1163,6 +1165,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">

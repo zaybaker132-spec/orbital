@@ -163,13 +163,13 @@
 .w-frames g.n circle, .w-frames line { transition: opacity .7s ease; }
 .w-js .w-frames .hid { opacity: 0; }
 .w-tagline { margin: clamp(56px, 9vh, 96px) 0 0; text-align: right; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(30px, 4.6vw, 70px); line-height: 0.95; letter-spacing: -0.045em; }
-.w-tagline span { display: block; color: rgb(var(--fgc) / 0.4); }
+.w-tagline span { display: block; color: rgb(var(--fgc) / 0.52); }
 
 /* 8. Final message */
 .w-final { padding-block: clamp(110px, 18vh, 210px); border-top: 1px solid var(--line); }
 .w-final .w-display { margin: 0; font-size: clamp(44px, 7.6vw, 120px); line-height: 0.92; }
 .w-final .w-display span { display: block; }
-.w-final .w-display span + span { color: rgb(var(--fgc) / 0.4); }
+.w-final .w-display span + span { color: rgb(var(--fgc) / 0.52); }
 .w-final .w-grid { margin-top: clamp(40px, 7vh, 72px); align-items: end; }
 .w-final .w-body { grid-column: 1 / span 6; }
 .w-final .w-cta { grid-column: 8 / span 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }

@@ -4,11 +4,11 @@
   color-scheme: dark;
   --fgc: 255 255 255; --bgc: 0 0 0;
   --bg: rgb(var(--bgc)); --panel: #080808; --raised: #111111; --fg: rgb(var(--fgc));
-  --mute: #8a8a93; --soft: #5c5c66; --line: rgb(var(--fgc) / 0.09); --line-strong: rgb(var(--fgc) / 0.18);
+  --mute: #8a8a93; --soft: #82828c; --line: rgb(var(--fgc) / 0.09); --line-strong: rgb(var(--fgc) / 0.18);
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-html.light { color-scheme: light; --fgc: 17 17 20; --bgc: 255 255 255; --panel: #f7f7f8; --raised: #ededf0; --mute: #62626b; --soft: #8c8c95; }
+html.light { color-scheme: light; --fgc: 17 17 20; --bgc: 255 255 255; --panel: #f7f7f8; --raised: #ededf0; --mute: #62626b; --soft: #6b6b74; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
