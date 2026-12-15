@@ -103,6 +103,22 @@ test("workspaces: create, invite by link, email-bound acceptance, roles", async 
   assert.equal((await owner.req("PATCH", `/api/workspace/members/${ownerId}`, { role: "admin" })).status, 400, "the last owner can't be demoted");
 });
 
+test("workspace chooser: each workspace you belong to, with its size and last activity; nobody else's", async () => {
+  await owner.req("POST", "/api/projects", { name: "Chooser check" });
+  const list = (await member.req("GET", "/api/workspaces")).data;
+  assert.deepEqual(list.map((w: any) => w.kind), ["personal", "business"]);
+  const acme = list.find((w: any) => w.id === bizId);
+  assert.equal(acme.name, "Acme Salons");
+  assert.equal(acme.role, "member");
+  assert.equal(acme.members, 3);
+  assert.ok(acme.projects >= 1, "counts the team's projects");
+  assert.equal(typeof acme.items, "number");
+  assert.ok(acme.last_active, "knows when the team last worked in it");
+  const mine = list.find((w: any) => w.kind === "personal");
+  assert.equal(mine.members, 1);
+  assert.ok(!(await outsider.req("GET", "/api/workspaces")).data.some((w: any) => w.id === bizId), "outsiders don't see the team");
+});
+
 test("shared knowledge, private conversations, viewer is read-only, personal space stays separate", async () => {
   const d = await member.req("POST", "/api/documents", { title: "Pricing policy", body: "Standard plan is 49 per month per location." });
   assert.equal(d.status, 201);

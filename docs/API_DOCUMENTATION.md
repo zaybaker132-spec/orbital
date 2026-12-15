@@ -169,8 +169,8 @@ Prefix: `/api`
 
 | Method | Path | Role | Notes |
 |---|---|---|---|
-| GET | /workspaces |  |  |
-| POST | /workspaces |  |  |
+| GET | /workspaces |  | Every workspace you belong to, for the workspace chooser: `id, name, kind, role, created_at, members, items, projects, last_active` (last change to its knowledge or projects; `null` if empty). |
+| POST | /workspaces |  | Create a team (business) workspace; you become its owner. |
 | GET | /workspace |  |  |
 | PATCH | /workspace | admin |  |
 | DELETE | /workspace | owner | `{confirm: <workspace name>}`. Owners; team workspaces only. |

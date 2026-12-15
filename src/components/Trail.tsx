@@ -30,7 +30,7 @@ export function pathToItem(pathname: string): { kind: Exclude<TrailKind, "page">
 export function itemPath(i: { kind: TrailKind; ref: string }) {
   return { document: `/knowledge/${i.ref}`, paper: `/papers/${i.ref}`, conversation: `/c/${i.ref}`, project: `/projects/${i.ref}`, research: `/research/${i.ref}`, page: i.ref }[i.kind];
 }
-const PAGE_NAMES: Record<string, string> = { "/settings": "Settings", "/search": "Search", "/team": "Team", "/maintenance": "Knowledge health", "/hypotheses": "Hypotheses" };
+const PAGE_NAMES: Record<string, string> = { "/settings": "Settings", "/search": "Search", "/team": "Team", "/workspaces": "Workspaces", "/maintenance": "Knowledge health", "/hypotheses": "Hypotheses" };
 /** A page's name for its favorite: the sidebar's label, or the page's own name. */
 export function pageTitle(pathname: string, search: string) {
   const nav = NAV.find((n) => n.to === pathname);

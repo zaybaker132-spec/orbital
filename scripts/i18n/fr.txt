@@ -2309,3 +2309,22 @@
 5329|{n} points mis de côté
 5330|{n} lien suggéré en attente dans Connexions
 5331|{n} liens suggérés en attente dans Connexions
+5332|Actif {when}
+5333|Administrateur
+5334|Choisissez où travailler. Chaque espace garde ses propres connaissances, projets et recherches : le travail d'une équipe reste au même endroit.
+5335|{name} a été créé. Invitez maintenant votre équipe.
+5336|Pour travailler ensemble au sein d'une entreprise ou d'une équipe
+5337|Fonctionnement des espaces
+5338|Rejoindre une équipe
+5339|Membre
+5340|Nouvel espace d'équipe
+5341|Rien ici pour l'instant
+5342|Collez le lien d'invitation qu'un coéquipier vous a envoyé. Une invitation est liée à l'adresse e-mail à laquelle elle a été envoyée.
+5343|Privé · vous seul
+5344|Connaissances, projets et recherches partagés pour une entreprise ou une équipe. Les conversations restent privées pour chacun.
+5345|Équipe · {n} membre
+5346|Équipe · {n} membres
+5347|Cela ne ressemble pas à un lien d'invitation.
+5348|Lecteur
+5349|Vous avez rejoint {name} en tant que {role}
+5350|Votre espace privé n'est jamais partagé. Dans un espace d'équipe, chacun voit les connaissances, projets et recherches partagés ; les conversations de chacun restent privées. Les propriétaires et administrateurs gèrent les membres et les rôles dans Équipe.

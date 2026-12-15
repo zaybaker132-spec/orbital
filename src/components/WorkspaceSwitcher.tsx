@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Building2, Check, ChevronsUpDown, Plus, User, Users } from "lucide-react";
+import { Building2, Check, ChevronsUpDown, LayoutGrid, Plus, User, Users } from "lucide-react";
 import { useApp } from "@/state/app";
 import { api } from "@/lib/api";
 import { toastError } from "@/state/ui";
@@ -67,6 +67,9 @@ export function WorkspaceSwitcher({ collapsed }: { collapsed: boolean }) {
               </button>
             ))}
             <div className="my-1 h-px bg-line" />
+            <button role="menuitem" onClick={() => { setOpen(false); navigate("/workspaces"); }} className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[0.85rem] text-mute-bright hover:bg-white/[0.06] hover:text-white">
+              <LayoutGrid size={14} /> {tx("All workspaces")}
+            </button>
             {workspace?.kind === "business" && (
               <button role="menuitem" onClick={() => { setOpen(false); navigate("/team"); }} className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[0.85rem] text-mute-bright hover:bg-white/[0.06] hover:text-white">
                 <Users size={14} /> {tx("Team & workspace settings")}

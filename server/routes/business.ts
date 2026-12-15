@@ -21,7 +21,13 @@ const business_only = (req: Request) => {
 // ── Workspaces ─────────────────────────────────────────────────────────────
 business.get("/workspaces", ah(async (req, res) => {
   res.json((await db().query(
-    `SELECT w.id, w.name, w.kind, m.role, (SELECT count(*)::int FROM workspace_members x WHERE x.workspace_id=w.id) AS members
+    // A summary of each workspace for the workspace chooser: size, and when anything in it last changed.
+    `SELECT w.id, w.name, w.kind, m.role, w.created_at,
+       (SELECT count(*)::int FROM workspace_members x WHERE x.workspace_id=w.id) AS members,
+       (SELECT count(*)::int FROM knowledge_nodes k WHERE k.workspace_id=w.id) AS items,
+       (SELECT count(*)::int FROM projects p WHERE p.workspace_id=w.id) AS projects,
+       GREATEST((SELECT max(k.updated_at) FROM knowledge_nodes k WHERE k.workspace_id=w.id),
+                (SELECT max(p.updated_at) FROM projects p WHERE p.workspace_id=w.id)) AS last_active
      FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id WHERE m.user_id=$1 ORDER BY (w.kind='personal') DESC, w.name`, [actor(req)])).rows);
 }));
 

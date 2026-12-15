@@ -2309,3 +2309,22 @@
 5329|{n} Punkte zurückgestellt
 5330|{n} vorgeschlagene Verknüpfung wartet in Verbindungen
 5331|{n} vorgeschlagene Verknüpfungen warten in Verbindungen
+5332|Aktiv {when}
+5333|Admin
+5334|Wähle, wo du arbeitest. Jeder Arbeitsbereich hat sein eigenes Wissen, eigene Projekte und Recherchen, so bleibt die Arbeit eines Teams an einem Ort.
+5335|{name} wurde erstellt. Lade jetzt dein Team ein.
+5336|Für die Zusammenarbeit in einer Firma oder einem Team
+5337|So funktionieren Arbeitsbereiche
+5338|Einem Team beitreten
+5339|Mitglied
+5340|Neuer Team-Arbeitsbereich
+5341|Noch nichts hier
+5342|Füge den Einladungslink ein, den dir jemand aus dem Team geschickt hat. Einladungen gelten nur für die E-Mail-Adresse, an die sie gingen.
+5343|Privat · nur du
+5344|Gemeinsames Wissen, Projekte und Recherchen für eine Firma oder ein Team. Unterhaltungen bleiben für jede Person privat.
+5345|Team · {n} Mitglied
+5346|Team · {n} Mitglieder
+5347|Das sieht nicht nach einem Einladungslink aus.
+5348|Betrachter
+5349|Du bist {name} als {role} beigetreten
+5350|Dein privater Arbeitsbereich wird nie geteilt. In einem Team-Arbeitsbereich sehen alle das gemeinsame Wissen, die Projekte und Recherchen; die Unterhaltungen jeder Person bleiben privat. Inhaber und Admins verwalten Mitglieder und Rollen unter Team.

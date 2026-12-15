@@ -25,6 +25,7 @@ const ConnectionsPage = lazy(() => import("./pages/Connections").then((m) => ({ 
 const ProjectsPage = lazy(() => import("./pages/Projects").then((m) => ({ default: m.ProjectsPage })));
 const OpportunitiesPage = lazy(() => import("./pages/Opportunities").then((m) => ({ default: m.OpportunitiesPage })));
 const OperationsPage = lazy(() => import("./pages/Operations").then((m) => ({ default: m.OperationsPage })));
+const WorkspacesPage = lazy(() => import("./pages/Workspaces").then((m) => ({ default: m.WorkspacesPage })));
 const TeamPage = lazy(() => import("./pages/Team").then((m) => ({ default: m.TeamPage })));
 const WaitlistPage = lazy(() => import("./pages/Waitlist").then((m) => ({ default: m.WaitlistPage })));
 const MeetingsPage = lazy(() => import("./pages/Meetings").then((m) => ({ default: m.MeetingsPage })));
@@ -47,9 +48,12 @@ const INVITE_KEY = "orbital.invite";
 const NEXT_KEY = "orbital.next";
 const inviteMatch = location.pathname.match(/^\/invite\/([A-Za-z0-9_-]{10,200})$/);
 if (inviteMatch) { try { sessionStorage.setItem(INVITE_KEY, inviteMatch[1]); } catch { /* ignore */ } history.replaceState(null, "", "/"); }
+/** Arrived with somewhere to go (an invite or a link from before sign-in): don't interrupt with the workspace chooser. */
+let arrivedWithLink = !!inviteMatch;
+try { arrivedWithLink ||= !!sessionStorage.getItem(INVITE_KEY) || !!sessionStorage.getItem(NEXT_KEY); } catch { /* ignore */ }
 
 function AppRoutes() {
-  const { loaded, user, load, workspace, refreshWorkspaces, switchWorkspace, desktop } = useApp();
+  const { loaded, user, load, workspace, refreshWorkspaces, switchWorkspace, desktop, chooseWorkspace, doneChoosing } = useApp();
   const loc = useLocation();
   const navigate = useNavigate();
   useEffect(() => { load().catch(() => useApp.setState({ loaded: true })); }, [load]);
@@ -72,6 +76,13 @@ function AppRoutes() {
       .then(async (w) => { await refreshWorkspaces(); switchWorkspace(w.id); toast(`You joined ${w.name} as ${w.role}`); navigate("/"); })
       .catch(toastError);
   }, [user, refreshWorkspaces, switchWorkspace, navigate]);
+
+  // Someone in more than one workspace (personal plus a team) picks where to work on a new device.
+  useEffect(() => {
+    if (!user || !chooseWorkspace) return;
+    doneChoosing();
+    if (!arrivedWithLink && loc.pathname === "/") navigate("/workspaces", { replace: true });
+  }, [user, chooseWorkspace, doneChoosing, loc.pathname, navigate]);
 
   // The waitlist is public: no account, no app shell.
   if (loc.pathname === "/waitlist") return <Suspense fallback={<div className="h-full bg-black" />}><WaitlistPage /></Suspense>;
@@ -119,6 +130,7 @@ function AppRoutes() {
               <Route path="/opportunities" element={<OpportunitiesPage />} />
               <Route path="/operations" element={<OperationsPage />} />
               <Route path="/team" element={<TeamPage />} />
+              <Route path="/workspaces" element={<WorkspacesPage />} />
               <Route path="/meetings" element={<MeetingsPage />} />
               <Route path="/m/:code" element={<MeetingRoomPage />} />
               <Route path="/reminders" element={<RemindersPage />} />

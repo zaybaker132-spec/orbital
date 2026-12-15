@@ -2309,3 +2309,22 @@
 5329|{n} puntos apartados
 5330|{n} vínculo sugerido esperando en Conexiones
 5331|{n} vínculos sugeridos esperando en Conexiones
+5332|Activo {when}
+5333|Administrador
+5334|Elige dónde trabajar. Cada espacio guarda su propio conocimiento, proyectos e investigación, así el trabajo de un equipo queda en un solo lugar.
+5335|Se creó {name}. Ahora invita a tu equipo.
+5336|Para trabajar en conjunto con una empresa o equipo
+5337|Cómo funcionan los espacios
+5338|Unirse a un equipo
+5339|Miembro
+5340|Nuevo espacio de equipo
+5341|Todavía no hay nada
+5342|Pega el enlace de invitación que te envió un compañero. Las invitaciones están ligadas al correo al que se enviaron.
+5343|Privado · solo tú
+5344|Conocimiento, proyectos e investigación compartidos para una empresa o equipo. Las conversaciones siguen siendo privadas para cada persona.
+5345|Equipo · {n} miembro
+5346|Equipo · {n} miembros
+5347|Eso no parece un enlace de invitación.
+5348|Lector
+5349|Te uniste a {name} como {role}
+5350|Tu espacio privado nunca se comparte. En un espacio de equipo, todos ven el conocimiento, los proyectos y la investigación compartidos; las conversaciones de cada persona siguen siendo privadas. Los propietarios y administradores gestionan miembros y roles en Equipo.

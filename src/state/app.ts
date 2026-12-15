@@ -27,6 +27,9 @@ interface AppStore {
   ai: AiStatus | null;
   prefs: Preferences;
   workspaces: Workspace[];
+  /** True after sign-in when the account has several workspaces and this device hasn't chosen one yet. */
+  chooseWorkspace: boolean;
+  doneChoosing(): void;
   workspace: Workspace | null;
   desktop: boolean;
   /** Desktop app with no accounts yet. */
@@ -65,6 +68,8 @@ export const useApp = create<AppStore>((set, get) => ({
   ai: null,
   prefs: {},
   workspaces: [],
+  chooseWorkspace: false,
+  doneChoosing() { set({ chooseWorkspace: false }); },
   workspace: null,
   desktop: false,
   firstRun: false,
@@ -81,12 +86,14 @@ export const useApp = create<AppStore>((set, get) => ({
   async load() {
     const me = await api.get("/auth/me");
     const workspaces: Workspace[] = me.workspaces ?? [];
-    const current = workspaces.find((w) => w.id === getWorkspaceId()) ?? workspaces[0] ?? null;
+    const remembered = workspaces.find((w) => w.id === getWorkspaceId());
+    const current = remembered ?? workspaces[0] ?? null;
+    const chooseWorkspace = workspaces.length > 1 && !remembered;
     setWorkspaceId(current?.id ?? null);
     // The account's language wins over this device's: switch and reload once if they differ (e.g. a new device).
     const lang = me.preferences?.language;
     if (lang && lang !== languagePref()) { setLanguage(lang); location.reload(); return; }
-    set({ loaded: true, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null, oauth: me.oauth ?? [], hasPassword: me.hasPassword !== false });
+    set({ loaded: true, chooseWorkspace, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null, oauth: me.oauth ?? [], hasPassword: me.hasPassword !== false });
   },
   async setPrefs(p) {
     set({ prefs: { ...get().prefs, ...p } });
