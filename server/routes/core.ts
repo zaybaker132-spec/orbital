@@ -16,6 +16,7 @@ import { assertNotLockedOut, authEvent, linkBase } from "../lib/authEvents.js";
 import { emailConfigured, layout, sendEmail } from "../lib/email.js";
 import { assertSsoNotRequired, hasTwoFactor, sendVerification, startSession } from "../auth/identity.js";
 import { identityRouter } from "./identity.js";
+import { ssoRouter } from "../auth/sso.js";
 import { aiStatus, describeAiError } from "../ai/provider.js";
 import { subscribe } from "../lib/events.js";
 import { MODES, respond } from "../engines/chat.js";
@@ -32,6 +33,7 @@ const loginLimit = rateLimit({ windowMs: 15 * 60_000, max: 100, key: "ip", name:
 
 authRouter.use("/oauth", oauthRouter);
 authRouter.use(identityRouter);
+authRouter.use("/sso", ssoRouter);
 
 const Credentials = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z.email()), password: z.string().min(10, "Use at least 10 characters").max(200) });
 

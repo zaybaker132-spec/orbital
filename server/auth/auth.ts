@@ -72,6 +72,8 @@ export const requireCsrfHeader: RequestHandler = (req, _res, next) => {
   if (req.method === "POST" && req.path === "/public/waitlist/unsubscribe") return next();
   // Sign in with Apple answers with a cross-site form POST; the sign-in's own cookie and state are checked instead.
   if (req.method === "POST" && /^\/auth\/oauth\/(google|apple)\/callback$/.test(req.path)) return next();
+  // Company sign-in (SAML) answers the same way; its flow cookie and RelayState are checked instead.
+  if (req.method === "POST" && req.path === "/auth/sso/saml/acs") return next();
   if (req.get("x-orbital-request") !== "1") return next(new HttpError(403, "Missing request header", "csrf"));
   next();
 };

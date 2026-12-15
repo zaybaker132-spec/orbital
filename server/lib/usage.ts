@@ -54,18 +54,57 @@ export async function recordUsage(provider: string, model: string, u: Usage, ok 
 export class AiBudgetError extends Error {
   noRetry = true;
   status = 429;
-  constructor() { super("This workspace has used its AI allowance for this month. It resets on the 1st; a server admin can raise ORBITAL_AI_MONTHLY_TOKENS."); }
+  name = "AiBudgetError";
+  constructor(byAdmins = false) {
+    super(byAdmins
+      ? "This workspace has used the AI allowance its admins set for this month. It resets on the 1st; an admin can raise it in Team → Policies."
+      : "This workspace has used its AI allowance for this month. It resets on the 1st; a server admin can raise ORBITAL_AI_MONTHLY_TOKENS.");
+  }
 }
+
+export class AiDisabledError extends Error {
+  noRetry = true;
+  status = 403;
+  name = "AiDisabledError";
+  constructor() { super("AI is turned off for this workspace by its admins."); }
+}
+
+/** A workspace's AI rules (a department also follows its company's): on or off, a monthly cap, hiding personal data. */
+export interface AiPolicy { enabled: boolean; monthlyTokens: number | null; redactPii: boolean }
+const policyCache = new Map<string, { at: number; p: AiPolicy }>();
+export async function workspaceAiPolicy(workspaceId: string): Promise<AiPolicy> {
+  const hit = policyCache.get(workspaceId);
+  if (hit && Date.now() - hit.at < 15_000) return hit.p;
+  const r = (await db().query<{ own: any; parent: any }>(
+    "SELECT w.settings->'ai' AS own, p.settings->'ai' AS parent FROM workspaces w LEFT JOIN workspaces p ON p.id=w.parent_id WHERE w.id=$1", [workspaceId])).rows[0];
+  const caps = [r?.own?.monthlyTokens, r?.parent?.monthlyTokens].filter((n): n is number => typeof n === "number" && n > 0);
+  const p: AiPolicy = {
+    enabled: r?.own?.enabled !== false && r?.parent?.enabled !== false,
+    monthlyTokens: caps.length ? Math.min(...caps) : null,
+    redactPii: !!(r?.own?.redactPii || r?.parent?.redactPii),
+  };
+  policyCache.set(workspaceId, { at: Date.now(), p });
+  return p;
+}
+export const forgetAiPolicy = (workspaceId?: string) => { if (workspaceId) policyCache.delete(workspaceId); else policyCache.clear(); };
 
 const monthStart = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)); };
 
-/** Throws AiBudgetError when the current workspace is over its monthly token cap. */
-export async function checkBudget() {
-  const cap = config.aiLimits.monthlyTokensPerWorkspace;
+/**
+ * Before every AI call: throws AiDisabledError when the workspace's admins turned AI off, and AiBudgetError
+ * when it's over its monthly token cap (the server's, or a lower one its admins set). Returns the policy.
+ */
+export async function checkBudget(): Promise<AiPolicy | null> {
   const ws = currentContext()?.workspaceId;
-  if (!cap || !ws) return;
+  if (!ws) return null;
+  const p = await workspaceAiPolicy(ws);
+  if (!p.enabled) throw new AiDisabledError();
+  const server = config.aiLimits.monthlyTokensPerWorkspace || null;
+  const cap = [server, p.monthlyTokens].filter((n): n is number => !!n).reduce((a, b) => Math.min(a, b), Infinity);
+  if (cap === Infinity) return p;
   const r = await db().query<{ n: string }>("SELECT COALESCE(sum(input_tokens + output_tokens + cache_write_tokens), 0)::bigint AS n FROM ai_usage WHERE workspace_id=$1 AND created_at >= $2", [ws, monthStart()]);
-  if (Number(r.rows[0].n) >= cap) throw new AiBudgetError();
+  if (Number(r.rows[0].n) >= cap) throw new AiBudgetError(cap === p.monthlyTokens && cap !== server);
+  return p;
 }
 
 /** This month's usage for one workspace (or all, for server admins), by feature and model. */

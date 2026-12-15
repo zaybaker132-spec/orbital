@@ -14,6 +14,8 @@ import { aiStatus } from "./ai/provider.js";
 import { authRouter, api } from "./routes/core.js";
 import { workspace } from "./routes/workspace.js";
 import { business } from "./routes/business.js";
+import { enterprise } from "./routes/enterprise.js";
+import { scim } from "./routes/scim.js";
 import { v1 } from "./routes/v1.js";
 import { waitlistAdmin, waitlistPublic } from "./routes/waitlist.js";
 import { meetings } from "./routes/meetings.js";
@@ -31,6 +33,8 @@ import { languageFromRequest } from "./lib/language.js";
 import { docs } from "./routes/docs.js";
 import { ops } from "./routes/ops.js";
 import { startHousekeeping } from "./lib/housekeeping.js";
+import { recordError } from "./lib/errors.js";
+import { emailConfigured } from "./lib/email.js";
 import { weather } from "./routes/weather.js";
 import { trail } from "./routes/trail.js";
 import { media } from "./routes/media.js";
@@ -87,6 +91,8 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use(express.json({ limit: "4mb" }));
   app.use(cookieParser());
   // Token-authenticated public API: no cookies, so no CSRF exposure; mounted before the session middleware.
+  // SCIM provisioning (bearer token from the identity provider; no session or CSRF header).
+  app.use("/scim/v2", scim);
   app.use("/api/v1", v1, (_req: express.Request, _res: express.Response, next: express.NextFunction) => next(new HttpError(404, "Not found", "not_found")));
   // The website (orbitalai.us) signs people up for the beta from its own page (email, then optional answers). Only those routes are open to it,
   // without cookies; other sites get no CORS headers, so browsers keep blocking them.
@@ -106,6 +112,25 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", languageFromRequest, loadUser, requireCsrfHeader);
   // Liveness (the process answers) and readiness (the database answers): for load balancers and uptime checks.
   app.get("/api/health", (_req, res) => res.json({ ok: true, db: database.kind, ai: aiStatus() }));
+  // Public status page data: is each part working right now. No account needed; nothing private in it.
+  app.get("/api/public/status", ah(async (_req, res) => {
+    const t0 = Date.now();
+    let dbOk = true, errors = 0;
+    try {
+      await database.query("SELECT 1");
+      errors = Number((await database.query<{ n: number }>("SELECT count(*)::int AS n FROM error_log WHERE created_at > now() - interval '1 hour'")).rows[0].n);
+    } catch { dbOk = false; }
+    const ai = aiStatus();
+    const components = [
+      { id: "app", name: "App and API", status: errors > 25 ? "degraded" : "operational" },
+      { id: "database", name: "Database", status: dbOk ? "operational" : "outage", ms: Date.now() - t0 },
+      { id: "ai", name: "AI features", status: ai.provider !== "none" && !ai.problem ? "operational" : "not_configured" },
+      { id: "email", name: "Email delivery", status: emailConfigured() ? "operational" : "not_configured" },
+    ];
+    const overall = !dbOk ? "outage" : components.some((c) => c.status === "degraded") ? "degraded" : "operational";
+    res.setHeader("cache-control", "no-store");
+    res.json({ status: overall, checkedAt: new Date().toISOString(), version: config.version, components, serverErrorsLastHour: errors });
+  }));
   app.get("/api/health/ready", ah(async (_req, res) => {
     const t0 = Date.now();
     try {
@@ -120,6 +145,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", api);
   app.use("/api", workspace);
   app.use("/api", business);
+  app.use("/api", enterprise);
   app.use("/api", waitlistAdmin);
   app.use("/api", meetings);
   app.use("/api", productivity);
@@ -154,8 +180,10 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
     if (err?.type === "entity.too.large" || err?.code === "LIMIT_FILE_SIZE") return res.status(413).json({ error: "That upload is too large.", code: "too_large" });
     if (err?.type === "entity.parse.failed") return res.status(400).json({ error: "The request body isn't valid JSON.", code: "invalid_json" });
     if (err?.code === "LIMIT_UNEXPECTED_FILE" || err?.code === "LIMIT_FILE_COUNT") return res.status(400).json({ error: "Send one file in the \"file\" field.", code: "invalid_upload" });
+    if (err?.name === "AiBudgetError" || err?.name === "AiDisabledError") return res.status(err.status).json({ error: err.message, code: err.name === "AiDisabledError" ? "ai_disabled" : "ai_budget" });
     // Details go to the log (with the request id); the response never carries internals.
     log.error("unhandled error", { err });
+    void recordError(_req, 500, "server_error", err);
     res.status(500).json({ error: "Something went wrong on the server.", code: "server_error", requestId: res.getHeader("x-request-id") });
   });
 

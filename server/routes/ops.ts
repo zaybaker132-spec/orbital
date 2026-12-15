@@ -59,6 +59,14 @@ ops.get("/admin/status", ah(async (req, res) => {
   });
 }));
 
+/** Recent server errors (30 days are kept): request shape and message only, never bodies. */
+ops.get("/admin/errors", ah(async (req, res) => {
+  requireServerAdmin(req.user?.email);
+  const rows = (await db().query("SELECT id, created_at, request_id, method, path, status, code, message FROM error_log ORDER BY created_at DESC LIMIT 200")).rows;
+  const byPath = (await db().query("SELECT method, path, count(*)::int AS n, max(created_at) AS last FROM error_log WHERE created_at > now() - interval '7 days' GROUP BY method, path ORDER BY n DESC LIMIT 20")).rows;
+  res.json({ errors: rows, top7Days: byPath });
+}));
+
 /** Failed background jobs (newest first), without their payloads (which can hold user content). */
 ops.get("/admin/jobs/failed", ah(async (req, res) => {
   requireServerAdmin(req.user?.email);

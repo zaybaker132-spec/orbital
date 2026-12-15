@@ -45,7 +45,7 @@ export async function membership(userId: string, workspaceId: string) {
 }
 
 /** Under legal hold, managing people and access is still allowed; deleting content isn't. */
-const HOLD_OK = /^\/(workspace\/(members|invites|tokens|domains|scim-tokens)\/[^/]+|recent\/[^/]+|bookmarks\/[^/]+|nudges\/[^/]+)$/;
+const HOLD_OK = /^\/(workspace\/(members|invites|tokens|domains|scim-tokens)\/[^/]+|workspace\/sso|recent\/[^/]+|bookmarks\/[^/]+|nudges\/[^/]+)$/;
 
 /** Paths a person may still use in a workspace that requires two-factor before they've turned it on. */
 const NO_2FA_OK = /^\/(workspaces|workspace|events)$/;
@@ -82,7 +82,8 @@ export const resolveWorkspace: RequestHandler = async (req, _res, next) => {
     if (!m) return next(new HttpError(404, "Workspace not found", "workspace_not_found"));
     req.workspace = m;
     annotateContext({ workspaceId: m.id });
-    if (m.policy.require2fa && !NO_2FA_OK.test(req.path) && !(await db().query("SELECT 1 FROM users WHERE id=$1 AND totp_enabled_at IS NOT NULL", [req.user.id])).rows.length) {
+    // With company sign-in required, the identity provider is responsible for the second factor.
+    if (m.policy.require2fa && !m.policy.enforceSso && !NO_2FA_OK.test(req.path) && !(await db().query("SELECT 1 FROM users WHERE id=$1 AND totp_enabled_at IS NOT NULL", [req.user.id])).rows.length) {
       return next(new HttpError(403, `${m.name} requires two-factor sign-in. Turn it on in Settings → Security to continue.`, "2fa_required"));
     }
     // Legal hold: nothing in the workspace can be deleted until the hold is lifted.
