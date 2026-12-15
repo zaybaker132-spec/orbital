@@ -23,12 +23,12 @@ const tokenAuth: RequestHandler = async (req, _res, next) => {
     const h = req.get("authorization") ?? "";
     const m = h.match(/^Bearer\s+(orb_[A-Za-z0-9_-]{20,})$/);
     if (!m) throw new HttpError(401, "Missing or malformed bearer token", "unauthenticated");
-    const t = (await db().query<{ id: string; workspace_id: string; scopes: string[]; name: string; kind: string }>(
-      `SELECT t.id, t.workspace_id, t.scopes, w.name, w.kind FROM api_tokens t JOIN workspaces w ON w.id=t.workspace_id
+    const t = (await db().query<{ id: string; workspace_id: string; scopes: string[]; name: string; kind: string; settings: any }>(
+      `SELECT t.id, t.workspace_id, t.scopes, w.name, w.kind, w.settings FROM api_tokens t JOIN workspaces w ON w.id=t.workspace_id
        WHERE t.token_hash=$1 AND t.revoked_at IS NULL`, [sha256(m[1])])).rows[0];
     if (!t) throw new HttpError(401, "Invalid or revoked token", "unauthenticated");
     req.apiToken = { id: t.id, scopes: t.scopes };
-    req.workspace = { id: t.workspace_id, name: t.name, kind: t.kind as any, role: "member" };
+    req.workspace = { id: t.workspace_id, name: t.name, kind: t.kind as any, role: "member", policy: { require2fa: false, legalHold: !!t.settings?.legalHold, enforceSso: false } };
     annotateContext({ workspaceId: t.workspace_id, feature: `v1:${req.method} ${req.path}` });
     db().query("UPDATE api_tokens SET last_used_at=now() WHERE id=$1", [t.id]).catch(() => {});
     next();

@@ -9,6 +9,7 @@ import { rateLimit } from "../lib/rateLimit.js";
 import { log } from "../lib/log.js";
 import { createPersonalWorkspace } from "./workspace.js";
 import { createSession, COOKIE, requireUser } from "./auth.js";
+import { assertSsoNotRequired, startSession } from "./identity.js";
 import { maySignUp } from "../routes/waitlist.js";
 
 /**
@@ -256,13 +257,16 @@ async function callback(req: Request, res: Response) {
 
     // Signing in.
     if (owner) {
+      const ownerEmail = (await db().query<{ email: string }>("SELECT email FROM users WHERE id=$1", [owner])).rows[0]?.email ?? claims.email;
+      try { await assertSsoNotRequired(ownerEmail, owner); } catch { return fail("sso_required"); }
       await db().query("UPDATE oauth_identities SET last_used_at=now(), email=$3 WHERE provider=$1 AND subject=$2", [p.id, claims.sub, claims.email]);
-      await createSession(res, owner, req.get("user-agent"));
-      await authEvent(`oauth_login_${p.id}`, { req, userId: owner, email: claims.email });
-      return res.redirect(303, back);
+      const { twoFactor } = await startSession(req, res, owner);
+      await authEvent(twoFactor ? `oauth_login_${p.id}_first_step` : `oauth_login_${p.id}`, { req, userId: owner, email: claims.email });
+      return res.redirect(303, twoFactor ? withParam("/login", "twofactor", "1") : back);
     }
     if ((await db().query("SELECT 1 FROM users WHERE email=$1", [claims.email])).rows.length) return fail("account_exists");
     if (!(await maySignUp(claims.email))) return fail("signup_closed");
+    try { await assertSsoNotRequired(claims.email, null); } catch { return fail("sso_required"); }
     const userId = await db().tx(async (q) => {
       // "!oauth" can never match a password: this account signs in with Google/Apple until a password is set.
       const r = await q.query<{ id: string }>("INSERT INTO users(email, password_hash, display_name) VALUES ($1,'!oauth',$2) RETURNING id", [claims.email, claims.name]);
@@ -270,6 +274,8 @@ async function callback(req: Request, res: Response) {
       await q.query("INSERT INTO user_preferences(user_id) VALUES ($1)", [id]);
       await createPersonalWorkspace(q, id);
       await q.query("INSERT INTO oauth_identities(provider, subject, user_id, email, last_used_at) VALUES ($1,$2,$3,$4,now())", [p.id, claims.sub, id, claims.email]);
+      // The provider confirmed this address.
+      await q.query("UPDATE users SET email_verified_at=now() WHERE id=$1", [id]);
       return id;
     });
     await createSession(res, userId, req.get("user-agent"));

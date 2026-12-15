@@ -14,6 +14,8 @@ import { enabledProviders, hasPassword, oauthRouter, recentlyReauthenticated } f
 import { randomToken, sha256 } from "../lib/crypto.js";
 import { assertNotLockedOut, authEvent, linkBase } from "../lib/authEvents.js";
 import { emailConfigured, layout, sendEmail } from "../lib/email.js";
+import { assertSsoNotRequired, hasTwoFactor, sendVerification, startSession } from "../auth/identity.js";
+import { identityRouter } from "./identity.js";
 import { aiStatus, describeAiError } from "../ai/provider.js";
 import { subscribe } from "../lib/events.js";
 import { MODES, respond } from "../engines/chat.js";
@@ -29,6 +31,7 @@ const authLimit = rateLimit({ windowMs: 15 * 60_000, max: 20, key: "ip", name: "
 const loginLimit = rateLimit({ windowMs: 15 * 60_000, max: 100, key: "ip", name: "login" });
 
 authRouter.use("/oauth", oauthRouter);
+authRouter.use(identityRouter);
 
 const Credentials = z.object({ email: z.string().trim().toLowerCase().max(200).pipe(z.email()), password: z.string().min(10, "Use at least 10 characters").max(200) });
 
@@ -37,6 +40,7 @@ authRouter.post("/signup", authLimit, ah(async (req, res) => {
   if (!(await maySignUp(body.email))) throw new HttpError(403, "Orbital is invite-only for now. Join the waitlist, and you can create your account with that email once you're let in.", "signup_disabled");
   const exists = await db().query("SELECT 1 FROM users WHERE email=$1", [body.email]);
   if (exists.rows.length) throw new HttpError(409, "An account with that email already exists", "exists");
+  await assertSsoNotRequired(body.email, null);
   const hash = await hashPassword(body.password);
   const userId = await db().tx(async (q) => {
     const r = await q.query<{ id: string }>("INSERT INTO users(email, password_hash, display_name) VALUES ($1,$2,$3) RETURNING id", [body.email, hash, body.displayName ?? ""]);
@@ -44,9 +48,14 @@ authRouter.post("/signup", authLimit, ah(async (req, res) => {
     await createPersonalWorkspace(q, r.rows[0].id);
     return r.rows[0].id;
   });
+  // The desktop app is one person on their own computer: there's no one to prove the address to.
+  if (config.desktop) await db().query("UPDATE users SET email_verified_at=now() WHERE id=$1", [userId]);
   await createSession(res, userId, req.get("user-agent"));
   await authEvent("signup", { req, userId, email: body.email });
-  res.status(201).json({ ok: true });
+  // Ask them to confirm their address. Whether the email went out is reported as it happened.
+  const base = linkBase(req);
+  const verification = config.desktop ? "not_needed" : base ? (await sendVerification(userId, body.email, base)).status : "skipped";
+  res.status(201).json({ ok: true, verification });
 }));
 
 authRouter.post("/login", loginLimit, ah(async (req, res) => {
@@ -59,9 +68,10 @@ authRouter.post("/login", loginLimit, ah(async (req, res) => {
     await authEvent("login_failed", { req, userId: u?.id ?? null, email: body.email });
     throw new HttpError(401, "Email or password is incorrect", "bad_credentials");
   }
-  await createSession(res, u.id, req.get("user-agent"));
-  await authEvent("login", { req, userId: u.id, email: body.email });
-  res.json({ ok: true });
+  await assertSsoNotRequired(body.email, u.id);
+  const { twoFactor } = await startSession(req, res, u.id);
+  await authEvent(twoFactor ? "login_password_ok" : "login", { req, userId: u.id, email: body.email });
+  res.json({ ok: true, twoFactor });
 }));
 
 authRouter.post("/logout", ah(async (req, res) => {
@@ -160,8 +170,9 @@ authRouter.post("/password/reset", resetLimit, ah(async (req, res) => {
   });
   if (!userId) throw new HttpError(400, "This reset link has expired or was already used. Ask for a new one.", "invalid_token");
   await authEvent("password_reset", { req, userId });
-  await createSession(res, userId, req.get("user-agent"));
-  res.json({ ok: true });
+  // A reset link proves the email, not the authenticator: two-factor accounts still need their code.
+  const { twoFactor } = await startSession(req, res, userId);
+  res.json({ ok: true, twoFactor });
 }));
 
 authRouter.get("/sessions", requireUser, ah(async (req, res) => {
@@ -192,10 +203,12 @@ authRouter.get("/me", ah(async (req, res) => {
   }
   const prefs = (await db().query<{ settings: any }>("SELECT settings FROM user_preferences WHERE user_id=$1", [req.user.id])).rows[0]?.settings ?? {};
   const workspaces = (await db().query(
-    `SELECT w.id, w.name, w.kind, m.role FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id
+    `SELECT w.id, w.name, w.kind, m.role, w.parent_id FROM workspaces w JOIN workspace_members m ON m.workspace_id=w.id
      WHERE m.user_id=$1 ORDER BY (w.kind='personal') DESC, w.name`, [req.user.id])).rows;
   res.json({
-    user: req.user, preferences: prefs, workspaces, ai: aiStatus(), signupAllowed: config.allowSignup, desktop: config.desktop, downloadUrl: config.downloadUrl, serverAdmin: isServerAdmin(req.user.email), oauth: enabledProviders(), hasPassword: await hasPassword(req.user.id),
+    user: req.user, preferences: prefs, workspaces,
+    emailVerified: !!(await db().query("SELECT 1 FROM users WHERE id=$1 AND email_verified_at IS NOT NULL", [req.user.id])).rows.length,
+    twoFactor: await hasTwoFactor(req.user.id), ai: aiStatus(), signupAllowed: config.allowSignup, desktop: config.desktop, downloadUrl: config.downloadUrl, serverAdmin: isServerAdmin(req.user.email), oauth: enabledProviders(), hasPassword: await hasPassword(req.user.id),
     server: { version: config.version, database: config.databaseUrl ? "postgres" : "embedded", transcription: !!config.transcription.baseUrl, turn: config.meetings.turnUrls.length > 0, maxParticipants: config.meetings.maxParticipants },
   });
 }));

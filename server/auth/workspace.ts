@@ -16,13 +16,39 @@ export async function createPersonalWorkspace(q: Queryable, userId: string) {
   await q.query("INSERT INTO workspace_members(workspace_id, user_id, role) VALUES ($1,$1,'owner') ON CONFLICT DO NOTHING", [userId]);
 }
 
+/** Company-wide rules: a department workspace follows its company's rules as well as its own. */
+export interface Policy { require2fa: boolean; legalHold: boolean; enforceSso: boolean }
+const policyOf = (own: any, parent: any): Policy => ({
+  require2fa: !!(own?.require2fa || parent?.require2fa),
+  legalHold: !!(own?.legalHold || parent?.legalHold),
+  enforceSso: !!(own?.enforceSso || parent?.enforceSso),
+});
+
+/**
+ * Your role in a workspace. Owners and admins of a company workspace manage its department workspaces
+ * as admins even when they aren't members of them.
+ */
 export async function membership(userId: string, workspaceId: string) {
-  return (await db().query<{ id: string; name: string; kind: "personal" | "business"; role: Role }>(
-    `SELECT w.id, w.name, w.kind, m.role FROM workspaces w JOIN workspace_members m ON m.workspace_id = w.id
-     WHERE w.id = $1 AND m.user_id = $2`,
+  const r = (await db().query<{ id: string; name: string; kind: "personal" | "business"; role: Role | null; parent_role: Role | null; parent_id: string | null; settings: any; parent_settings: any }>(
+    `SELECT w.id, w.name, w.kind, w.parent_id, w.settings, p.settings AS parent_settings, m.role, pm.role AS parent_role
+     FROM workspaces w
+     LEFT JOIN workspace_members m ON m.workspace_id = w.id AND m.user_id = $2
+     LEFT JOIN workspaces p ON p.id = w.parent_id
+     LEFT JOIN workspace_members pm ON pm.workspace_id = w.parent_id AND pm.user_id = $2
+     WHERE w.id = $1`,
     [workspaceId, userId],
   )).rows[0];
+  if (!r) return undefined;
+  const role: Role | null = r.role ?? (r.parent_role && atLeast(r.parent_role, "admin") ? "admin" : null);
+  if (!role) return undefined;
+  return { id: r.id, name: r.name, kind: r.kind, role, parentId: r.parent_id, policy: policyOf(r.settings, r.parent_settings) };
 }
+
+/** Under legal hold, managing people and access is still allowed; deleting content isn't. */
+const HOLD_OK = /^\/(workspace\/(members|invites|tokens|domains|scim-tokens)\/[^/]+|recent\/[^/]+|bookmarks\/[^/]+|nudges\/[^/]+)$/;
+
+/** Paths a person may still use in a workspace that requires two-factor before they've turned it on. */
+const NO_2FA_OK = /^\/(workspaces|workspace|events)$/;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -56,6 +82,13 @@ export const resolveWorkspace: RequestHandler = async (req, _res, next) => {
     if (!m) return next(new HttpError(404, "Workspace not found", "workspace_not_found"));
     req.workspace = m;
     annotateContext({ workspaceId: m.id });
+    if (m.policy.require2fa && !NO_2FA_OK.test(req.path) && !(await db().query("SELECT 1 FROM users WHERE id=$1 AND totp_enabled_at IS NOT NULL", [req.user.id])).rows.length) {
+      return next(new HttpError(403, `${m.name} requires two-factor sign-in. Turn it on in Settings → Security to continue.`, "2fa_required"));
+    }
+    // Legal hold: nothing in the workspace can be deleted until the hold is lifted.
+    if (m.policy.legalHold && req.method === "DELETE" && !HOLD_OK.test(req.path)) {
+      return next(new HttpError(423, `${m.name} is under legal hold, so nothing in it can be deleted.`, "legal_hold"));
+    }
     if (m.role === "viewer" && !["GET", "HEAD", "OPTIONS"].includes(req.method) && !VIEWER_WRITES.some((r) => r.test(req.path))) {
       return next(new HttpError(403, "Viewers can read and ask questions, but not change workspace knowledge.", "forbidden"));
     }
