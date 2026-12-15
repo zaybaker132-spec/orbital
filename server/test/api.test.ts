@@ -392,6 +392,12 @@ test("routes: real pages are recognised; anything else is a 404", async () => {
   const { isAppRoute } = await import("../../shared/routes.js");
   for (const p of ["/", "/login", "/c/123", "/projects", "/projects/abc", "/knowledge/x/", "/m/abc-defg-hij", "/invite/token", "/search", "/focus"]) assert.ok(isAppRoute(p), p);
   for (const p of ["/pricing", "/projects/a/b", "/c", "/wp-admin", "/knowledgebase", "/api/x"]) assert.ok(!isAppRoute(p), p);
+  // Every page the app defines must be on the list, or opening its address directly answers 404.
+  const fs = await import("node:fs");
+  const app = fs.readFileSync(new URL("../../src/App.tsx", import.meta.url), "utf8");
+  const paths = [...app.matchAll(/<Route path="([^"*]+)"/g)].map((m) => m[1].replace(/:[^/]+/g, "x"));
+  assert.ok(paths.length > 20, "found the app's routes");
+  for (const p of paths) assert.ok(isAppRoute(p), `${p} is a page in App.tsx but not in shared/routes.ts`);
 });
 
 test("knowledge extraction without AI: dated events, figures and key terms", async () => {
