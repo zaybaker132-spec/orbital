@@ -2328,3 +2328,7 @@
 5348|Leitor
 5349|Você entrou em {name} como {role}
 5350|Seu espaço privado nunca é compartilhado. Em um espaço de equipe, todos veem o conhecimento, os projetos e as pesquisas compartilhados; as conversas de cada pessoa continuam privadas. Proprietários e administradores gerenciam membros e funções em Equipe.
+5351|Fechar painel de contexto
+5352|Fechar menu
+5353|Menu
+5354|Abrir menu

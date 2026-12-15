@@ -95,7 +95,7 @@ function Notes() {
   );
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-full max-md:flex-col">
       <Dialog open={clipOpen} onClose={() => setClipOpen(false)} title={tx("Clip a web page")}>
         <ClipPage embedded onDone={() => setClipOpen(false)} />
         <div className="mt-5 border-t border-line pt-4">
@@ -103,7 +103,7 @@ function Notes() {
           <ClipBookmarklet />
         </div>
       </Dialog>
-      <aside className="w-[220px] shrink-0 overflow-y-auto border-r border-line px-3 py-4" aria-label={tx("Filters")}>
+      <aside className="w-[220px] shrink-0 overflow-y-auto border-r border-line px-3 py-4 max-md:max-h-[30%] max-md:w-full max-md:border-b max-md:border-r-0 max-md:py-3" aria-label={tx("Filters")}>
         <ul className="space-y-px">{filterBtn(!folder && !tag && !collection, () => setFilter("", ""), <><Layers size={13} />{tx("All knowledge")}</>, "all")}</ul>
         <div className="label mb-1.5 mt-5 flex items-center px-2">{tx("Folders")}<button className="ml-auto text-mute hover:text-white" aria-label={tx("New folder")} onClick={() => setNewFolder("")}><FolderPlus size={13} /></button></div>
         <ul className="space-y-px">
@@ -132,8 +132,8 @@ function Notes() {
         )}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 px-6 py-3">
-          <div className="relative max-w-sm flex-1">
+        <div className="flex items-center gap-2 px-6 py-3 max-md:flex-wrap max-md:px-4">
+          <div className="relative max-w-sm flex-1 max-md:max-w-none max-md:basis-full">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-mute" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("Search notes and documents")} className="h-9 pl-9" aria-label={tx("Search notes")} />
           </div>
@@ -142,7 +142,7 @@ function Notes() {
           {can.write && <Button icon={<Upload size={14} />} loading={uploading} onClick={() => fileRef.current?.click()}>{tx("Import")}</Button>}
           {can.write && <Button variant="primary" icon={<Plus size={14} />} onClick={create}>{tx("New note")}</Button>}
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 max-md:px-4">
           {loading && <div className="py-10 text-center"><Pulse /></div>}
           {docs?.length === 0 && (q || folder || tag || collection
             ? <Empty title={tx("Nothing matches")} />

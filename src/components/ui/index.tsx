@@ -46,7 +46,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 
 export function Select({ value, onChange, options, className, label }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; className?: string; label?: string }) {
   return (
-    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={cx("input h-9 py-0 pr-8 cursor-pointer appearance-none bg-[length:12px] bg-[right_10px_center] bg-no-repeat", className)}
+    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className={cx("input h-9 py-0 pr-8 cursor-pointer appearance-none bg-[length:12px] bg-[right_10px_center] bg-no-repeat max-md:max-w-full", className)}
       style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%23888' fill='none' stroke-width='1.3'/%3E%3C/svg%3E\")" }}>
       {options.map((o) => <option key={o.value} value={o.value} className="bg-ink-2">{tx(o.label)}</option>)}
     </select>
@@ -157,12 +157,12 @@ export function Tabs<T extends string>({ value, onChange, tabs, className }: { v
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="flex items-end justify-between gap-6 px-8 pb-5 pt-7">
+    <header className="flex items-end justify-between gap-6 px-8 pb-5 pt-7 max-md:flex-wrap max-md:gap-3 max-md:px-4">
       <div className="min-w-0">
         <h1 className="text-[1.35rem] font-normal tracking-[-0.015em] text-white">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-mute">{subtitle}</p>}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+      {actions && <div className="flex shrink-0 items-center gap-2 max-md:shrink max-md:flex-wrap">{actions}</div>}
     </header>
   );
 }

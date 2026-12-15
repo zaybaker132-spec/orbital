@@ -2328,3 +2328,7 @@
 5348|Betrachter
 5349|Du bist {name} als {role} beigetreten
 5350|Dein privater Arbeitsbereich wird nie geteilt. In einem Team-Arbeitsbereich sehen alle das gemeinsame Wissen, die Projekte und Recherchen; die Unterhaltungen jeder Person bleiben privat. Inhaber und Admins verwalten Mitglieder und Rollen unter Team.
+5351|Kontextbereich schließen
+5352|Menü schließen
+5353|Menü
+5354|Menü öffnen

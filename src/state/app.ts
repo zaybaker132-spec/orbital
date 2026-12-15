@@ -45,13 +45,27 @@ interface AppStore {
   oauth: OAuthProvider[];
   /** False for an account made with Google/Apple that hasn't set a password. */
   hasPassword: boolean;
+  /** Desktop: the context panel is docked beside the content (remembered on this device). */
   rightPanel: boolean;
+  /** Desktop: the sidebar shows icons only (remembered on this device). */
   sidebarCollapsed: boolean;
+  /** Below the md breakpoint: the sidebar is an off-canvas drawer and the context panel an overlay. */
+  narrow: boolean;
+  /** Narrow screens: the navigation drawer is open. */
+  drawerOpen: boolean;
+  /** Narrow screens: the context panel is open over the content. */
+  panelOverlay: boolean;
   paletteOpen: boolean;
   load(): Promise<void>;
   setPrefs(p: Partial<Preferences>): Promise<void>;
+  /** Show or hide the context panel: docked on desktop, as an overlay on narrow screens. */
   toggleRightPanel(v?: boolean): void;
+  /** Set the remembered desktop context panel without opening an overlay on narrow screens. */
+  setRightPanelPref(v: boolean): void;
+  /** Collapse or expand the sidebar on desktop; open or close the drawer on narrow screens. */
   toggleSidebar(v?: boolean): void;
+  setDrawer(v: boolean): void;
+  setNarrow(v: boolean): void;
   setPalette(v: boolean): void;
 }
 
@@ -60,6 +74,9 @@ export type OAuthProvider = "google" | "apple";
 const stored = (k: string, d: boolean) => {
   try { const v = localStorage.getItem(k); return v === null ? d : v === "1"; } catch { return d; }
 };
+/** Matches Tailwind's md breakpoint: below it the shell switches to the drawer layout. */
+export const NARROW_QUERY = "(max-width: 767.98px)";
+const isNarrow = () => typeof matchMedia !== "undefined" && matchMedia(NARROW_QUERY).matches;
 const store = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? "1" : "0"); } catch { /* private mode */ } };
 
 export const useApp = create<AppStore>((set, get) => ({
@@ -82,6 +99,9 @@ export const useApp = create<AppStore>((set, get) => ({
   hasPassword: true,
   rightPanel: stored("orbital.rightPanel", true),
   sidebarCollapsed: stored("orbital.sidebarCollapsed", false),
+  narrow: isNarrow(),
+  drawerOpen: false,
+  panelOverlay: false,
   paletteOpen: false,
   async load() {
     const me = await api.get("/auth/me");
@@ -101,15 +121,21 @@ export const useApp = create<AppStore>((set, get) => ({
     set({ prefs: saved });
   },
   toggleRightPanel(v) {
-    const next = v ?? !get().rightPanel;
-    store("orbital.rightPanel", next);
-    set({ rightPanel: next });
+    if (get().narrow) { const next = v ?? !get().panelOverlay; set({ panelOverlay: next, drawerOpen: next ? false : get().drawerOpen }); return; }
+    get().setRightPanelPref(v ?? !get().rightPanel);
+  },
+  setRightPanelPref(v) {
+    store("orbital.rightPanel", v);
+    set({ rightPanel: v });
   },
   toggleSidebar(v) {
+    if (get().narrow) { get().setDrawer(v === undefined ? !get().drawerOpen : !v); return; }
     const next = v ?? !get().sidebarCollapsed;
     store("orbital.sidebarCollapsed", next);
     set({ sidebarCollapsed: next });
   },
+  setDrawer(v) { set({ drawerOpen: v, panelOverlay: v ? false : get().panelOverlay }); },
+  setNarrow(v) { if (v !== get().narrow) set({ narrow: v, drawerOpen: false, panelOverlay: false }); },
   setPalette(v) { set({ paletteOpen: v }); },
   switchWorkspace(id) {
     const w = get().workspaces.find((x) => x.id === id);

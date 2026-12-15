@@ -196,7 +196,7 @@ export function App() {
     if (!loaded || !user || started.current) return;
     started.current = true;
     const env = resolveEnvironment(useApp.getState().prefs.environment);
-    if (env.contextPanel !== "remember") useApp.getState().toggleRightPanel(env.contextPanel === "open");
+    if (env.contextPanel !== "remember") useApp.getState().setRightPanelPref(env.contextPanel === "open");
     if (env.home === "dashboard" && location.pathname === "/" && !location.search) navigate("/dashboard", { replace: true });
   }, [loaded, user, navigate]);
 

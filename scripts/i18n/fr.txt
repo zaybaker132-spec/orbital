@@ -2328,3 +2328,7 @@
 5348|Lecteur
 5349|Vous avez rejoint {name} en tant que {role}
 5350|Votre espace privé n'est jamais partagé. Dans un espace d'équipe, chacun voit les connaissances, projets et recherches partagés ; les conversations de chacun restent privées. Les propriétaires et administrateurs gèrent les membres et les rôles dans Équipe.
+5351|Fermer le panneau de contexte
+5352|Fermer le menu
+5353|Menu
+5354|Ouvrir le menu

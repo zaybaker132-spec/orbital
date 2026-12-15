@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X, Scale } from "lucide-react";
-import { useApp } from "@/state/app";
+import { Brain, Clapperboard, Compass, LayoutDashboard, FileText, FolderKanban, Lightbulb, LogOut, Menu, MessageSquarePlus, Network, PanelLeft, PanelRight, Search, Settings, BookOpen, Workflow, Video, Bell, Target, X, Scale } from "lucide-react";
+import { NARROW_QUERY, useApp, useMotionPrefs } from "@/state/app";
 import { useCore } from "@/state/core";
 import { useToasts } from "@/state/ui";
 import { useResource, invalidate } from "@/lib/resource";
@@ -41,9 +41,21 @@ export const NAV: { id: NavKey; to: string; label: string; icon: typeof Brain; k
 const STATE_LABEL: Record<string, string> = { idle: "Idle", thinking: "Thinking", researching: "Researching", learning: "Learning", connecting: "Connecting", opportunity: "Opportunity detected" };
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { sidebarCollapsed, rightPanel, toggleSidebar, toggleRightPanel, setPalette } = useApp();
+  const { sidebarCollapsed, rightPanel, toggleSidebar, toggleRightPanel, setPalette, narrow, drawerOpen, panelOverlay, setDrawer, setNarrow } = useApp();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   useTrackViews();
+
+  // Below the md breakpoint the sidebar becomes a drawer and the context panel an overlay.
+  useEffect(() => {
+    const mq = matchMedia(NARROW_QUERY);
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, [setNarrow]);
+  // Going to another page closes the drawer and the overlay.
+  useEffect(() => { useApp.setState({ drawerOpen: false, panelOverlay: false }); }, [pathname]);
   const [width, setWidth] = useState(() => {
     try { return Number(localStorage.getItem("orbital.sidebarWidth")) || 252; } catch { return 252; }
   });
@@ -73,13 +85,23 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-full bg-black">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-1.5 focus:text-black">{tx("Skip to content")}</a>
-      <Sidebar width={width} collapsed={sidebarCollapsed} onResize={(w) => { setWidth(w); try { localStorage.setItem("orbital.sidebarWidth", String(w)); } catch { /* ignore */ } }} />
-      <main id="main" className="relative flex min-w-0 flex-1 flex-col border-l border-line bg-ink-1/40">
+      {!narrow && <Sidebar width={width} collapsed={sidebarCollapsed} onResize={(w) => { setWidth(w); try { localStorage.setItem("orbital.sidebarWidth", String(w)); } catch { /* ignore */ } }} />}
+      <main id="main" className={cx("relative flex min-w-0 flex-1 flex-col bg-ink-1/40", !narrow && "border-l border-line")}>
         <TopBar />
         <div className="min-h-0 flex-1">{children}</div>
       </main>
+      {narrow && (
+        <>
+          <Overlay id="nav-drawer" side="left" open={drawerOpen} onClose={() => setDrawer(false)} label={tx("Menu")} closeLabel={tx("Close menu")}>
+            <Sidebar width={width} collapsed={false} drawer onResize={() => {}} />
+          </Overlay>
+          <Overlay id="context-overlay" side="right" open={panelOverlay} onClose={() => toggleRightPanel(false)} label={tx("Context")} closeLabel={tx("Close context panel")}>
+            <RightPanel />
+          </Overlay>
+        </>
+      )}
       <AnimatePresence initial={false}>
-        {rightPanel && (
+        {!narrow && rightPanel && (
           <motion.aside key="rp" aria-label={tx("Context")} initial={{ width: 0, opacity: 0 }} animate={{ width: 320, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
             className="shrink-0 overflow-hidden border-l border-line bg-black">
             <div className="h-full w-[320px]"><RightPanel /></div>
@@ -93,30 +115,85 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * A panel that slides in over the content on narrow screens (the navigation drawer, the context panel).
+ * Modal while open: Tab stays inside, Escape or the backdrop closes it, and focus goes back where it was.
+ */
+function Overlay({ id, side, open, onClose, label, closeLabel, children }: { id: string; side: "left" | "right"; open: boolean; onClose: () => void; label: string; closeLabel: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { reducedMotion } = useMotionPrefs();
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>("[data-close]")?.focus();
+    return () => { if (prev?.isConnected) prev.focus(); };
+  }, [open]);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const panel = ref.current;
+    // Keys inside a dialog opened from the panel (e.g. a new workspace) belong to that dialog.
+    if (!panel || e.defaultPrevented || (e.target as HTMLElement).closest("[role=dialog]") !== panel) return;
+    if (e.key === "Escape") {
+      if (panel.querySelector("[aria-haspopup][aria-expanded=true]")) return; // an open menu closes first
+      e.preventDefault();
+      onClose();
+    }
+    if (e.key === "Tab") {
+      const els = [...panel.querySelectorAll<HTMLElement>("a[href],button,input,textarea,select,[tabindex]:not([tabindex='-1'])")]
+        .filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0 && !el.closest("[role=dialog]:not(#" + id + ")"));
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      const inside = els.includes(document.activeElement as HTMLElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    }
+  };
+  const off = side === "left" ? "-100%" : "100%";
+  const duration = reducedMotion ? 0 : 0.22;
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div key={id} className="fixed inset-0 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration }}>
+          <div className="absolute inset-0 bg-black/60" aria-hidden onMouseDown={onClose} />
+          <motion.div ref={ref} id={id} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} onKeyDown={onKeyDown}
+            initial={{ x: off }} animate={{ x: 0 }} exit={{ x: off }} transition={{ duration, ease: [0.2, 0.8, 0.2, 1] }}
+            className={cx("absolute inset-y-0 flex flex-col bg-black shadow-2xl outline-none", side === "left" ? "left-0 w-[min(300px,85vw)] border-r" : "right-0 w-[min(340px,92vw)] border-l", "border-line")}>
+            <IconButton data-close label={closeLabel} onClick={onClose} className={cx("absolute top-1.5 z-20", side === "left" ? "right-2" : "right-2.5")}><X size={15} /></IconButton>
+            <div className="min-h-0 flex-1">{children}</div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function TopBar() {
-  const { sidebarCollapsed, rightPanel, toggleSidebar, toggleRightPanel, setPalette } = useApp();
+  const { sidebarCollapsed, rightPanel, toggleSidebar, toggleRightPanel, setPalette, narrow, drawerOpen, panelOverlay } = useApp();
+  const panelShown = narrow ? panelOverlay : rightPanel;
   const state = useCore((s) => { void s.active; return s.current(); });
   const [, tick] = useState(0);
   useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t); }, []);
   return (
     <div className="flex h-11 shrink-0 items-center gap-1 px-2.5">
-      <IconButton label={sidebarCollapsed ? tx("Expand sidebar ({modKey}\\)", { modKey }) : tx("Collapse sidebar ({modKey}\\)", { modKey })} onClick={() => toggleSidebar()}><PanelLeft size={15} /></IconButton>
-      <button onClick={() => setPalette(true)} className="ml-1 flex h-7 w-72 items-center gap-2 rounded-lg border border-line bg-white/[0.02] px-2.5 text-[0.82rem] text-mute transition-colors hover:border-line-strong hover:text-white/80">
-        <Search size={13} className="shrink-0" /> <span className="truncate">{tx("Search or run a command")}</span> <span className="kbd ml-auto shrink-0 whitespace-nowrap">{modKey} K</span>
+      {narrow
+        ? <IconButton label={tx("Open menu")} aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="nav-drawer" onClick={() => toggleSidebar()}><Menu size={16} /></IconButton>
+        : <IconButton label={sidebarCollapsed ? tx("Expand sidebar ({modKey}\\)", { modKey }) : tx("Collapse sidebar ({modKey}\\)", { modKey })} onClick={() => toggleSidebar()}><PanelLeft size={15} /></IconButton>}
+      <button onClick={() => setPalette(true)} className={cx("ml-1 flex h-7 items-center gap-2 rounded-lg border border-line bg-white/[0.02] px-2.5 text-[0.82rem] text-mute transition-colors hover:border-line-strong hover:text-white/80", narrow ? "min-w-0 flex-1" : "w-72")}>
+        <Search size={13} className="shrink-0" /> <span className="truncate">{tx("Search or run a command")}</span> {!narrow && <span className="kbd ml-auto shrink-0 whitespace-nowrap">{modKey} K</span>}
       </button>
-      <div className="ml-auto flex items-center gap-3">
+      <div className={cx("ml-auto flex items-center", narrow ? "shrink-0 gap-1.5 pl-1" : "gap-3")}>
         <BookmarkButton />
         <span className="flex items-center gap-2 text-[0.75rem] text-mute" aria-live="polite">
           <span className={cx("h-1.5 w-1.5 rounded-full transition-colors", state === "idle" ? "bg-white/30" : "bg-white animate-pulse")} />
-          {tx(STATE_LABEL[state])}
+          <span className={cx(narrow && "sr-only")}>{tx(STATE_LABEL[state])}</span>
         </span>
-        <IconButton label={rightPanel ? tx("Hide context panel ({modKey}.)", { modKey }) : tx("Show context panel ({modKey}.)", { modKey })} active={rightPanel} onClick={() => toggleRightPanel()}><PanelRight size={15} /></IconButton>
+        <IconButton label={panelShown ? tx("Hide context panel ({modKey}.)", { modKey }) : tx("Show context panel ({modKey}.)", { modKey })} active={panelShown}
+          {...(narrow && { "aria-haspopup": "dialog" as const, "aria-expanded": panelOverlay, "aria-controls": "context-overlay" })} onClick={() => toggleRightPanel()}><PanelRight size={15} /></IconButton>
       </div>
     </div>
   );
 }
 
-function Sidebar({ width, collapsed, onResize }: { width: number; collapsed: boolean; onResize: (w: number) => void }) {
+function Sidebar({ width, collapsed, onResize, drawer = false }: { width: number; collapsed: boolean; onResize: (w: number) => void; drawer?: boolean }) {
   const user = useApp((s) => s.user);
   const navigate = useNavigate();
   const loc = useLocation();
@@ -144,9 +221,12 @@ function Sidebar({ width, collapsed, onResize }: { width: number; collapsed: boo
   };
 
   const w = collapsed ? 56 : width;
+  // In the drawer, following a link closes it (also when it's the page already open).
+  const closeOnLink = (e: React.MouseEvent) => { if ((e.target as HTMLElement).closest("a[href]")) useApp.getState().setDrawer(false); };
   return (
-    <nav aria-label={tx("Primary")} className="relative flex h-full shrink-0 flex-col bg-black transition-[width] duration-200" style={{ width: w }}>
-      <div className={cx("flex h-11 items-center gap-2.5 px-4", collapsed && "justify-center px-0")}>
+    <nav aria-label={tx("Primary")} onClick={drawer ? closeOnLink : undefined}
+      className={cx("relative flex h-full shrink-0 flex-col bg-black", drawer ? "w-full overflow-y-auto" : "transition-[width] duration-200")} style={drawer ? undefined : { width: w }}>
+      <div className={cx("flex h-11 items-center gap-2.5 px-4", collapsed && "justify-center px-0", drawer && "shrink-0")}>
         <OrbitalMark />
         {!collapsed && <Wordmark className="text-[1.2rem]" />}
       </div>
@@ -178,7 +258,7 @@ function Sidebar({ width, collapsed, onResize }: { width: number; collapsed: boo
         ))}
       </ul>
       {!collapsed && (
-        <div className="mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div className={cx("mt-2 flex flex-col", drawer ? "shrink-0 grow" : "min-h-0 flex-1 overflow-y-auto")}>
           <SidebarTrail />
           <div className="mt-4" />
           <div className="label px-5 pb-2">{tx("Conversations")}</div>
@@ -209,7 +289,7 @@ function Sidebar({ width, collapsed, onResize }: { width: number; collapsed: boo
         </NavLink>
         <IconButton label={tx("Sign out")} onClick={logout}><LogOut size={14} /></IconButton>
       </div>
-      {!collapsed && (
+      {!collapsed && !drawer && (
         <div role="separator" aria-orientation="vertical" aria-label={tx("Resize sidebar")} tabIndex={0}
           onKeyDown={(e) => { if (e.key === "ArrowLeft") onResize(Math.max(208, width - 16)); if (e.key === "ArrowRight") onResize(Math.min(380, width + 16)); }}
           onPointerDown={startDrag} onPointerMove={onDrag} onPointerUp={() => (dragging.current = false)}

@@ -2328,3 +2328,7 @@
 5348|Lector
 5349|Te uniste a {name} como {role}
 5350|Tu espacio privado nunca se comparte. En un espacio de equipo, todos ven el conocimiento, los proyectos y la investigación compartidos; las conversaciones de cada persona siguen siendo privadas. Los propietarios y administradores gestionan miembros y roles en Equipo.
+5351|Cerrar panel de contexto
+5352|Cerrar menú
+5353|Menú
+5354|Abrir menú

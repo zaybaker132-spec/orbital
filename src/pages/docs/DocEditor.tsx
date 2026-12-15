@@ -138,9 +138,9 @@ function DocWorkspace({ initial }: { initial: any }) {
   useEffect(() => () => sync.destroy(), [sync]);
   // The page needs the room: close the app's context panel while writing, and bring it back after.
   useEffect(() => {
-    const { rightPanel, toggleRightPanel } = useApp.getState();
-    if (rightPanel) toggleRightPanel(false);
-    return () => { if (rightPanel) useApp.getState().toggleRightPanel(true); };
+    const { rightPanel, setRightPanelPref } = useApp.getState();
+    if (rightPanel) setRightPanelPref(false);
+    return () => { if (rightPanel) useApp.getState().setRightPanelPref(true); };
   }, []);
   useEffect(() => { document.title = `${title || tx("Untitled document")} · Orbital`; return () => { document.title = "Orbital"; }; }, [title]);
 

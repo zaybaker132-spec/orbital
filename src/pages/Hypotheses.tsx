@@ -32,8 +32,9 @@ export function HypothesesPage() {
   const setContent = usePanel((s) => s.setContent);
   useEffect(() => () => setContent("", null), [setContent]);
   return (
-    <div className="flex h-full">
-      <div className="flex w-[300px] shrink-0 flex-col border-r border-line">
+    <div className="flex h-full max-md:flex-col">
+      {/* Narrow screens: the list sits above the new-hypothesis form, and a hypothesis gets the whole screen. */}
+      <div className={cx("flex w-[300px] shrink-0 flex-col border-r border-line max-md:max-h-[40%] max-md:w-full max-md:border-b max-md:border-r-0", id && "max-md:hidden")}>
         <div className="px-5 pb-3 pt-6">
           <h1 className="text-[1.05rem] font-normal">{tx("Research")}</h1>
           <p className="mt-0.5 text-[0.78rem] text-mute">{tx("Test what you believe against the evidence.")}</p>
@@ -58,7 +59,7 @@ export function HypothesesPage() {
           ))}
         </ul>
       </div>
-      <div className="min-w-0 flex-1 overflow-y-auto">{id ? <HypothesisDetail id={id} /> : <NewHypothesis />}</div>
+      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">{id ? <HypothesisDetail id={id} /> : <NewHypothesis />}</div>
     </div>
   );
 }

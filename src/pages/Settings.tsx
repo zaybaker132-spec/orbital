@@ -40,7 +40,7 @@ export function SettingsPage() {
   return (
     <div className="h-full overflow-y-auto">
       <PageHeader title={tx("Settings")} />
-      <div className="flex gap-10 px-8 pb-20">
+      <div className="flex gap-10 px-8 pb-20 max-md:px-4">
         <nav aria-label={tx("Settings sections")} className="sticky top-4 hidden h-fit w-44 shrink-0 lg:block">
           <ul className="space-y-px">
             {[...(planEnabled ? [["plan", "Plan"] as const] : []), ...SECTIONS, ...(serverAdmin ? [["waitlist", "Waitlist"] as const, ["server", "Server status"] as const] : [])].map(([id, label]) => (
@@ -573,7 +573,7 @@ function Group({ id, title, description, children }: { id?: string; title: strin
   );
 }
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="flex items-center gap-6 border-b border-line pb-3 text-[0.88rem]"><span className="w-40 shrink-0 text-mute">{label}</span><div className="min-w-0 flex-1">{children}</div></div>
+  <div className="flex items-center gap-6 border-b border-line pb-3 text-[0.88rem] max-md:flex-col max-md:items-stretch max-md:gap-1.5"><span className="w-40 shrink-0 text-mute max-md:w-auto">{label}</span><div className="min-w-0 flex-1">{children}</div></div>
 );
 
 function DeleteAccount({ open, onClose }: { open: boolean; onClose: () => void }) {
