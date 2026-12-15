@@ -2328,3 +2328,172 @@
 5348|Leitor
 5349|Você entrou em {name} como {role}
 5350|Seu espaço privado nunca é compartilhado. Em um espaço de equipe, todos veem o conhecimento, os projetos e as pesquisas compartilhados; as conversas de cada pessoa continuam privadas. Proprietários e administradores gerenciam membros e funções em Equipe.
+5351|1 membro
+5352|URL de ACS
+5353|Recursos de IA
+5354|Os recursos de IA estão ativados
+5355|IA este mês
+5356|Ativos em 30 dias
+5357|Adicionar domínio
+5358|Adicionar pessoas
+5359|Adicionar pessoas ao departamento
+5360|Adicione este registro TXT no seu provedor de DNS e depois escolha Verificar agora:
+5361|Adicionado
+5362|Depois da sua senha, o Orbital pedirá um código de um app autenticador no seu celular (como 1Password, Google Authenticator ou Microsoft Authenticator).
+5363|App e API
+5364|Código de autenticação
+5365|Provisionamento automático (SCIM)
+5366|Não consegue escanear? Digite esta chave:
+5367|Certificado válido até {date}
+5368|Verificado
+5369|Escolha alguém da empresa…
+5370|ID do cliente
+5371|Segredo do cliente
+5372|Segredo do cliente (deixe vazio para manter o salvo)
+5373|Código do seu app ou um código de recuperação
+5374|Login da empresa
+5375|Login da empresa (SSO)
+5376|O login da empresa está desativado
+5377|O login da empresa está ativado
+5378|O login da empresa está desativado neste espaço. Fale com sua equipe de TI.
+5379|Link de confirmação enviado. Verifique sua caixa de entrada.
+5380|Confirmando seu e-mail…
+5381|Conecte Okta, Microsoft Entra ID, Google Workspace, OneLogin ou qualquer provedor de identidade compatível com OpenID Connect ou SAML 2.0. Cobre apenas seus domínios verificados.
+5382|Continuar para o Orbital
+5383|Copie seu token SCIM agora
+5384|Criar token SCIM
+5385|Criar departamento
+5386|Dias
+5387|Excluir conversas depois de
+5388|Nome do departamento
+5389|Nome do departamento, ex.: Finanças
+5390|Espaço de departamento · você é {role}
+5391|Departamentos
+5392|Domínio
+5393|Domínio verificado
+5394|Domínios, login da empresa e provisionamento são definidos no espaço da empresa; este departamento os segue.
+5395|E-mails, telefones, números de cartão, números de Seguro Social dos EUA e IBANs são substituídos antes de qualquer envio. Nomes em texto comum e imagens ou PDFs anexados não são alterados.
+5396|E-mail confirmado
+5397|Envio de e-mails
+5398|Domínios de e-mail
+5399|Digite um dos códigos de recuperação que você salvou ao ativar o login em duas etapas. Cada um funciona uma vez.
+5400|Digite o código de 6 dígitos do seu app autenticador.
+5401|ID da entidade
+5402|Tudo está funcionando.
+5403|Ocultar dados pessoais do provedor de IA
+5404|Já salvei
+5405|ID da entidade do provedor de identidade (emissor), opcional
+5406|Importar adiciona a este espaço uma cópia das notas, do texto dos arquivos, projetos, tarefas, memórias e suas conversas de uma exportação. Nada aqui é alterado ou removido.
+5407|Importar uma exportação…
+5408|URL do emissor
+5409|URL do emissor, ex.: https://suaempresa.okta.com
+5410|Itens de conhecimento
+5411|Deixe vazio para mantê-las. Pelo menos 7 dias. Verificado a cada 6 horas.
+5412|Retenção legal
+5413|Permitir que pessoas com este domínio entrem
+5414|Perdeu o celular? Use um código de recuperação
+5415|Criar novos códigos
+5416|URL de metadados
+5417|Cota mensal de IA
+5418|Precisa de um domínio verificado.
+5419|Novas pessoas entram como membros
+5420|Novas pessoas entram como leitores
+5421|Novos códigos de recuperação
+5422|Ainda não há departamentos.
+5423|Não configurado neste servidor
+5424|Não configurado. Um proprietário pode configurar.
+5425|Não está funcionando
+5426|Nada no espaço pode ser excluído e as regras de retenção ficam pausadas até que um proprietário suspenda a retenção.
+5427|OpenID Connect
+5428|Arquivo de exportação do Orbital
+5429|O Orbital não está acessível agora.
+5430|Status do Orbital
+5431|Pessoas com e-mail de um domínio verificado precisam entrar pelo seu provedor de identidade. Proprietários ainda podem usar a senha, então uma falha do provedor nunca bloqueia você.
+5432|Quem não tiver precisará ativá-lo antes de abrir este espaço.
+5433|Pessoa
+5434|Políticas
+5435|Proteja sua conta com uma segunda etapa ao entrar.
+5436|Protocolo
+5437|Comprove com um registro DNS que sua empresa é dona do domínio de e-mail. Assim, pessoas com um endereço confirmado nele podem entrar, e o login da empresa e o provisionamento passam a cobri-las.
+5438|QR code para seu app autenticador
+5439|Atividade recente
+5440|Código de recuperação
+5441|Códigos de recuperação
+5442|URI de redirecionamento
+5443|Remover o login da empresa? As pessoas voltarão a entrar com a senha ou com Google/Apple.
+5444|Remover {domain}? O login da empresa e o provisionamento deixarão de cobri-lo.
+5445|Exigir login da empresa (SSO)
+5446|Exigir login em duas etapas
+5447|Exigido pelo espaço da empresa.
+5448|1 item restaurado
+5449|{n} itens restaurados
+5450|Revogar este token? Seu provedor de identidade para de sincronizar pessoas imediatamente.
+5451|Função para novas pessoas
+5452|Função ao entrar
+5453|Regras para todos neste espaço. As regras de uma empresa também valem para seus departamentos.
+5454|SAML 2.0
+5455|URL base do SCIM
+5456|Guarde-os em um lugar seguro, como um gerenciador de senhas. Se perder o celular, cada código permite entrar uma vez. Eles não serão mostrados de novo.
+5457|Escaneie com seu app autenticador e depois digite o código de 6 dígitos exibido.
+5458|Segurança e login
+5459|Segurança em resumo
+5460|Enviar link de confirmação
+5461|Envie o endereço de e-mail como NameID (ou em um atributo de e-mail). As asserções devem ser assinadas.
+5462|Espaços separados dentro da empresa para grupos como Finanças, RH ou Jurídico. Só seus membros e os administradores da empresa podem abri-los, e as políticas da empresa valem.
+5463|Configurar login da empresa
+5464|Entrar com SSO
+5465|URL de login
+5466|URL de login (URL de SSO) do seu provedor de identidade
+5467|Certificado de assinatura
+5468|Certificado de assinatura (deixe vazio para manter o salvo)
+5469|Lento ou funcionando em parte
+5470|Algumas coisas estão lentas ou funcionando em parte.
+5471|Obrigado. Se sua empresa usa o Orbital, agora você pode entrar no espaço dela pelo menu de espaços.
+5472|Elas precisam de um e-mail confirmado. Vão encontrar o espaço em Configurações → Segurança.
+5473|Esta é a única vez que ele aparece. Cole os dois nas configurações de provisionamento do seu provedor de identidade.
+5474|Este link está incompleto. Abra-o novamente pelo e-mail.
+5475|Este servidor precisa de ORBITAL_PUBLIC_URL definido antes de usar o login da empresa.
+5476|Tokens por mês
+5477|Desativar
+5478|Desativar o login em duas etapas
+5479|Ativar
+5480|Ativar agora
+5481|Ativar o login em duas etapas
+5482|Primeiro ative o login em duas etapas na sua própria conta (Configurações → Segurança).
+5483|Duas etapas obrigatórias
+5484|Login em duas etapas
+5485|O login em duas etapas está desativado
+5486|O login em duas etapas está ativado.
+5487|Usar seu app autenticador
+5488|Use seu e-mail de trabalho. Você continuará na página de login da sua empresa.
+5489|Valor
+5490|Domínios verificados
+5491|Verificar
+5492|Não foi possível confirmar seu e-mail
+5493|O que seu provedor de identidade precisa do Orbital
+5494|Desativado, ninguém aqui pode perguntar ao Orbital, pesquisar ou resumir. Notas, projetos e a busca continuam funcionando.
+5495|Sem login em duas etapas ({n})
+5496|Funcionando
+5497|Você entrou em {name}
+5498|Sua conta ficará protegida apenas pela senha.
+5499|Sua empresa
+5500|Sua empresa desativou seu acesso a este espaço.
+5501|Sua empresa exige o login com a conta da empresa. Use Entrar com SSO.
+5502|Não foi possível verificar a resposta do login da sua empresa. Tente novamente ou fale com sua equipe de TI.
+5503|O login da sua empresa confirmou um e-mail que este espaço não cobre.
+5504|Seu provedor de identidade adiciona pessoas quando o Orbital é atribuído a elas e as remove quando saem. Remover alguém tira o acesso dela aqui e encerra a sessão; a conta própria do Orbital e o espaço pessoal permanecem.
+5505|Seus códigos de recuperação antigos deixam de funcionar. Digite um código do seu app autenticador para continuar.
+5506|administrador
+5507|crie novos em breve
+5508|membro
+5509|sem limite
+5510|desativado
+5511|revogado
+5512|leitor
+5513|aguardando o DNS
+5514|{a} administradores · {v} leitores
+5515|{n} membros
+5516|{n} de {t}
+5517|{n} solicitações
+5518|{n} códigos de recuperação não usados
+5519|Voltar para entrar

@@ -19,10 +19,11 @@ import { NAV } from "@/components/Shell";
 import { oauthErrorMessage, oauthStartUrl, PROVIDER_LABEL, ProviderIcon, takeOAuthReturn } from "@/components/OAuthButtons";
 import type { OAuthProvider } from "@/state/app";
 import { useLightTheme } from "@/lib/theme";
+import { ImportButton, SecurityGroup } from "@/components/SecuritySettings";
 import { ACCENTS, ACCENT_HEX, CORE_PALETTES, CORE_PALETTE_STOPS, NAV_KEYS, type Accent, type CorePalette, type Environment, type NavKey } from "../../shared/environment";
 
 const SECTIONS = [
-  ["account", "Account"], ["workspace", "Workspace"], ["ai", "AI & research"], ["voice", "Voice"], ["reminders", "Reminders & focus"],
+  ["account", "Account"], ["security", "Security"], ["workspace", "Workspace"], ["ai", "AI & research"], ["voice", "Voice"], ["reminders", "Reminders & focus"],
   ["appearance", "Appearance"], ["environment", "Your environment"], ["language", "Language"], ["meetings", "Meetings"], ["tools", "Desktop & web clipper"], ["keyboard", "Keyboard"], ["data", "Your data"], ["about", "About"],
 ] as const;
 
@@ -52,6 +53,7 @@ export function SettingsPage() {
         <div className="min-w-0 max-w-[760px] flex-1 space-y-12">
           <PlanSettings Group={Group} Row={Row} />
           <AccountGroup />
+          <SecurityGroup Group={Group} Row={Row} />
           <WorkspaceGroup />
 
           <Group id="ai" title={tx("AI & research")} description={window.orbitalDesktop ? tx("AI is optional. Notes, projects, reminders, search and meetings all work without it.") : tx("Orbital's AI runs on your server. API keys live in server environment variables (or the desktop app's keychain) and are never sent to the browser.")}>
@@ -144,9 +146,11 @@ export function SettingsPage() {
           </Group>
 
           <Group id="data" title={tx("Your data")} description={tx("Everything in Orbital belongs to you. Export it at any time, or delete it permanently.")}>
+            <p className="text-[0.82rem] leading-relaxed text-mute">{tx("Import adds a copy of an export's notes, files' text, projects, tasks, memories and your conversations to this workspace. Nothing here is changed or removed.")}</p>
             <p className="text-[0.82rem] leading-relaxed text-mute">{tx("The export is a JSON file of this workspace: conversations, memories, notes and files' text, research with sources, hypotheses, extracted knowledge, projects, opportunities, the knowledge graph, and your own reminders, focus sessions and preferences.")}</p>
             <div className="flex flex-wrap gap-2">
               <a href={`/api/export${getWorkspaceId() ? `?workspace=${getWorkspaceId()}` : ""}`} download><Button icon={<Download size={14} />}>{tx("Export this workspace (JSON)")}</Button></a>
+              <ImportButton />
               <Button variant="danger" onClick={() => setDeleting(true)}>{tx("Delete account")}</Button>
             </div>
           </Group>

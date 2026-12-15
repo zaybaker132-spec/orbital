@@ -8,7 +8,7 @@ import type { Environment } from "../../shared/environment";
 export interface User { id: string; email: string; displayName: string }
 export interface AiStatus { provider: "anthropic" | "openai" | "none"; model: string | null; webSearch: boolean; embeddings: string }
 export type Role = "owner" | "admin" | "member" | "viewer";
-export interface Workspace { id: string; name: string; kind: "personal" | "business"; role: Role }
+export interface Workspace { id: string; name: string; kind: "personal" | "business"; role: Role; /** Set for a department workspace: its company workspace. */ parent_id?: string | null }
 export interface Preferences {
   reducedMotion?: "system" | "on" | "off"; particleDensity?: "auto" | "low" | "medium" | "high"; defaultMode?: string; autoExtractMemories?: boolean;
   speakAnswers?: boolean; voiceName?: string; voiceRate?: number; focusMinutes?: 25 | 50 | 90; nudges?: boolean; language?: "auto" | Lang;
@@ -45,6 +45,10 @@ interface AppStore {
   oauth: OAuthProvider[];
   /** False for an account made with Google/Apple that hasn't set a password. */
   hasPassword: boolean;
+  /** The account's email is confirmed (needed to join a company workspace by domain). */
+  emailVerified: boolean;
+  /** Two-factor sign-in is on for this account. */
+  twoFactor: boolean;
   rightPanel: boolean;
   sidebarCollapsed: boolean;
   paletteOpen: boolean;
@@ -80,6 +84,8 @@ export const useApp = create<AppStore>((set, get) => ({
   signupAllowed: true,
   oauth: [],
   hasPassword: true,
+  emailVerified: false,
+  twoFactor: false,
   rightPanel: stored("orbital.rightPanel", true),
   sidebarCollapsed: stored("orbital.sidebarCollapsed", false),
   paletteOpen: false,
@@ -93,7 +99,7 @@ export const useApp = create<AppStore>((set, get) => ({
     // The account's language wins over this device's: switch and reload once if they differ (e.g. a new device).
     const lang = me.preferences?.language;
     if (lang && lang !== languagePref()) { setLanguage(lang); location.reload(); return; }
-    set({ loaded: true, chooseWorkspace, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null, oauth: me.oauth ?? [], hasPassword: me.hasPassword !== false });
+    set({ loaded: true, chooseWorkspace, user: me.user, ai: me.ai, prefs: me.preferences ?? {}, signupAllowed: me.signupAllowed, workspaces, workspace: current, desktop: !!me.desktop, firstRun: !!me.firstRun, downloadUrl: me.downloadUrl ?? "", serverAdmin: !!me.serverAdmin, server: me.server ?? null, oauth: me.oauth ?? [], hasPassword: me.hasPassword !== false, emailVerified: !!me.emailVerified, twoFactor: !!me.twoFactor });
   },
   async setPrefs(p) {
     set({ prefs: { ...get().prefs, ...p } });

@@ -61,11 +61,16 @@ export function oauthErrorMessage(code: string | null): string | null {
     case "already_linked": return tx("You already have one connected. Disconnect it first to use a different one.");
     case "wrong_account": return tx("That's a different account from the one connected here.");
     case "oauth_unavailable": return tx("That sign-in method isn't available here.");
+    case "sso_required": return tx("Your company requires signing in with your company account. Use Sign in with SSO.");
+    case "domain_not_verified": return tx("Your company's sign-in vouched for an email address this workspace doesn't cover.");
+    case "sso_off": return tx("Company sign-in is turned off for this workspace. Ask your IT team.");
+    case "deactivated": return tx("Your company has turned off your access to this workspace.");
+    case "bad_token": return tx("Your company's sign-in answer couldn't be verified. Please try again, or ask your IT team.");
     default: return tx("Signing in didn't work. Please try again in a moment.");
   }
 }
 
-type OAuthReturn = { error: string | null; connected: OAuthProvider | null; reauth: OAuthProvider | null; then: string | null };
+type OAuthReturn = { error: string | null; twoFactor: boolean; connected: OAuthProvider | null; reauth: OAuthProvider | null; then: string | null };
 let taken: OAuthReturn | null = null;
 /**
  * Reads ?oauth_error / ?connected / ?reauth, then removes them from the address bar. Coming back from
@@ -74,9 +79,9 @@ let taken: OAuthReturn | null = null;
 export function takeOAuthReturn(): OAuthReturn {
   if (taken) return taken;
   const q = new URLSearchParams(location.search);
-  const out: OAuthReturn = { error: q.get("oauth_error"), connected: q.get("connected") as OAuthProvider | null, reauth: q.get("reauth") as OAuthProvider | null, then: q.get("then") };
-  if (out.error || out.connected || out.reauth) {
-    for (const k of ["oauth_error", "connected", "reauth", "then"]) q.delete(k);
+  const out: OAuthReturn = { error: q.get("oauth_error") ?? q.get("sso_error"), twoFactor: q.get("twofactor") === "1", connected: q.get("connected") as OAuthProvider | null, reauth: q.get("reauth") as OAuthProvider | null, then: q.get("then") };
+  if (out.error || out.connected || out.reauth || out.twoFactor) {
+    for (const k of ["oauth_error", "sso_error", "twofactor", "connected", "reauth", "then"]) q.delete(k);
     const qs = q.toString();
     history.replaceState(history.state, "", location.pathname + (qs ? `?${qs}` : "") + location.hash);
   }

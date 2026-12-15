@@ -321,6 +321,66 @@ Prefix: `/api`
 | GET | /api/weather/places | `?q=` (2–100 chars) `&lang=en|es|fr|pt|de` → `[{name, region, country, lat, lon}]` (max 6). Cached 24 h. 30/min. |
 | GET | /api/weather | `?lat&lon&unit=c|f` → `{temperature, code (WMO), isDay, unit, high, low, timezone}`. Coordinates rounded to 0.01°; cached 10 min. 502 `weather_unavailable` when Open-Meteo is down. |
 
+## Identity: email confirmation and two-factor sign-in
+
+Prefix: `/api/auth`
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | /login, /signup, /reset | When the account has two-factor sign-in, these return `{twoFactor: true}` and set a short-lived second-step cookie instead of signing in. |
+| POST | /login/2fa | `{code}` (6 digits) or `{recovery}`. 401 `bad_code`, 401 `mfa_expired` (start again). A code works once. |
+| GET | /2fa | `{enabled, recoveryCodesLeft}` |
+| POST | /2fa/setup | `{password}` → `{secret, uri}` for the authenticator app. |
+| POST | /2fa/enable | `{code}` → `{recoveryCodes[10]}` (shown once). |
+| POST | /2fa/recovery-codes | `{code}` (a current authenticator code) → a fresh set; old codes stop working. |
+| POST | /2fa/disable | `{password, code}` (code may be a recovery code). |
+| POST | /verify-email/send | Emails a confirmation link. 503 `email_unavailable` when no email service is set up; nothing is claimed as sent. |
+| POST | /verify-email | `{token}` → confirms the address the link was sent to. |
+
+## Company sign-in (SSO)
+
+Prefix: `/api/auth/sso`. Only people whose email domain the workspace has **verified** can sign in this way.
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | /check | `{email}` → `{sso: boolean}` |
+| POST | /start | `{email}` → `{url}` of the identity provider. |
+| GET | /oidc/callback | OpenID Connect return (state, nonce, PKCE checked). |
+| POST | /saml/acs | SAML response (signed assertion and matching InResponseTo required). |
+| GET | /saml/:workspaceId/metadata | Service-provider metadata XML for the IdP admin. |
+
+Errors return to `/login?sso_error=<code>`.
+
+## Company administration
+
+Prefix: `/api`; header `X-Orbital-Workspace`.
+
+| Method | Path | Role | Notes |
+|---|---|---|---|
+| GET / POST | /workspace/domains | admin | Add `{domain}` → a TXT record to publish: `_orbital-verification.<domain>` = `orbital-verification=<token>`. |
+| POST | /workspace/domains/:id/verify | admin | Looks up the TXT record. |
+| PATCH / DELETE | /workspace/domains/:id | admin | `{autoJoin, joinRole: member|viewer}` |
+| GET | /workspaces/joinable | signed in | Companies that verified your confirmed email's domain with auto-join on. |
+| POST | /workspaces/:id/join | signed in | |
+| GET / PATCH | /workspace/policies | admin (legal hold: owner) | `{require2fa, enforceSso, legalHold, retention: {conversationsDays}, ai: {enabled, monthlyTokens, redactPii}}`. Departments inherit the company's hold and AI rules. |
+| GET / PUT / DELETE | /workspace/sso | owner to change | OIDC `{issuer, clientId, clientSecret}` or SAML `{idpEntityId, idpSsoUrl, idpCert}`; `{enabled, defaultRole}`. The secret is never returned. |
+| GET / POST / DELETE | /workspace/scim-tokens | owner to create | Tokens start `orbscim_`; shown once. Needs a verified domain. |
+| GET / POST | /workspace/departments | admin | Departments are workspaces under the company. |
+| POST | /workspace/department-members | admin | `{departmentId, userId, role}` (company members only). |
+| GET | /workspace/company-members | admin | |
+| GET | /workspace/overview | admin | People, activity, 2FA coverage, AI spend, content counts, security switches, recent audit events. |
+| POST | /import | admin | Multipart `file` = an Orbital export (JSON). Adds copies; nothing is overwritten. 100 MB. |
+| GET | /admin/errors | server admin | Recent server errors (paths with ids replaced, messages redacted). |
+| GET | /public/status | public | `{status, components: {app, database, ai, email}, serverErrorsLastHour}` |
+
+Workspace rules: legal hold → deletes return 423 `legal_hold`; required 2FA → 403 `2fa_required` until the member turns it on; AI off → 403 `ai_disabled`; allowance used → 429 `ai_budget`.
+
+## SCIM 2.0 provisioning
+
+Base: `/scim/v2`, `Authorization: Bearer orbscim_…`. 600 requests/min per token.
+`ServiceProviderConfig`, `ResourceTypes`, `Schemas`, and `Users` (list with `filter=userName eq "…"`, GET, POST, PUT, PATCH, DELETE).
+Only addresses on the workspace's verified domains can be provisioned. Deactivating or deleting removes the person from the workspace and its departments and signs them out; the Orbital account itself is never deleted. Groups return 501.
+
 ## Token API (`/api/v1`)
 
 For scripts and integrations. Authenticate with `Authorization: Bearer <token>` (create tokens in Settings →

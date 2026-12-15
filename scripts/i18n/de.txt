@@ -2328,3 +2328,172 @@
 5348|Betrachter
 5349|Du bist {name} als {role} beigetreten
 5350|Dein privater Arbeitsbereich wird nie geteilt. In einem Team-Arbeitsbereich sehen alle das gemeinsame Wissen, die Projekte und Recherchen; die Unterhaltungen jeder Person bleiben privat. Inhaber und Admins verwalten Mitglieder und Rollen unter Team.
+5351|1 Mitglied
+5352|ACS-URL
+5353|KI-Funktionen
+5354|KI-Funktionen sind an
+5355|KI in diesem Monat
+5356|Aktiv in 30 Tagen
+5357|Domain hinzufügen
+5358|Personen hinzufügen
+5359|Personen zur Abteilung hinzufügen
+5360|Fügen Sie diesen TXT-Eintrag bei Ihrem DNS-Anbieter hinzu und wählen Sie dann Jetzt prüfen:
+5361|Hinzugefügt
+5362|Nach Ihrem Passwort fragt Orbital nach einem Code aus einer Authenticator-App auf Ihrem Telefon (etwa 1Password, Google Authenticator oder Microsoft Authenticator).
+5363|App und API
+5364|Authentifizierungscode
+5365|Automatische Bereitstellung (SCIM)
+5366|Scannen klappt nicht? Geben Sie stattdessen diesen Schlüssel ein:
+5367|Zertifikat gültig bis {date}
+5368|Geprüft
+5369|Jemanden aus dem Unternehmen wählen…
+5370|Client-ID
+5371|Client-Secret
+5372|Client-Secret (leer lassen, um den gespeicherten zu behalten)
+5373|Code aus Ihrer App oder ein Wiederherstellungscode
+5374|Unternehmensanmeldung
+5375|Unternehmensanmeldung (SSO)
+5376|Unternehmensanmeldung ist aus
+5377|Unternehmensanmeldung ist an
+5378|Die Unternehmensanmeldung ist für diesen Arbeitsbereich ausgeschaltet. Fragen Sie Ihr IT-Team.
+5379|Bestätigungslink gesendet. Sehen Sie in Ihrem Posteingang nach.
+5380|E-Mail wird bestätigt…
+5381|Verbinden Sie Okta, Microsoft Entra ID, Google Workspace, OneLogin oder jeden Identitätsanbieter mit OpenID Connect oder SAML 2.0. Es gilt nur für Ihre verifizierten Domains.
+5382|Weiter zu Orbital
+5383|Kopieren Sie jetzt Ihr SCIM-Token
+5384|SCIM-Token erstellen
+5385|Abteilung erstellen
+5386|Tage
+5387|Unterhaltungen löschen nach
+5388|Name der Abteilung
+5389|Name der Abteilung, z. B. Finanzen
+5390|Abteilungs-Arbeitsbereich · Sie sind {role}
+5391|Abteilungen
+5392|Domain
+5393|Domain verifiziert
+5394|Domains, Unternehmensanmeldung und Bereitstellung werden im Arbeitsbereich des Unternehmens festgelegt; diese Abteilung folgt ihnen.
+5395|E-Mail-Adressen, Telefonnummern, Kartennummern, US-Sozialversicherungsnummern und IBANs werden vor dem Senden ersetzt. Namen in normalem Text sowie angehängte Bilder oder PDFs bleiben unverändert.
+5396|E-Mail bestätigt
+5397|E-Mail-Versand
+5398|E-Mail-Domains
+5399|Geben Sie einen der Wiederherstellungscodes ein, die Sie beim Einschalten der Zwei-Faktor-Anmeldung gespeichert haben. Jeder funktioniert einmal.
+5400|Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.
+5401|Entitäts-ID
+5402|Alles funktioniert.
+5403|Persönliche Daten vor dem KI-Anbieter verbergen
+5404|Ich habe sie gespeichert
+5405|Entitäts-ID des Identitätsanbieters (Aussteller), optional
+5406|Der Import fügt diesem Arbeitsbereich eine Kopie der Notizen, Dateitexte, Projekte, Aufgaben, Erinnerungen und Ihrer Unterhaltungen eines Exports hinzu. Hier wird nichts geändert oder entfernt.
+5407|Export importieren…
+5408|Aussteller-URL
+5409|Aussteller-URL, z. B. https://ihrefirma.okta.com
+5410|Wissenselemente
+5411|Leer lassen, um sie zu behalten. Mindestens 7 Tage. Wird alle 6 Stunden geprüft.
+5412|Rechtliche Aufbewahrung
+5413|Personen mit dieser Domain beitreten lassen
+5414|Telefon verloren? Wiederherstellungscode verwenden
+5415|Neue Codes erstellen
+5416|Metadaten-URL
+5417|Monatliches KI-Kontingent
+5418|Erfordert eine verifizierte Domain.
+5419|Neue Personen treten als Mitglieder bei
+5420|Neue Personen treten als Betrachter bei
+5421|Neue Wiederherstellungscodes
+5422|Noch keine Abteilungen.
+5423|Auf diesem Server nicht eingerichtet
+5424|Nicht eingerichtet. Ein Inhaber kann es einrichten.
+5425|Funktioniert nicht
+5426|Nichts im Arbeitsbereich kann gelöscht werden, und Aufbewahrungsregeln pausieren, bis ein Inhaber die Aufbewahrung aufhebt.
+5427|OpenID Connect
+5428|Orbital-Exportdatei
+5429|Orbital ist gerade nicht erreichbar.
+5430|Orbital-Status
+5431|Personen mit einer E-Mail einer verifizierten Domain müssen sich über Ihren Identitätsanbieter anmelden. Inhaber können weiter ihr Passwort nutzen, damit ein gestörter Anbieter Sie nie aussperrt.
+5432|Wer sie nicht hat, muss sie einschalten, bevor er diesen Arbeitsbereich öffnen kann.
+5433|Person
+5434|Richtlinien
+5435|Schützen Sie Ihr Konto mit einem zweiten Schritt bei der Anmeldung.
+5436|Protokoll
+5437|Weisen Sie mit einem DNS-Eintrag nach, dass Ihrem Unternehmen die E-Mail-Domain gehört. Dann können Personen mit einer bestätigten Adresse dort beitreten, und Unternehmensanmeldung und Bereitstellung gelten für sie.
+5438|QR-Code für Ihre Authenticator-App
+5439|Letzte Aktivität
+5440|Wiederherstellungscode
+5441|Wiederherstellungscodes
+5442|Weiterleitungs-URI
+5443|Unternehmensanmeldung entfernen? Personen melden sich wieder mit Passwort oder Google/Apple an.
+5444|{domain} entfernen? Unternehmensanmeldung und Bereitstellung gelten dann nicht mehr dafür.
+5445|Unternehmensanmeldung (SSO) verlangen
+5446|Zwei-Faktor-Anmeldung verlangen
+5447|Vom Arbeitsbereich des Unternehmens verlangt.
+5448|1 Element wiederhergestellt
+5449|{n} Elemente wiederhergestellt
+5450|Dieses Token widerrufen? Ihr Identitätsanbieter synchronisiert sofort keine Personen mehr.
+5451|Rolle für neue Personen
+5452|Rolle beim Beitritt
+5453|Regeln für alle in diesem Arbeitsbereich. Die Regeln eines Unternehmens gelten auch für seine Abteilungen.
+5454|SAML 2.0
+5455|SCIM-Basis-URL
+5456|Bewahren Sie sie sicher auf, etwa in einem Passwort-Manager. Wenn Sie Ihr Telefon verlieren, meldet jeder Code Sie einmal an. Sie werden nicht erneut angezeigt.
+5457|Scannen Sie dies mit Ihrer Authenticator-App und geben Sie dann den angezeigten 6-stelligen Code ein.
+5458|Sicherheit & Anmeldung
+5459|Sicherheit auf einen Blick
+5460|Bestätigungslink senden
+5461|Senden Sie die E-Mail-Adresse als NameID (oder als E-Mail-Attribut). Assertions müssen signiert sein.
+5462|Getrennte Arbeitsbereiche im Unternehmen für Gruppen wie Finanzen, Personal oder Recht. Nur ihre Mitglieder und die Administratoren des Unternehmens können sie öffnen, und es gelten die Richtlinien des Unternehmens.
+5463|Unternehmensanmeldung einrichten
+5464|Mit SSO anmelden
+5465|Anmelde-URL
+5466|Anmelde-URL (SSO-URL) Ihres Identitätsanbieters
+5467|Signaturzertifikat
+5468|Signaturzertifikat (leer lassen, um das gespeicherte zu behalten)
+5469|Langsam oder teilweise funktionsfähig
+5470|Manches ist langsam oder funktioniert nur teilweise.
+5471|Danke. Wenn Ihr Unternehmen Orbital nutzt, können Sie jetzt über das Arbeitsbereich-Menü beitreten.
+5472|Sie brauchen eine bestätigte E-Mail. Den Arbeitsbereich finden sie unter Einstellungen → Sicherheit.
+5473|Es wird nur dieses eine Mal angezeigt. Fügen Sie beides in die Bereitstellungseinstellungen Ihres Identitätsanbieters ein.
+5474|Dieser Link ist unvollständig. Öffnen Sie ihn erneut aus der E-Mail.
+5475|Auf diesem Server muss ORBITAL_PUBLIC_URL gesetzt sein, bevor die Unternehmensanmeldung genutzt werden kann.
+5476|Tokens pro Monat
+5477|Ausschalten
+5478|Zwei-Faktor-Anmeldung ausschalten
+5479|Einschalten
+5480|Jetzt einschalten
+5481|Zwei-Faktor-Anmeldung einschalten
+5482|Schalten Sie zuerst die Zwei-Faktor-Anmeldung für Ihr eigenes Konto ein (Einstellungen → Sicherheit).
+5483|Zwei-Faktor verpflichtend
+5484|Zwei-Faktor-Anmeldung
+5485|Zwei-Faktor-Anmeldung ist aus
+5486|Zwei-Faktor-Anmeldung ist an.
+5487|Authenticator-App verwenden
+5488|Verwenden Sie Ihre geschäftliche E-Mail. Sie werden zur Anmeldeseite Ihres Unternehmens weitergeleitet.
+5489|Wert
+5490|Verifizierte Domains
+5491|Bestätigen
+5492|Wir konnten Ihre E-Mail nicht bestätigen
+5493|Was Ihr Identitätsanbieter von Orbital braucht
+5494|Wenn aus, kann hier niemand Orbital fragen, recherchieren oder zusammenfassen. Notizen, Projekte und Suche funktionieren weiter.
+5495|Ohne Zwei-Faktor-Anmeldung ({n})
+5496|Funktioniert
+5497|Sie sind {name} beigetreten
+5498|Ihr Konto ist dann nur durch Ihr Passwort geschützt.
+5499|Ihr Unternehmen
+5500|Ihr Unternehmen hat Ihren Zugang zu diesem Arbeitsbereich ausgeschaltet.
+5501|Ihr Unternehmen verlangt die Anmeldung mit Ihrem Unternehmenskonto. Verwenden Sie Mit SSO anmelden.
+5502|Die Antwort der Unternehmensanmeldung konnte nicht überprüft werden. Versuchen Sie es erneut oder fragen Sie Ihr IT-Team.
+5503|Die Unternehmensanmeldung hat eine E-Mail-Adresse bestätigt, die dieser Arbeitsbereich nicht abdeckt.
+5504|Ihr Identitätsanbieter fügt Personen hinzu, wenn ihnen Orbital zugewiesen wird, und entfernt sie, wenn sie gehen. Das Entfernen nimmt ihnen den Zugang hier und meldet sie ab; ihr eigenes Orbital-Konto und ihr persönlicher Arbeitsbereich bleiben.
+5505|Ihre alten Wiederherstellungscodes funktionieren nicht mehr. Geben Sie zum Fortfahren einen Code aus Ihrer Authenticator-App ein.
+5506|Administrator
+5507|bald neue erstellen
+5508|Mitglied
+5509|kein Limit
+5510|aus
+5511|widerrufen
+5512|Betrachter
+5513|wartet auf DNS
+5514|{a} Administratoren · {v} Betrachter
+5515|{n} Mitglieder
+5516|{n} von {t}
+5517|{n} Anfragen
+5518|{n} unbenutzte Wiederherstellungscodes
+5519|Zurück zur Anmeldung

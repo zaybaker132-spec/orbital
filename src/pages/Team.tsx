@@ -8,8 +8,9 @@ import { usePanel, toast, toastError } from "@/state/ui";
 import { Badge, Button, Dialog, Empty, IconButton, Input, PageHeader, Select, Tabs, Textarea } from "@/components/ui";
 import { timeAgo } from "@/lib/format";
 import { locale, tx } from "@/i18n";
+import { Departments, Overview, SecurityAdmin } from "./TeamAdmin";
 
-type Tab = "members" | "context" | "api" | "audit";
+type Tab = "members" | "context" | "overview" | "security" | "departments" | "api" | "audit";
 
 export function TeamPage() {
   const ws = useApp((s) => s.workspace);
@@ -22,14 +23,20 @@ export function TeamPage() {
     return <Empty title={tx("Teams live in business workspaces")}>{tx("Create a business workspace from the workspace menu at the top of the sidebar to invite your team, share knowledge, and run automations.")}</Empty>;
   }
   const tabs: { value: Tab; label: string }[] = [{ value: "members", label: "Members" }, { value: "context", label: "Business context" }];
+  if (can.admin) tabs.unshift({ value: "overview", label: "Overview" });
+  if (can.admin) tabs.push({ value: "security", label: "Security & sign-in" });
+  if (!ws.parent_id) tabs.push({ value: "departments", label: "Departments" });
   if (can.admin) tabs.push({ value: "api", label: "API & integrations" }, { value: "audit", label: "Audit log" });
   return (
     <div className="flex h-full flex-col">
-      <PageHeader title={ws.name} subtitle={tx("Business workspace · you are {role}", { role: ws.role })} />
+      <PageHeader title={ws.name} subtitle={ws.parent_id ? tx("Department workspace · you are {role}", { role: ws.role }) : tx("Business workspace · you are {role}", { role: ws.role })} />
       <Tabs className="mx-8" value={tab} onChange={(t) => setParams(t === "members" ? {} : { tab: t })} tabs={tabs} />
       <div className="min-h-0 flex-1 overflow-y-auto px-8 pb-16 pt-5">
         {tab === "members" && <Members />}
         {tab === "context" && <Context />}
+        {tab === "overview" && can.admin && <Overview />}
+        {tab === "security" && can.admin && <SecurityAdmin />}
+        {tab === "departments" && !ws.parent_id && <Departments />}
         {tab === "api" && can.admin && <ApiTokens />}
         {tab === "audit" && can.admin && <Audit />}
       </div>

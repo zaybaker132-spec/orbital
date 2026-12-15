@@ -202,7 +202,7 @@ enterprise.get("/workspace/sso", requireRole("admin"), ah(async (req, res) => {
 const httpsUrl = z.string().trim().max(500).refine((s) => { try { const u = new URL(s); return u.protocol === "https:" || (process.env.ORBITAL_SSO_ALLOW_HTTP === "true" && u.protocol === "http:"); } catch { return false; } }, "Use an https:// address");
 const SsoInput = z.discriminatedUnion("protocol", [
   z.object({ protocol: z.literal("oidc"), issuer: httpsUrl, clientId: z.string().trim().min(1).max(300), clientSecret: z.string().max(2000).optional(), enabled: z.boolean().optional(), defaultRole: z.enum(["member", "viewer"]).optional() }).strict(),
-  z.object({ protocol: z.literal("saml"), idpEntityId: z.string().trim().max(500).optional(), idpSsoUrl: httpsUrl, certificate: z.string().max(20_000), enabled: z.boolean().optional(), defaultRole: z.enum(["member", "viewer"]).optional() }).strict(),
+  z.object({ protocol: z.literal("saml"), idpEntityId: z.string().trim().max(500).optional(), idpSsoUrl: httpsUrl, certificate: z.string().max(20_000).optional(), enabled: z.boolean().optional(), defaultRole: z.enum(["member", "viewer"]).optional() }).strict(),
 ]);
 
 enterprise.put("/workspace/sso", requireRole("owner"), ah(async (req, res) => {
@@ -225,12 +225,14 @@ enterprise.put("/workspace/sso", requireRole("owner"), ah(async (req, res) => {
        ON CONFLICT (workspace_id) DO UPDATE SET protocol='oidc', issuer=$2, client_id=$3, client_secret=$4, idp_entity_id=NULL, idp_sso_url=NULL, idp_cert=NULL, enabled=$5, default_role=$6, updated_at=now()`,
       [ws(req), b.issuer.replace(/\/$/, ""), b.clientId, secret, !!b.enabled, b.defaultRole ?? "member"]);
   } else {
-    checkCert(b.certificate);
+    const certificate = b.certificate?.trim() || (cur?.protocol === "saml" ? cur.idp_cert : null);
+    if (!certificate) throw new HttpError(400, "Paste the signing certificate from your identity provider.", "bad_cert");
+    checkCert(certificate);
     await db().query(
       `INSERT INTO workspace_sso(workspace_id, protocol, issuer, client_id, client_secret, idp_entity_id, idp_sso_url, idp_cert, enabled, default_role, updated_at)
        VALUES ($1,'saml',NULL,NULL,NULL,$2,$3,$4,$5,$6,now())
        ON CONFLICT (workspace_id) DO UPDATE SET protocol='saml', issuer=NULL, client_id=NULL, client_secret=NULL, idp_entity_id=$2, idp_sso_url=$3, idp_cert=$4, enabled=$5, default_role=$6, updated_at=now()`,
-      [ws(req), b.idpEntityId || null, b.idpSsoUrl, b.certificate.trim(), !!b.enabled, b.defaultRole ?? "member"]);
+      [ws(req), b.idpEntityId || null, b.idpSsoUrl, certificate, !!b.enabled, b.defaultRole ?? "member"]);
   }
   if (!b.enabled) await db().query("UPDATE workspaces SET settings = settings - 'enforceSso' WHERE id=$1", [ws(req)]);
   const { clientSecret: _s, certificate: _c, ...safe } = b as any;

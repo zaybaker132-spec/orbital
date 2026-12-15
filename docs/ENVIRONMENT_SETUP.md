@@ -46,6 +46,7 @@ Against real Postgres: `TEST_DATABASE_URL=postgres://… npx tsx --test server/t
 | `LOG_FORMAT` / `LOG_LEVEL` | json / info | Log output |
 | `ORBITAL_RUN_JOBS` | true | Background work in this process; with several instances it's safe everywhere, but you may keep it on one |
 | `ORBITAL_FORCE_HTTPS` | on with https public URL | Override https enforcement |
+| `ORBITAL_SSO_ALLOW_HTTP` | unset | Tests only: lets company sign-in talk to an `http://` identity provider. Never set in production |
 | `SESSION_TTL_DAYS` | 30 | Session lifetime |
 | `MAX_UPLOAD_MB` | 25 | Upload size limit |
 | `ANTHROPIC_MODEL` | claude-opus-5-5 | Model for AI features |

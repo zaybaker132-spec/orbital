@@ -12,6 +12,7 @@ import { useLiveEvents } from "./state/events";
 import { Shell } from "./components/Shell";
 import { Pulse } from "./components/ui";
 import { AuthPage } from "./pages/Auth";
+import { StatusPage, VerifyEmailPage } from "./pages/PublicPages";
 import { ChatPage } from "./pages/Chat";
 import { NotFoundPage } from "./pages/NotFound";
 import { isAppRoute } from "@shared/routes";
@@ -89,6 +90,9 @@ function AppRoutes() {
   if (!loaded) return <div className="flex h-full items-center justify-center bg-black"><Pulse /></div>;
   // A password reset link works whether or not this browser is signed in.
   if (loc.pathname === "/reset-password") return <AuthPage />;
+  // Confirming an email and the status page work whether or not this browser is signed in.
+  if (loc.pathname === "/verify-email") return <VerifyEmailPage />;
+  if (loc.pathname === "/status") return <StatusPage />;
   if (!user) {
     // Signed out: the waitlist is the front door (the desktop app goes straight to sign-in).
     if (loc.pathname === "/" && !desktop) return <Suspense fallback={<div className="h-full bg-black" />}><WaitlistPage /></Suspense>;

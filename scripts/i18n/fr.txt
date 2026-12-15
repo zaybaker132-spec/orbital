@@ -2328,3 +2328,172 @@
 5348|Lecteur
 5349|Vous avez rejoint {name} en tant que {role}
 5350|Votre espace privé n'est jamais partagé. Dans un espace d'équipe, chacun voit les connaissances, projets et recherches partagés ; les conversations de chacun restent privées. Les propriétaires et administrateurs gèrent les membres et les rôles dans Équipe.
+5351|1 membre
+5352|URL ACS
+5353|Fonctions d'IA
+5354|Les fonctions d'IA sont activées
+5355|IA ce mois-ci
+5356|Actifs sur 30 jours
+5357|Ajouter un domaine
+5358|Ajouter des personnes
+5359|Ajouter des personnes au service
+5360|Ajoutez cet enregistrement TXT chez votre fournisseur DNS, puis choisissez Vérifier maintenant :
+5361|Ajouté
+5362|Après votre mot de passe, Orbital demandera un code d'une application d'authentification sur votre téléphone (comme 1Password, Google Authenticator ou Microsoft Authenticator).
+5363|Application et API
+5364|Code d'authentification
+5365|Provisionnement automatique (SCIM)
+5366|Impossible de le scanner ? Saisissez plutôt cette clé :
+5367|Certificat valable jusqu'au {date}
+5368|Vérifié
+5369|Choisissez quelqu'un de l'entreprise…
+5370|ID client
+5371|Secret client
+5372|Secret client (laisser vide pour garder celui enregistré)
+5373|Code de votre application ou code de récupération
+5374|Connexion d'entreprise
+5375|Connexion d'entreprise (SSO)
+5376|La connexion d'entreprise est désactivée
+5377|La connexion d'entreprise est activée
+5378|La connexion d'entreprise est désactivée pour cet espace. Demandez à votre équipe informatique.
+5379|Lien de confirmation envoyé. Consultez votre boîte de réception.
+5380|Confirmation de votre e-mail…
+5381|Connectez Okta, Microsoft Entra ID, Google Workspace, OneLogin ou tout fournisseur d'identité compatible OpenID Connect ou SAML 2.0. Seuls vos domaines vérifiés sont couverts.
+5382|Continuer vers Orbital
+5383|Copiez votre jeton SCIM maintenant
+5384|Créer un jeton SCIM
+5385|Créer un service
+5386|Jours
+5387|Supprimer les conversations après
+5388|Nom du service
+5389|Nom du service, par ex. Finance
+5390|Espace de service · vous êtes {role}
+5391|Services
+5392|Domaine
+5393|Domaine vérifié
+5394|Les domaines, la connexion d'entreprise et le provisionnement se règlent dans l'espace de l'entreprise ; ce service les suit.
+5395|Les adresses e-mail, numéros de téléphone, numéros de carte, numéros de sécurité sociale américains et IBAN sont remplacés avant tout envoi. Les noms dans le texte et les images ou PDF joints ne sont pas modifiés.
+5396|E-mail confirmé
+5397|Envoi des e-mails
+5398|Domaines de messagerie
+5399|Saisissez l'un des codes de récupération enregistrés lors de l'activation de la connexion en deux étapes. Chacun ne sert qu'une fois.
+5400|Saisissez le code à 6 chiffres de votre application d'authentification.
+5401|ID d'entité
+5402|Tout fonctionne.
+5403|Masquer les données personnelles au fournisseur d'IA
+5404|Je les ai enregistrés
+5405|ID d'entité du fournisseur d'identité (émetteur), facultatif
+5406|L'import ajoute à cet espace une copie des notes, du texte des fichiers, des projets, des tâches, des souvenirs et de vos conversations d'un export. Rien ici n'est modifié ni supprimé.
+5407|Importer un export…
+5408|URL de l'émetteur
+5409|URL de l'émetteur, par ex. https://votreentreprise.okta.com
+5410|Éléments de connaissance
+5411|Laissez vide pour les garder. Au moins 7 jours. Vérifié toutes les 6 heures.
+5412|Conservation légale
+5413|Laisser rejoindre les personnes de ce domaine
+5414|Téléphone perdu ? Utilisez un code de récupération
+5415|Créer de nouveaux codes
+5416|URL des métadonnées
+5417|Quota mensuel d'IA
+5418|Nécessite un domaine vérifié.
+5419|Les nouveaux arrivent comme membres
+5420|Les nouveaux arrivent comme lecteurs
+5421|Nouveaux codes de récupération
+5422|Aucun service pour l'instant.
+5423|Non configuré sur ce serveur
+5424|Non configuré. Un propriétaire peut le configurer.
+5425|Ne fonctionne pas
+5426|Rien dans l'espace ne peut être supprimé et les règles de conservation sont suspendues jusqu'à ce qu'un propriétaire lève la conservation.
+5427|OpenID Connect
+5428|Fichier d'export Orbital
+5429|Orbital est injoignable pour le moment.
+5430|État d'Orbital
+5431|Les personnes ayant un e-mail d'un domaine vérifié doivent se connecter via votre fournisseur d'identité. Les propriétaires peuvent toujours utiliser leur mot de passe : une panne du fournisseur ne vous bloque jamais.
+5432|Les personnes qui ne l'ont pas devront l'activer avant d'ouvrir cet espace.
+5433|Personne
+5434|Règles
+5435|Protégez votre compte avec une deuxième étape à la connexion.
+5436|Protocole
+5437|Prouvez par un enregistrement DNS que votre entreprise possède son domaine de messagerie. Les personnes avec une adresse confirmée pourront alors rejoindre l'espace, et la connexion d'entreprise et le provisionnement les couvriront.
+5438|QR code pour votre application d'authentification
+5439|Activité récente
+5440|Code de récupération
+5441|Codes de récupération
+5442|URI de redirection
+5443|Supprimer la connexion d'entreprise ? Les personnes se reconnecteront avec leur mot de passe ou Google/Apple.
+5444|Supprimer {domain} ? La connexion d'entreprise et le provisionnement cesseront de le couvrir.
+5445|Exiger la connexion d'entreprise (SSO)
+5446|Exiger la connexion en deux étapes
+5447|Exigé par l'espace de l'entreprise.
+5448|1 élément restauré
+5449|{n} éléments restaurés
+5450|Révoquer ce jeton ? Votre fournisseur d'identité cessera immédiatement de synchroniser les personnes.
+5451|Rôle des nouveaux arrivants
+5452|Rôle à l'arrivée
+5453|Des règles pour tous dans cet espace. Les règles d'une entreprise s'appliquent aussi à ses services.
+5454|SAML 2.0
+5455|URL de base SCIM
+5456|Conservez-les en lieu sûr, comme un gestionnaire de mots de passe. Si vous perdez votre téléphone, chaque code vous connecte une fois. Ils ne seront plus affichés.
+5457|Scannez-le avec votre application d'authentification, puis saisissez le code à 6 chiffres affiché.
+5458|Sécurité et connexion
+5459|La sécurité en un coup d'œil
+5460|Envoyer le lien de confirmation
+5461|Envoyez l'adresse e-mail comme NameID (ou dans un attribut e-mail). Les assertions doivent être signées.
+5462|Des espaces distincts au sein de l'entreprise pour des équipes comme Finance, RH ou Juridique. Seuls leurs membres et les administrateurs de l'entreprise peuvent les ouvrir, et les règles de l'entreprise s'appliquent.
+5463|Configurer la connexion d'entreprise
+5464|Se connecter avec le SSO
+5465|URL de connexion
+5466|URL de connexion (URL SSO) de votre fournisseur d'identité
+5467|Certificat de signature
+5468|Certificat de signature (laisser vide pour garder celui enregistré)
+5469|Lent ou fonctionne en partie
+5470|Certaines choses sont lentes ou fonctionnent en partie.
+5471|Merci. Si votre entreprise utilise Orbital, vous pouvez maintenant rejoindre son espace depuis le menu des espaces.
+5472|Il leur faut un e-mail confirmé. Ils trouveront l'espace dans Réglages → Sécurité.
+5473|C'est la seule fois qu'il est affiché. Collez les deux dans les réglages de provisionnement de votre fournisseur d'identité.
+5474|Ce lien est incomplet. Ouvrez-le à nouveau depuis l'e-mail.
+5475|Ce serveur doit avoir ORBITAL_PUBLIC_URL défini avant de pouvoir utiliser la connexion d'entreprise.
+5476|Jetons par mois
+5477|Désactiver
+5478|Désactiver la connexion en deux étapes
+5479|Activer
+5480|Activer maintenant
+5481|Activer la connexion en deux étapes
+5482|Activez d'abord la connexion en deux étapes sur votre propre compte (Réglages → Sécurité).
+5483|Deux étapes obligatoires
+5484|Connexion en deux étapes
+5485|La connexion en deux étapes est désactivée
+5486|La connexion en deux étapes est activée.
+5487|Utiliser votre application d'authentification
+5488|Utilisez votre e-mail professionnel. Vous continuerez sur la page de connexion de votre entreprise.
+5489|Valeur
+5490|Domaines vérifiés
+5491|Vérifier
+5492|Nous n'avons pas pu confirmer votre e-mail
+5493|Ce dont votre fournisseur d'identité a besoin d'Orbital
+5494|Désactivé, personne ici ne peut interroger Orbital, lancer des recherches ou résumer. Les notes, projets et la recherche continuent de fonctionner.
+5495|Sans connexion en deux étapes ({n})
+5496|Fonctionne
+5497|Vous avez rejoint {name}
+5498|Votre compte ne sera protégé que par votre mot de passe.
+5499|Votre entreprise
+5500|Votre entreprise a désactivé votre accès à cet espace.
+5501|Votre entreprise exige la connexion avec votre compte d'entreprise. Utilisez Se connecter avec le SSO.
+5502|La réponse de la connexion de votre entreprise n'a pas pu être vérifiée. Réessayez ou demandez à votre équipe informatique.
+5503|La connexion de votre entreprise a certifié une adresse e-mail que cet espace ne couvre pas.
+5504|Votre fournisseur d'identité ajoute les personnes quand Orbital leur est attribué et les retire quand elles partent. Retirer quelqu'un supprime son accès ici et le déconnecte ; son propre compte Orbital et son espace personnel restent.
+5505|Vos anciens codes de récupération ne fonctionneront plus. Saisissez un code de votre application d'authentification pour continuer.
+5506|administrateur
+5507|créez-en bientôt de nouveaux
+5508|membre
+5509|sans limite
+5510|désactivé
+5511|révoqué
+5512|lecteur
+5513|en attente du DNS
+5514|{a} administrateurs · {v} lecteurs
+5515|{n} membres
+5516|{n} sur {t}
+5517|{n} requêtes
+5518|{n} codes de récupération inutilisés
+5519|Retour à la connexion
