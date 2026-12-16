@@ -1,13 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import { useResource } from "@/lib/resource";
 import { api } from "@/lib/api";
 import { toast, toastError } from "@/state/ui";
 import { Badge, Button, Input, Select } from "@/components/ui";
 import { tn, tx } from "@/i18n";
-
-type GroupT = (p: { id?: string; title: string; description?: string; children: ReactNode }) => JSX.Element;
-type RowT = (p: { label: string; children: ReactNode }) => JSX.Element;
+import { Group, Row } from "./layout";
 
 interface Pref { id: string; rule: string; topic: string; example: string; origin: "learned" | "stated" | "added"; timesSeen: number; active: boolean }
 interface Data { learning: boolean; max: number; preferences: Pref[] }
@@ -15,7 +13,7 @@ interface Data { learning: boolean; max: number; preferences: Pref[] }
 const ORIGIN: Record<Pref["origin"], string> = { learned: "Learned", stated: "You said", added: "You wrote" };
 
 /** Settings → How Orbital answers you: what it learned from the follow-ups you had to ask, and rules you add yourself. */
-export function AnswerStyleGroup({ Group, Row }: { Group: GroupT; Row: RowT }) {
+export function AnswerStyleGroup() {
   const { data, reload } = useResource<Data>("/answer-preferences");
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);

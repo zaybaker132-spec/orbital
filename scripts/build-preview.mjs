@@ -3,7 +3,7 @@ import { build } from "esbuild";
 import { copyFileSync } from "node:fs";
 await build({
   entryPoints: ["src/preview/main.ts"],
-  outfile: "preview-site/neural-core.js",
+  outfile: "marketing/preview-site/neural-core.js",
   bundle: true, format: "iife", minify: true, target: "es2020", legalComments: "none", logLevel: "info",
 });
-copyFileSync("preview-site/neural-core.js", "site/neural-core.js");
+copyFileSync("marketing/preview-site/neural-core.js", "site/neural-core.js");

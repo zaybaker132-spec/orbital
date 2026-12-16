@@ -6,3 +6,6 @@ dist
 release
 desktop-build
 public/ort
+
+# Full-size intro film (over GitHub's 100 MB limit); the 2x render is committed instead
+marketing/brand/orbital-board-intro.mp4

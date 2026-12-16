@@ -1,17 +1,15 @@
-import { useRef, useState, type ReactNode } from "react";
-import { ShieldCheck, Upload, Copy, Download } from "lucide-react";
+import { useState } from "react";
+import { ShieldCheck, Copy, Download } from "lucide-react";
 import { useApp } from "@/state/app";
 import { useResource } from "@/lib/resource";
 import { api } from "@/lib/api";
 import { toast, toastError } from "@/state/ui";
 import { Badge, Button, Dialog, Input } from "@/components/ui";
 import { tx } from "@/i18n";
-
-type GroupT = (p: { id?: string; title: string; description?: string; children: ReactNode }) => JSX.Element;
-type RowT = (p: { label: string; children: ReactNode }) => JSX.Element;
+import { Group, Row } from "./layout";
 
 /** Settings → Security: email confirmation, two-factor sign-in, recovery codes, company workspaces to join. */
-export function SecurityGroup({ Group, Row }: { Group: GroupT; Row: RowT }) {
+export function SecurityGroup() {
   const desktop = useApp((s) => s.desktop);
   const emailVerified = useApp((s) => s.emailVerified);
   const twoFactor = useApp((s) => s.twoFactor);
@@ -51,7 +49,7 @@ export function SecurityGroup({ Group, Row }: { Group: GroupT; Row: RowT }) {
           </p>
         )}
       </Row>
-      <JoinableRow Row={Row} />
+      <JoinableRow />
       <EnableTwoFactor open={dialog === "enable"} onClose={() => setDialog(null)} onDone={done} />
       <DisableTwoFactor open={dialog === "disable"} onClose={() => setDialog(null)} onDone={done} />
       <NewRecoveryCodes open={dialog === "codes"} onClose={() => { setDialog(null); reload(); }} />
@@ -60,7 +58,7 @@ export function SecurityGroup({ Group, Row }: { Group: GroupT; Row: RowT }) {
 }
 
 /** Company workspaces this person can join because of their confirmed work email. */
-function JoinableRow({ Row }: { Row: RowT }) {
+function JoinableRow() {
   const { data, reload } = useResource<{ verified: boolean; workspaces: { id: string; name: string; role: string; members: number }[] }>("/workspaces/joinable");
   if (!data?.workspaces.length) return null;
   const join = async (id: string) => {
@@ -203,28 +201,5 @@ function NewRecoveryCodes({ open, onClose }: { open: boolean; onClose: () => voi
         </form>
       )}
     </Dialog>
-  );
-}
-
-/** Restore an export into the current workspace (adds copies). */
-export function ImportButton() {
-  const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
-  const pick = async (file: File | undefined) => {
-    if (!file) return;
-    setBusy(true);
-    try {
-      const form = new FormData();
-      form.append("file", file);
-      const r = await api.upload<{ added: Record<string, number>; documentsQueued: number }>("/import", form);
-      const n = Object.values(r.added).reduce((a, b) => a + b, 0);
-      toast(n === 1 ? tx("Restored 1 item") : tx("Restored {n} items", { n: String(n) }));
-    } catch (e) { toastError(e); } finally { setBusy(false); if (input.current) input.current.value = ""; }
-  };
-  return (
-    <>
-      <input ref={input} type="file" accept="application/json,.json" className="hidden" onChange={(e) => pick(e.target.files?.[0])} aria-label={tx("Orbital export file")} />
-      <Button icon={<Upload size={14} />} loading={busy} onClick={() => input.current?.click()}>{tx("Import an export…")}</Button>
-    </>
   );
 }

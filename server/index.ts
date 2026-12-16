@@ -15,6 +15,7 @@ import { authRouter, api } from "./routes/core.js";
 import { workspace } from "./routes/workspace.js";
 import { business } from "./routes/business.js";
 import { answerStyle } from "./routes/answerStyle.js";
+import { account } from "./routes/account.js";
 import { enterprise } from "./routes/enterprise.js";
 import { scim } from "./routes/scim.js";
 import { v1 } from "./routes/v1.js";
@@ -145,6 +146,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api/public", waitlistPublic); // no account needed
   app.use("/api", api);
   app.use("/api", workspace);
+  app.use("/api", account);
   app.use("/api", business);
   app.use("/api", enterprise);
   app.use("/api", waitlistAdmin);

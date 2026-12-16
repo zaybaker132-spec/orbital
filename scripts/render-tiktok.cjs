@@ -1,4 +1,4 @@
-// Renders brand/tiktok.html frame by frame (1080×1920, 30 fps) and lays the audio under it:
+// Renders marketing/brand/tiktok.html frame by frame (1080×1920, 30 fps) and lays the audio under it:
 //   node scripts/render-tiktok.cjs <audio file> [output.mp4]
 // Optional: TIKTOK_STILLS="1,3,5" saves only those moments as JPGs next to the output (for a quick look).
 const { chromium } = require("playwright");
@@ -10,7 +10,7 @@ const { execFileSync } = require("child_process");
 const FPS = 30;
 const root = path.join(__dirname, "..");
 const audio = process.argv[2];
-const out = path.resolve(process.argv[3] || path.join(root, "brand", "orbital-tiktok.mp4"));
+const out = path.resolve(process.argv[3] || path.join(root, "marketing", "brand", "orbital-tiktok.mp4"));
 if (!audio) { console.error("usage: node scripts/render-tiktok.cjs <audio file> [output.mp4]"); process.exit(1); }
 
 // Loudness per video frame (0..1), so the Core's voice state can follow the music.
@@ -29,7 +29,7 @@ function envelope(file, seconds) {
 (async () => {
   const b = await chromium.launch();
   const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.goto("file://" + path.join(root, "brand", "tiktok.html") + "?render=1");
+  await page.goto("file://" + path.join(root, "marketing", "brand", "tiktok.html") + "?render=1");
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   await page.evaluate(() => document.fonts.ready);
   const duration = await page.evaluate(() => window.DURATION);
