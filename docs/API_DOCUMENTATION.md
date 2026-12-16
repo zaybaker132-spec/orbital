@@ -381,6 +381,22 @@ Base: `/scim/v2`, `Authorization: Bearer orbscim_…`. 600 requests/min per toke
 `ServiceProviderConfig`, `ResourceTypes`, `Schemas`, and `Users` (list with `filter=userName eq "…"`, GET, POST, PUT, PATCH, DELETE).
 Only addresses on the workspace's verified domains can be provisioned. Deactivating or deleting removes the person from the workspace and its departments and signs them out; the Orbital account itself is never deleted. Groups return 501.
 
+## Answer preferences
+
+Prefix: `/api`. Personal to the signed-in person, in every workspace.
+
+After each chat reply, Orbital looks at the turn before it. If the person had to ask for something the previous answer should have included (for example how to cite a quote they were just given), or said how they want answers from now on, a short rule is saved. Active rules (up to 25) are added to the chat's instructions on every later answer. They describe what to include and how to format it; they never override Orbital's rules and never permit invented sources. Rules are plain text, capped at 60 per person; the least-used learned rule makes room for a new one.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | /answer-preferences | `{learning, max, preferences: [{id, rule, topic, example, origin: learned|stated|added, timesSeen, active}]}` |
+| POST | /answer-preferences | `{rule, topic?}` (3–240 chars). |
+| PATCH | /answer-preferences/:id | `{rule?, topic?, active?}`. Editing the wording makes it the person's own (`origin: added`); later reinforcement keeps their wording. |
+| DELETE | /answer-preferences/:id, /answer-preferences | One, or all. |
+| PUT | /preferences | `{learnAnswerStyle: false}` stops learning; existing rules are still used until switched off. |
+
+Live event `{type: "style", rule, reinforced}` goes only to that person's windows.
+
 ## Token API (`/api/v1`)
 
 For scripts and integrations. Authenticate with `Authorization: Bearer <token>` (create tokens in Settings →

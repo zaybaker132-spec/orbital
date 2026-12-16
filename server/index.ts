@@ -14,6 +14,7 @@ import { aiStatus } from "./ai/provider.js";
 import { authRouter, api } from "./routes/core.js";
 import { workspace } from "./routes/workspace.js";
 import { business } from "./routes/business.js";
+import { answerStyle } from "./routes/answerStyle.js";
 import { enterprise } from "./routes/enterprise.js";
 import { scim } from "./routes/scim.js";
 import { v1 } from "./routes/v1.js";
@@ -158,6 +159,7 @@ export async function createApp(opts: { jobs?: boolean } = {}) {
   app.use("/api", media);
   app.use("/api", plan);
   app.use("/api", schoolCalendar);
+  app.use("/api", answerStyle);
   app.use("/api", (_req, _res, next) => next(new HttpError(404, "Not found", "not_found")));
 
   const dist = config.staticDir;

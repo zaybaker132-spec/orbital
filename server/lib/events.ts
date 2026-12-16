@@ -20,7 +20,9 @@ export type OrbitalEvent =
   | { type: "doc.comments"; docId: string }
   | { type: "doc.meta"; docId: string }
   /** Personal: delivered only to the windows of `userId`. */
-  | { type: "reminder"; userId: string; id: string; title: string; note: string; link: string | null };
+  | { type: "reminder"; userId: string; id: string; title: string; note: string; link: string | null }
+  /** Personal: Orbital learned (or was reminded of) how this person likes answers. */
+  | { type: "style"; userId: string; rule: string; reinforced: boolean };
 
 interface Client { res: Response; userId: string }
 const clients = new Map<string, Set<Client>>();

@@ -20,10 +20,11 @@ import { oauthErrorMessage, oauthStartUrl, PROVIDER_LABEL, ProviderIcon, takeOAu
 import type { OAuthProvider } from "@/state/app";
 import { useLightTheme } from "@/lib/theme";
 import { ImportButton, SecurityGroup } from "@/components/SecuritySettings";
+import { AnswerStyleGroup } from "@/components/AnswerStyle";
 import { ACCENTS, ACCENT_HEX, CORE_PALETTES, CORE_PALETTE_STOPS, NAV_KEYS, type Accent, type CorePalette, type Environment, type NavKey } from "../../shared/environment";
 
 const SECTIONS = [
-  ["account", "Account"], ["security", "Security"], ["workspace", "Workspace"], ["ai", "AI & research"], ["voice", "Voice"], ["reminders", "Reminders & focus"],
+  ["account", "Account"], ["security", "Security"], ["workspace", "Workspace"], ["ai", "AI & research"], ["answers", "How Orbital answers you"], ["voice", "Voice"], ["reminders", "Reminders & focus"],
   ["appearance", "Appearance"], ["environment", "Your environment"], ["language", "Language"], ["meetings", "Meetings"], ["tools", "Desktop & web clipper"], ["keyboard", "Keyboard"], ["data", "Your data"], ["about", "About"],
 ] as const;
 
@@ -78,6 +79,8 @@ export function SettingsPage() {
             <AiFeatures />
             <AiUsage />
           </Group>
+
+          <AnswerStyleGroup Group={Group} Row={Row} />
 
           <VoiceGroup save={save} />
 

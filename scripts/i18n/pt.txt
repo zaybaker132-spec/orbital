@@ -2497,3 +2497,24 @@
 5517|{n} solicitações
 5518|{n} códigos de recuperação não usados
 5519|Voltar para entrar
+5520|Preferências de resposta excluídas
+5521|Excluir tudo
+5522|Excluir tudo o que o Orbital aprendeu sobre como você gosta das respostas?
+5523|Editar preferência de resposta
+5524|Entendido. Da próxima vez: {rule}
+5525|Como o Orbital responde a você
+5526|Aprender com o jeito que eu pergunto
+5527|Aprendido
+5528|Gerenciar
+5529|Nova preferência de resposta
+5530|Anotado de novo: {rule}
+5531|Nada ainda. Continue conversando: quando você fizer uma pergunta como "como eu cito isso?", o Orbital vai lembrar de incluir.
+5532|Não: só as regras que eu escrevo
+5533|Sim: notar o que preciso pedir
+5534|Quando você precisa pedir algo que uma resposta já deveria ter incluído, como citar uma frase, o Orbital anota e inclui da próxima vez. Nada é retreinado: são anotações simples que você pode mudar ou excluir.
+5535|Você disse
+5536|Você escreveu
+5537|ex.: Cite as frases em APA com o número da página
+5538|de
+5539|notado {n} vez
+5540|notado {n} vezes

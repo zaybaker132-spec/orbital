@@ -81,6 +81,10 @@ function handle(e: any) {
       invalidate(`/documents/${e.documentId}/extraction`);
       if (e.status === "completed") { invalidate("/graph", "/growth", "/search"); toast(t("Knowledge extracted"), { action: { label: "Open", to: `/knowledge/${e.documentId}?view=extraction` } }); }
       break;
+    case "style":
+      invalidate("/answer-preferences");
+      toast(e.reinforced ? t("Noted again: {rule}", { rule: e.rule }) : t("Got it. Next time: {rule}", { rule: e.rule }), { action: { label: "Manage", to: "/settings#answers" } });
+      break;
     case "reminder": {
       invalidate("/reminders");
       toast(t("Reminder: {title}", { title: e.title }), { sticky: true, action: { label: e.link ? "Open" : "View", to: e.link ?? "/reminders" } });

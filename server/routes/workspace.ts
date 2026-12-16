@@ -553,6 +553,7 @@ workspace.put("/preferences", ah(async (req, res) => {
     voiceRate: z.number().min(0.7).max(1.5).optional(),
     focusMinutes: z.union([z.literal(25), z.literal(50), z.literal(90)]).optional(),
     nudges: z.boolean().optional(),
+    learnAnswerStyle: z.boolean().optional(),
     language: z.enum(["auto", "en", "es", "fr", "pt", "de"]).optional(),
     environment: EnvironmentInput.optional(),
     clock: z.object({ show: z.boolean(), hour12: z.enum(["auto", "12", "24"]) }).strict().optional(),
@@ -597,6 +598,7 @@ workspace.get("/export", ah(async (req, res) => {
     reminders: await t("SELECT id, title, note, due_at, item_type, item_id, status, created_at FROM reminders WHERE workspace_id=$1 AND user_id=$2"),
     focusSessions: await t("SELECT id, objective, project_id, document_id, planned_minutes, focused_seconds, tasks_completed, outcome, started_at, ended_at FROM focus_sessions WHERE workspace_id=$1 AND user_id=$2"),
     preferences: (await db().query("SELECT settings FROM user_preferences WHERE user_id=$1", [actor(req)])).rows[0]?.settings ?? {},
+    answerPreferences: (await db().query("SELECT rule, topic, example, origin, times_seen, active, created_at, updated_at FROM answer_preferences WHERE user_id=$1", [actor(req)])).rows,
     note: "Uploaded images are included as documents (their text); the image files themselves stay on the server.",
   };
   res.setHeader("content-disposition", `attachment; filename="orbital-export-${new Date().toISOString().slice(0, 10)}.json"`);

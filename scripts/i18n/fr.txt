@@ -2497,3 +2497,24 @@
 5517|{n} requêtes
 5518|{n} codes de récupération inutilisés
 5519|Retour à la connexion
+5520|Préférences de réponse supprimées
+5521|Tout supprimer
+5522|Supprimer tout ce qu'Orbital a appris sur la façon dont vous aimez les réponses ?
+5523|Modifier la préférence de réponse
+5524|Compris. La prochaine fois : {rule}
+5525|Comment Orbital vous répond
+5526|Apprendre de ma façon de demander
+5527|Appris
+5528|Gérer
+5529|Nouvelle préférence de réponse
+5530|Noté à nouveau : {rule}
+5531|Rien pour l'instant. Continuez à discuter : quand vous posez une question de suivi comme « comment je cite ça ? », Orbital pensera à l'inclure.
+5532|Non : seulement les règles que j'écris
+5533|Oui : remarquer ce que je dois demander
+5534|Quand vous devez demander quelque chose qu'une réponse aurait dû inclure, comme la façon de citer une citation, Orbital le note et l'inclut la prochaine fois. Rien n'est réentraîné : ce sont de simples notes que vous pouvez modifier ou supprimer.
+5535|Vous l'avez dit
+5536|Vous l'avez écrit
+5537|ex. Citer en APA avec le numéro de page
+5538|d'après
+5539|remarqué {n} fois
+5540|remarqué {n} fois

@@ -2497,3 +2497,24 @@
 5517|{n} Anfragen
 5518|{n} unbenutzte Wiederherstellungscodes
 5519|Zurück zur Anmeldung
+5520|Antwortvorlieben gelöscht
+5521|Alle löschen
+5522|Alles löschen, was Orbital darüber gelernt hat, wie du Antworten magst?
+5523|Antwortvorliebe bearbeiten
+5524|Verstanden. Nächstes Mal: {rule}
+5525|Wie Orbital dir antwortet
+5526|Aus meinen Fragen lernen
+5527|Gelernt
+5528|Verwalten
+5529|Neue Antwortvorliebe
+5530|Erneut notiert: {rule}
+5531|Noch nichts. Chatte einfach weiter: Wenn du nachfragst, etwa „Wie zitiere ich das?“, denkt Orbital beim nächsten Mal daran.
+5532|Aus: nur Regeln, die ich schreibe
+5533|An: bemerken, wonach ich fragen muss
+5534|Wenn du nach etwas fragen musst, das eine Antwort schon hätte enthalten sollen, etwa wie man ein Zitat angibt, merkt Orbital sich das und liefert es beim nächsten Mal mit. Nichts wird neu trainiert: Es sind einfache Notizen, die du ändern oder löschen kannst.
+5535|Von dir gesagt
+5536|Von dir geschrieben
+5537|z. B. Zitate im APA-Stil mit Seitenzahl angeben
+5538|aus
+5539|{n}-mal bemerkt
+5540|{n}-mal bemerkt
