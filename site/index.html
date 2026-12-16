@@ -142,25 +142,6 @@
   .kg .node text { font-family: var(--sans); font-size: 13px; fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
   .kg .core text { font-family: "Geist", var(--sans); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
   .kg .dust { fill: rgb(var(--fgc) / 0.35); }
-  /* Before / after: drag to compare scattered tools with one connected Orbital. */
-  .ba { position: relative; margin-top: 32px; height: clamp(360px, 42vw, 480px); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); user-select: none; touch-action: pan-y; }
-  .ba-layer { position: absolute; inset: 0; }
-  .ba-after { clip-path: inset(0 0 0 var(--split, 50%)); background: rgb(var(--bgc)); }
-  .ba-tag { position: absolute; top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-  .ba-before .ba-tag { left: 16px; } .ba-after .ba-tag { right: 16px; }
-  .win { position: absolute; width: 168px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--raised); box-shadow: 0 10px 30px rgb(0 0 0 / .18); font-size: 12px; overflow: hidden; }
-  .win b { display: flex; gap: 5px; align-items: center; padding: 6px 9px; font-weight: 500; font-size: 11.5px; border-bottom: 1px solid var(--line); color: var(--fg); }
-  .win b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
-  .win p { margin: 0; padding: 7px 9px 9px; color: var(--mute); line-height: 1.4; }
-  .ba-after svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .ba-after .edge { stroke: rgb(var(--fgc) / .25); stroke-width: 1.2; }
-  .ba-after text { font-family: var(--sans); font-size: 12.5px; fill: var(--fg); paint-order: stroke; stroke: rgb(var(--bgc)); stroke-width: 5px; stroke-linejoin: round; }
-  .ba-after .hub { font-family: "Geist", var(--sans); font-weight: 700; font-size: 15px; }
-  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 0; pointer-events: none; }
-  .ba-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: rgb(var(--fgc)); }
-  .ba-handle i { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: rgb(var(--fgc)); color: rgb(var(--bgc)); display: grid; place-items: center; font-style: normal; font-size: 15px; box-shadow: 0 4px 18px rgb(0 0 0 / .3); }
-  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-  .ba input:focus-visible + .ba-handle i { outline: 2px solid var(--spark); outline-offset: 3px; }
 
   /* Scripted "ask Orbital" demo */
   .demo { margin-top: 32px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; }
@@ -294,30 +275,6 @@
     .ly-lab { font-size: 12.5px; }
   }
 
-  /* Growth chart: a sample workspace's meaningful activity, week by week. Colours validated for colour-blind separation and contrast, per mode. */
-  .gc { --s1: #ff4040; --s2: #f0a500; --s3: #119447; --s4: #5a8cff; }
-  html.light .gc { --s1: #e3262c; --s2: #e09500; --s3: #0e7536; --s4: #3d6cf0; }
-  .gc-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-top: 32px; }
-  .gc-hero b { display: block; font-family: "Geist", var(--sans); font-weight: 700; font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.05em; line-height: .9; color: var(--fg); }
-  .gc-hero span { display: block; margin-top: 8px; color: var(--mute); font-size: 14px; max-width: 34ch; }
-  .gc-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--mute); }
-  .gc-legend li { display: flex; align-items: center; gap: 8px; }
-  .gc-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-  .gc-plot { position: relative; margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 18px 18px 8px; }
-  .gc-plot svg { display: block; width: 100%; height: 340px; overflow: visible; }
-  .gc-plot .grid { stroke: var(--line); }
-  .gc-plot .axis { fill: var(--soft); font-size: 11.5px; font-family: var(--sans); }
-  .gc-plot .dl { fill: var(--mute); font-size: 12px; font-family: var(--sans); }
-  .gc-plot rect.seg { transition: opacity .15s; }
-  .gc-plot g.col:hover rect.seg, .gc-plot g.col.on rect.seg { opacity: 1; }
-  .gc-plot.hovering rect.seg { opacity: .55; }
-  .gc-plot.hovering g.col.on rect.seg { opacity: 1; }
-  .gc-tip { position: absolute; pointer-events: none; min-width: 190px; background: rgb(var(--bgc)); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 12px 30px rgb(0 0 0 / .25); opacity: 0; transition: opacity .12s; }
-  .gc-tip.on { opacity: 1; }
-  .gc-tip h5 { margin: 0 0 6px; font-size: 12.5px; font-weight: 500; }
-  .gc-tip p { margin: 2px 0; display: flex; gap: 8px; align-items: center; color: var(--mute); }
-  .gc-tip p i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
-  .gc-tip p b { margin-left: auto; color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
   .gc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 12px; font-size: 12.5px; color: var(--soft); }
   .gc-foot summary { cursor: pointer; color: var(--mute); }
   .gc table { margin-top: 10px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
@@ -470,6 +427,19 @@
   <a class="scroll-cue" href="#why" aria-label="Scroll down to Why Orbital"></a>
 </div>
 </div>
+
+<section id="film">
+  <div class="wrap">
+    <div class="label">Watch</div>
+    <h2>Orbital in 55 seconds</h2>
+    <p class="lede">How Orbital connects everything you know into one knowledge system, with real footage from the product: search, answers grounded in your knowledge, cited research and more.</p>
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="media/orbital-board-intro-poster.jpg" aria-label="Orbital introduction film">
+        <source src="media/orbital-board-intro.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <section id="how" class="how" aria-labelledby="how-title">
   <div class="wrap">
@@ -699,57 +669,31 @@
   </div>
 </section>
 
-  <div class="w-r w-r3">
-    <div class="wrap">
-      <div class="w-r3-head">
-        <p class="w-kick rv"><span class="w-num">03</span><span data-w="r3k">Your own knowledge. Your own environment.</span></p>
-        <h3 class="rv" style="--d:.06s" data-w="r3h">Your information should belong to you.</h3>
-        <p class="w-body rv" style="--d:.12s" data-w="r3p">Orbital takes a different approach to ownership and privacy. The desktop application is local-first, keeping your knowledge base on your own computer. You choose whether to connect AI through your own API key, and Orbital remains useful even without one.</p>
+  <div class="w-r w-r3l">
+    <div class="wrap w-grid">
+      <div class="w-r-text">
+        <p class="w-kick rv"><span class="w-num">03</span><span data-w="x3k">Answers that fit you</span></p>
+        <h3 class="rv" style="--d:.06s" data-w="x3h">Ask once. It remembers what you expect.</h3>
+        <p class="w-body rv" style="--d:.12s" data-w="x3p">When you have to ask a follow-up, like how to cite the quote it just gave you, Orbital notes what was missing and includes it next time, in every conversation.</p>
+        <ul class="w-specs two rv" style="--d:.18s">
+          <li><span data-w="x3c0">Learns from your follow-ups</span></li>
+          <li><span data-w="x3c1">Remembers what you ask for</span></li>
+          <li><span data-w="x3c2">Yours to edit or switch off</span></li>
+          <li><span data-w="x3c3">Never invents a source</span></li>
+        </ul>
+        <p class="w-note rv" style="--d:.24s"><span data-w="x3n">Nothing is retrained: what it learns is plain text you can read and change in Settings.</span> <span class="badge web" data-w="x3b">Beta · web</span></p>
       </div>
-      <div class="w-sheet rv" style="--d:.18s">
-        <div>
-          <h4><span data-w="dh">Desktop app</span> <small data-w="dhs">Mac · Windows · Linux</small></h4>
-          <dl>
-            <div><dt data-w="rw">Where it lives</dt><dd data-w="dw">In a private database on your own computer.</dd></div>
-            <div><dt data-w="ra">Account</dt><dd data-w="da">No Orbital account on our servers. The profile you create stays on your computer.</dd></div>
-            <div><dt data-w="ri">AI</dt><dd data-w="di">Optional. With your own Anthropic key, your question and the notes chosen as context go to Anthropic to write the answer. Without a key, nothing is sent to an AI provider.</dd></div>
-            <div><dt data-w="rn">Without AI</dt><dd data-w="dn">Still your knowledge base: notes, search, projects, reminders and more.</dd></div>
-          </dl>
-        </div>
-        <div class="hosted">
-          <h4><span data-w="hh">Hosted web or server</span> <small data-w="hhs">Optional</small></h4>
-          <dl>
-            <div><dt data-w="rw">Where it lives</dt><dd data-w="hw">In the database of the server it runs on.</dd></div>
-            <div><dt data-w="ra">Account</dt><dd data-w="ha">You sign in with an account on that server.</dd></div>
-            <div><dt data-w="ri">AI</dt><dd data-w="hi">Depends on how that server is set up.</dd></div>
-            <div><dt data-w="rr">Run by</dt><dd data-w="hr">Whoever hosts it: you, your team or a provider.</dd></div>
-          </dl>
-        </div>
+      <div class="w-ill w-chat" role="img" aria-label="Illustration: Orbital gives a quote, is asked how to cite it, and the next week includes the citation without being asked" data-w-aria="x3alt">
+        <p class="day" style="--i:0" data-w="x3d0">Monday</p>
+        <p class="u" style="--i:1" data-w="x3u0">Give me a quote about progress.</p>
+        <p class="o" style="--i:2">“If there is no struggle there is no progress.” <span class="by">Frederick Douglass, 1857</span></p>
+        <p class="u" style="--i:3" data-w="x3u1">How do I cite that in parentheses?</p>
+        <p class="chip" style="--i:4"><span aria-hidden="true">✓</span> <span data-w="x3chip">Noted for next time: include the citation with a quote</span></p>
+        <p class="day" style="--i:5" data-w="x3d1">The next week</p>
+        <p class="u" style="--i:6" data-w="x3u2">A quote about courage, please.</p>
+        <p class="o" style="--i:7">“You must do the thing you think you cannot do.” <mark class="cite">(Roosevelt, 1960)</mark><span class="ref">Roosevelt, E. (1960). <i>You learn by living</i>. Harper &amp; Brothers.</span></p>
+        <span class="cap" data-w="ill">Illustration</span>
       </div>
-      <p class="w-foot rv"><span data-w="r3f">Web research, when you use it, sends your search terms to the sources it searches.</span> <a href="#data">Where your data lives, in detail</a> · <a href="privacy.html" data-w="r3l">Read the privacy policy</a></p>
-    </div>
-  </div>
-
-  <div class="w-r w-r4">
-    <div class="wrap">
-      <div class="w-grid w-r4-head">
-        <div>
-          <p class="w-kick rv"><span class="w-num">04</span><span data-w="r4k">More than a place to store information</span></p>
-          <h3 class="rv" style="--d:.06s" data-w="r4h">From remembering to actually doing.</h3>
-        </div>
-        <p class="w-body rv" style="--d:.12s" data-w="r4p">Knowledge is only part of the equation. Orbital brings your information into your everyday workflow, helping you organize projects, manage reminders, focus, learn, collaborate, and turn ideas into action.</p>
-      </div>
-      <ul class="w-index">
-        <li class="rv" style="--c:#a6ff2e"><span class="w-num">01</span><div><b data-w="t0">Projects and tasks</b><p data-w="t0d">Goals, tasks, milestones and deadlines, with a brief of where things stand.</p></div></li>
-        <li class="rv" style="--c:#ff5a1f;--d:.05s"><span class="w-num">02</span><div><b data-w="t1">Reminders and notifications</b><p data-w="t1d">On any task, note or project, arriving as system notifications.</p></div></li>
-        <li class="rv" style="--c:#2cff7a;--d:.1s"><span class="w-num">03</span><div><b data-w="t2">Focus mode</b><p data-w="t2d">One objective, a timer and only the tasks that serve it.</p></div></li>
-        <li class="rv" style="--c:#b02bff"><span class="w-num">04</span><div><b data-w="t3">Learning mode</b><p data-w="t3d">Learn a topic starting from what you already know.</p></div></li>
-        <li class="rv" style="--c:#ff2bd6;--d:.05s"><span class="w-num">05</span><div><b data-w="t4">Voice conversations</b><p data-w="t4d">Talk to Orbital and hear it answer.</p></div></li>
-        <li class="rv" style="--c:#2f7dff;--d:.1s"><span class="w-num">06</span><div><b data-w="t5">Papers</b><p data-w="t5d">A full document editor, with your knowledge at hand.</p></div></li>
-        <li class="rv" style="--c:#ffd23a"><span class="w-num">07</span><div><b data-w="t6">Dashboards</b><p data-w="t6d">Arrange widgets into a view of your day and your work.</p></div></li>
-        <li class="rv" style="--c:#1fd0ff;--d:.05s"><span class="w-num">08</span><div><b data-w="t7">Team workspaces</b><p data-w="t7d">Shared knowledge and projects with roles. Each person's conversations stay private.</p></div></li>
-        <li class="rv" style="--c:#ff1f2e;--d:.1s"><span class="w-num">09</span><div><b data-w="t8">Automations and integrations</b><p data-w="t8d">Briefings, monitors and webhooks into the tools your team uses.</p></div></li>
-      </ul>
     </div>
   </div>
 
@@ -793,7 +737,6 @@
         <li><div class="w-fr" data-n="34" data-k="2"></div><div class="cap"><b data-w="f2">Six months</b><span data-w="f2s">Context builds</span></div></li>
         <li><div class="w-fr" data-n="70" data-k="3"></div><div class="cap"><b data-w="f3">A year</b><span data-w="f3s">One system</span></div></li>
       </ol>
-      <p class="w-tagline rv"><span data-w="tg0">Your intelligence.</span><b data-w="tg1" style="font-weight:inherit">Compounding.</b></p>
     </div>
   </div>
 
@@ -826,30 +769,6 @@
   </div>
 </section>
 
-<section id="growth" class="gc" aria-labelledby="growth-title">
-  <div class="wrap">
-    <div class="label">Knowledge that compounds</div>
-    <h2 id="growth-title">Twelve weeks in one workspace</h2>
-    <p class="lede">Orbital measures growth that means something, not just how much you saved: findings checked against their sources, connections you confirmed, answers that helped and questions you closed.</p>
-    <div class="gc-top">
-      <div class="gc-hero"><b>13×</b><span>more meaningful growth in week 12 than in week 1, in this made-up sample workspace</span></div>
-      <ul class="gc-legend" aria-label="Legend">
-        <li style="--c:var(--s1)"><i></i>Verified findings</li>
-        <li style="--c:var(--s2)"><i></i>Confirmed connections</li>
-        <li style="--c:var(--s3)"><i></i>Helpful answers</li>
-        <li style="--c:var(--s4)"><i></i>Resolved questions</li>
-      </ul>
-    </div>
-    <div class="gc-plot" id="gc-plot">
-      <svg id="gc-svg" role="img" aria-label="Stacked bars for weeks 1 to 12. Weekly meaningful activity grows from 6 in week 1 to 81 in week 12; the table below has every value."></svg>
-      <div class="gc-tip" id="gc-tip" role="status"></div>
-    </div>
-    <div class="gc-foot">
-      <span><b>Illustrative sample data, not a customer's results.</b> "Meaningful growth" is the weekly count of verified findings, confirmed connections, helpful answers and resolved questions: 81 in week 12 against 6 in week 1 (81 ÷ 6 ≈ 13). In the app, Core and activity draws the same chart from your own data.</span>
-      <details><summary>Show the numbers</summary><div id="gc-table"></div></details>
-    </div>
-  </div>
-</section>
 
 <section id="layers" class="ly" aria-labelledby="layers-title">
   <div class="wrap">
@@ -866,30 +785,6 @@
   </div>
 </section>
 
-<section id="compare" aria-labelledby="compare-title">
-  <div class="wrap">
-    <div class="label">Before and after</div>
-    <h2 id="compare-title">Drag to bring it all together</h2>
-    <p class="lede">The same notes, documents, tabs and chats. On the left, scattered across apps. On the right, connected in Orbital.</p>
-    <div class="ba" id="ba" style="--split:50%">
-      <div class="ba-layer ba-before" aria-hidden="true">
-        <span class="ba-tag">Without Orbital</span>
-        <div class="win" style="--c:#ffd23a;left:6%;top:16%;transform:rotate(-4deg)"><b>Notes</b><p>Pricing idea from the call with Dana… where did the numbers go?</p></div>
-        <div class="win" style="--c:#2f7dff;left:30%;top:9%;transform:rotate(3deg)"><b>Docs</b><p>Q3 plan, final_v4 (2).docx</p></div>
-        <div class="win" style="--c:#ff5a1f;left:12%;top:52%;transform:rotate(2deg)"><b>Browser · 23 tabs</b><p>Competitor pricing, a study you meant to read, three search results…</p></div>
-        <div class="win" style="--c:#2cff7a;left:38%;top:58%;transform:rotate(-3deg)"><b>Chat</b><p>"Didn't we decide this last month?"</p></div>
-        <div class="win" style="--c:#b02bff;left:58%;top:24%;transform:rotate(5deg)"><b>Downloads</b><p>report-final.pdf, report-final(1).pdf</p></div>
-        <div class="win" style="--c:#ff2bd6;left:62%;top:62%;transform:rotate(-2deg)"><b>Calendar</b><p>Follow up on pricing: overdue</p></div>
-      </div>
-      <div class="ba-layer ba-after" aria-hidden="true">
-        <span class="ba-tag">With Orbital</span>
-        <svg></svg>
-      </div>
-      <input type="range" min="0" max="100" value="50" step="1" aria-label="Compare scattered apps with Orbital: drag to reveal more of either side" id="ba-range">
-      <div class="ba-handle" aria-hidden="true"><i>⇆</i></div>
-    </div>
-  </div>
-</section>
 
 <section id="tour">
   <div class="wrap">
@@ -1027,15 +922,15 @@
             <td data-col="Business workspace">The same, for AI features members use, including scheduled briefings and monitors.</td></tr>
           <tr><th scope="row">Backups</th>
             <td data-col="Personal desktop app">Your data folder is included in your normal computer backup. You can also export a workspace as a JSON file from Settings.</td>
-            <td data-col="Hosted web app">Handled by the server's database. You can export your workspace as a JSON file from Settings.</td>
-            <td data-col="Business workspace">Owners and admins can export the shared workspace from Settings.</td></tr>
+            <td data-col="Hosted web app">Handled by the server's database. You can export your workspace as a JSON file from Settings, and import an export back in as a copy.</td>
+            <td data-col="Business workspace">Owners and admins can export the shared workspace from Settings, and import an export back in as a copy.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="data-notes">
       <div><h3>Other connections</h3><p>Research looks things up on the web, so your search terms go to the sources it searches. The desktop app checks GitHub for updates. Weather, if you turn it on, asks a weather service for your chosen place.</p></div>
-      <div><h3>Security basics</h3><p>Passwords are stored as salted hashes, sessions are tied to secure cookies, stored secrets like connector URLs are encrypted, and hosted sign-in is rate-limited.</p></div>
-      <div><h3>What isn't built yet</h3><p>There's no one-click restore from an export yet. The details are in the <a href="privacy.html">privacy policy</a>.</p></div>
+      <div><h3>Security basics</h3><p>Passwords are stored as salted hashes, sessions are tied to secure cookies, stored secrets like connector URLs are encrypted, and hosted sign-in is rate-limited. On the hosted app you can turn on two-factor sign-in with recovery codes, and business workspaces can use company sign-in (OIDC or SAML) with SCIM provisioning.</p></div>
+      <div><h3>What isn't built yet</h3><p>The desktop app can't import an export yet. There's no SOC 2 report, no choice of data region, and no two-way sync with Google Drive, Microsoft 365 or Slack. The details are in the <a href="privacy.html">privacy policy</a>.</p></div>
     </div>
   </div>
 </section>
@@ -1053,6 +948,8 @@
       <div><h3><span class="dot" style="background:#ffd23a"></span>Approvals and audit</h3><p>Messages wait for an admin, who can edit them first. Every decision is logged with who made it.</p></div>
       <div><h3><span class="dot" style="background:#a6ff2e"></span>Connectors and API</h3><p>Signed webhooks into Slack, Teams, Zapier, Make or n8n. An API lets a CRM or help desk add knowledge and ask grounded questions.</p></div>
       <div><h3><span class="dot" style="background:#ff2bd6"></span>Roles</h3><p>Owner, admin, member and viewer. Knowledge is shared; each person's conversations stay private.</p></div>
+      <div><h3><span class="dot" style="background:#2f7dff"></span>Company sign-in</h3><p>Single sign-on with OIDC or SAML, SCIM to add and remove people automatically, verified email domains that let colleagues join, and two-factor sign-in you can require.</p></div>
+      <div><h3><span class="dot" style="background:#2cff7a"></span>Policies and AI controls</h3><p>Legal hold, a retention period for conversations, and AI controls: switch AI off, set a monthly limit, or hide personal details from the AI provider.</p></div>
     </div>
   </div>
 </section>
@@ -1099,7 +996,7 @@
       <details><summary>Where is my data stored? What does the AI see?</summary><div class="a"><p>In the desktop app, everything is stored on your computer. When you use an AI feature, your question and the notes chosen as context go to your AI provider to write the answer. The hosted web app and business workspaces store data on a server. <a href="#data">See the full comparison</a>.</p></div></details>
       <details><summary>Does it work offline?</summary><div class="a"><p>The desktop app does. Anything that needs the internet waits until you're back online: AI answers, web research, saving web pages and update checks.</p></div></details>
       <details><summary>Which computers does it run on?</summary><div class="a"><p>Mac (Apple chip and Intel), 64-bit Windows, and Linux (AppImage or .deb). <a href="#download">Download it here</a>.</p></div></details>
-      <details><summary>How do I back up or move my data?</summary><div class="a"><p>The desktop app keeps its data in the app's data folder, which your normal computer backup includes. You can also export a workspace as a JSON file from Settings. There's no one-click restore from an export yet.</p></div></details>
+      <details><summary>How do I back up or move my data?</summary><div class="a"><p>The desktop app keeps its data in the app's data folder, which your normal computer backup includes. You can also export a workspace as a JSON file from Settings. In the hosted web beta you can import that file back in; it's added as a copy and never replaces what's there. The desktop app can't import an export yet.</p></div></details>
       <details><summary>Can my team use it?</summary><div class="a"><p>Yes, with a business workspace on a server everyone can reach: the hosted beta, or a server you run yourself. <a href="business.html">See Orbital for business</a>.</p></div></details>
       <details><summary>Which languages does the app support?</summary><div class="a"><p>English, Spanish, French, Portuguese and German.</p></div></details>
       <details><summary>How do I get help?</summary><div class="a"><p><a href="https://github.com/zaybaker132-spec/orbital/issues">Open an issue on GitHub</a>, or read the <a href="https://github.com/zaybaker132-spec/orbital/tree/main/docs">documentation</a>.</p></div></details>
@@ -1153,18 +1050,6 @@
   </div>
 </section>
 
-<section id="film">
-  <div class="wrap">
-    <div class="label">Watch</div>
-    <h2>Orbital in 55 seconds</h2>
-    <p class="lede">How Orbital connects everything you know into one knowledge system, with real footage from the product: search, answers grounded in your knowledge, cited research and more.</p>
-    <div class="film">
-      <video controls playsinline preload="metadata" poster="media/orbital-board-intro-poster.jpg" aria-label="Orbital introduction film">
-        <source src="media/orbital-board-intro.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -1607,7 +1492,7 @@
     const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
     const mobile = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mac/.test(plat));
     let file = null, label = "";
-    if (mobile) { btn.href = "#beta"; btn.removeAttribute("download"); btn.lastChild.textContent = "Register for beta"; btn.nextElementSibling.remove(); sub.innerHTML = "Orbital runs on Mac, Windows and Linux. Register and we'll email you a link for your computer."; return; }
+    if (mobile) { btn.href = "#beta"; btn.removeAttribute("download"); btn.lastChild.textContent = "Join the beta list"; btn.nextElementSibling.remove(); btn.querySelector("svg")?.remove(); sub.textContent = "Orbital runs on Mac, Windows and Linux. On a phone, join the beta list for the web app, or download Orbital on your computer."; return; }
     if (/Mac/i.test(plat)) {
       // Apple chip unless the graphics report Intel (Safari and Chrome on Intel Macs do).
       let intel = false;
@@ -1621,121 +1506,6 @@
     btn.setAttribute("aria-label", `Download Orbital for ${label}`);
     const others = [...sub.querySelectorAll("a")].filter((a) => !a.href.endsWith(file));
     sub.innerHTML = `Free beta for ${label}. Other versions: ` + others.map((a) => a.outerHTML).join(", ");
-  })();
-
-  // Growth chart: stacked weekly bars that rise when scrolled into view, with a tooltip per week.
-  (() => {
-    const svg = document.getElementById("gc-svg");
-    if (!svg) return;
-    const SERIES = [
-      ["Verified findings", "--s1", [3, 4, 4, 6, 7, 8, 9, 11, 12, 14, 15, 17]],
-      ["Confirmed connections", "--s2", [2, 3, 5, 6, 8, 10, 12, 15, 18, 21, 25, 29]],
-      ["Helpful answers", "--s3", [1, 2, 3, 5, 6, 8, 11, 13, 16, 19, 23, 27]],
-      ["Resolved questions", "--s4", [0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8]],
-    ];
-    const W = 12, totals = Array.from({ length: W }, (_, w) => SERIES.reduce((a, s) => a + s[2][w], 0));
-    const plot = document.getElementById("gc-plot"), tip = document.getElementById("gc-tip"), NS = "http://www.w3.org/2000/svg";
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let grow = reduced ? 1 : 0, cols = [];
-    const mk = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); (p || svg).appendChild(n); return n; };
-    // Table view: every value, for screen readers and anyone who wants the numbers.
-    document.getElementById("gc-table").innerHTML = "<table><thead><tr><th>Week</th>" + SERIES.map((s) => `<th>${s[0]}</th>`).join("") + "<th>Total</th></tr></thead><tbody>" +
-      totals.map((t, w) => `<tr><td>${w + 1}</td>${SERIES.map((s) => `<td>${s[2][w]}</td>`).join("")}<td>${t}</td></tr>`).join("") + "</tbody></table>";
-    const draw = () => {
-      const width = svg.clientWidth, height = svg.clientHeight, narrow = width < 560;
-      const padL = 30, padR = narrow ? 8 : 170, padT = 10, padB = 26, ih = height - padT - padB, iw = width - padL - padR;
-      const max = 90, y = (v) => padT + ih - (v / max) * ih, band = iw / W, bw = Math.min(46, band * 0.62);
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      svg.textContent = "";
-      for (const v of [0, 30, 60, 90]) {
-        mk("line", { class: "grid", x1: padL, x2: padL + iw, y1: y(v), y2: y(v) });
-        mk("text", { class: "axis", x: padL - 8, y: y(v) + 4, "text-anchor": "end" }).textContent = v;
-      }
-      cols = [];
-      for (let w = 0; w < W; w++) {
-        const x = padL + band * w + (band - bw) / 2, g = mk("g", { class: "col" });
-        if (!narrow || w % 2 === 1) mk("text", { class: "axis", x: x + bw / 2, y: height - 6, "text-anchor": "middle" }, g).textContent = (narrow ? "" : "W") + (w + 1);
-        let acc = 0;
-        const segs = SERIES.map((s, i) => {
-          const v = s[2][w], top = i === SERIES.length - 1 || SERIES.slice(i + 1).every((t) => t[2][w] === 0);
-          const r = mk("rect", { class: "seg", x, width: bw, rx: top ? 4 : 0 }, g);
-          r.style.fill = `var(${s[1]})`;
-          const seg = { r, from: acc, v, top }; acc += v; return seg;
-        });
-        // Hit area: the whole column, taller than the bars.
-        const hit = mk("rect", { x: padL + band * w, y: padT, width: band, height: ih, fill: "transparent" }, g);
-        hit.addEventListener("pointerenter", () => hover(w, x + bw / 2, g));
-        hit.addEventListener("pointerleave", () => hover(-1));
-        cols.push({ segs, g });
-      }
-      // Direct labels at the end of the last bar (wide screens).
-      if (!narrow) {
-        const x = padL + band * (W - 1) + (band + bw) / 2 + 10; let acc = 0;
-        SERIES.forEach((s) => { const mid = acc + s[2][W - 1] / 2; acc += s[2][W - 1]; mk("text", { class: "dl", x, y: y(mid) + 4 }).textContent = `${s[0]} ${s[2][W - 1]}`; });
-      }
-      paint();
-    };
-    // 2px gap between stacked segments; each week rises a little after the one before.
-    const paint = () => {
-      const height = svg.clientHeight, ih = height - 36, y = (v) => 10 + ih - (v / 90) * ih;
-      cols.forEach((c, w) => {
-        const k = Math.min(1, Math.max(0, grow * 1.6 - w * 0.05)), e = 1 - Math.pow(1 - k, 3);
-        c.segs.forEach((s) => {
-          const y0 = y(s.from * e), y1 = y((s.from + s.v) * e), h = Math.max(0, y0 - y1 - (s.v ? 2 : 0));
-          s.r.setAttribute("y", y1); s.r.setAttribute("height", s.v ? h : 0);
-        });
-      });
-    };
-    const hover = (w, cx, g) => {
-      cols.forEach((c) => c.g.classList.remove("on"));
-      plot.classList.toggle("hovering", w >= 0);
-      if (w < 0) { tip.classList.remove("on"); return; }
-      g.classList.add("on");
-      tip.innerHTML = `<h5>Week ${w + 1} · ${totals[w]} in total</h5>` + SERIES.map((s) => `<p style="--c:var(${s[1]})"><i></i>${s[0]}<b>${s[2][w]}</b></p>`).join("");
-      tip.classList.add("on");
-      const pw = plot.clientWidth, tw = tip.offsetWidth;
-      const px = cx + 18; tip.style.left = Math.max(8, px > pw / 2 ? px - tw - 34 : px + 34) + "px";
-      tip.style.top = "20px";
-    };
-    new ResizeObserver(draw).observe(svg);
-    if (!reduced) {
-      const io = new IntersectionObserver((es) => {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        const t0 = performance.now();
-        const step = (t) => { grow = Math.min(1, (t - t0) / 1400); paint(); if (grow < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      }, { threshold: 0.35 });
-      io.observe(svg);
-    }
-  })();
-
-  // Before / after slider
-  (() => {
-    const ba = document.getElementById("ba"), range = document.getElementById("ba-range");
-    if (!ba) return;
-    const set = (v) => ba.style.setProperty("--split", v + "%");
-    range.addEventListener("input", () => set(range.value));
-    // The connected side: the same six things, linked through Orbital, drawn to fit the box.
-    const items = [["Notes", "#ffd23a"], ["Docs", "#2f7dff"], ["Research", "#ff5a1f"], ["Chats", "#2cff7a"], ["Files", "#b02bff"], ["Projects", "#ff2bd6"]];
-    const svg = ba.querySelector(".ba-after svg"), NS = "http://www.w3.org/2000/svg";
-    const draw = () => {
-      const W = ba.clientWidth, H = ba.clientHeight;
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      svg.textContent = "";
-      const mk = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); return n; };
-      const cx = W / 2, cy = H / 2 + 6, rx = Math.min(W * 0.36, 300), ry = Math.min(H * 0.33, 170);
-      const pts = items.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
-      pts.forEach((p, i) => { mk("line", { class: "edge", x1: cx, y1: cy, x2: p[0], y2: p[1] }); const q = pts[(i + 1) % pts.length]; mk("line", { class: "edge", x1: p[0], y1: p[1], x2: q[0], y2: q[1], "stroke-dasharray": "3 5" }); });
-      const hub = mk("circle", { cx, cy, r: 13 }); hub.style.fill = "rgb(var(--fgc))";
-      mk("text", { x: cx, y: cy + 36, "text-anchor": "middle", class: "hub" }).textContent = "Orbital";
-      items.forEach(([name, c], i) => {
-        const [x, y] = pts[i];
-        mk("circle", { cx: x, cy: y, r: 20, opacity: 0.2 }).style.fill = c;
-        mk("circle", { cx: x, cy: y, r: 8 }).style.fill = c;
-        mk("text", { x, y: y < cy ? y - 28 : y + 36, "text-anchor": "middle" }).textContent = name;
-      });
-    };
-    new ResizeObserver(draw).observe(ba);
   })();
 
   // The header is see-through over the hero and solid once you scroll past it.
