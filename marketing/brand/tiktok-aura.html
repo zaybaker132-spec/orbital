@@ -6,7 +6,7 @@
 <!--
   9:16 (1080×1920) "aura" edit of the Orbital Core, cut to marketing/brand/audio/aura-beat.wav
   (140 BPM, drop at 3.429 s). Deterministic: seek(t) draws any moment.
-  Render: TIKTOK_PAGE=tiktok-aura.html [TIKTOK_QUERY=track=song] node scripts/render-tiktok.cjs marketing/brand/audio/aura-beat.wav marketing/brand/orbital-tiktok-aura.mp4
+  Render: TIKTOK_PAGE=tiktok-aura.html [TIKTOK_QUERY=track=song&calm=1] node scripts/render-tiktok.cjs marketing/brand/audio/aura-beat.wav marketing/brand/orbital-tiktok-aura.mp4
 -->
 <script>
   (() => {
@@ -78,6 +78,8 @@
   //   ?track=song    a 16 s cut of the user's track, starting 24.406 s in (beat grid 0.4332 s,
   //                  drop downbeat at 27.872 s); camera hits are the track's own kicks, measured with librosa.
   const SONG = location.search.includes("track=song");
+  // ?calm=1: no camera shake, words stay still (they fade and settle); only the Core pulses on the kicks.
+  const CALM = location.search.includes("calm=1");
   const BEAT = SONG ? 0.4332 : 60 / 140, BAR = 4 * BEAT, DROP = 2 * BAR, END = DROP + 6 * BAR;
   const DURATION = SONG ? 16.0 : +(END + 1.6 * BAR).toFixed(2);
   const b = (bar, beat) => DROP + bar * BAR + beat * BEAT;        // time of a beat in the drop
@@ -161,9 +163,10 @@
     // Camera: slow push, a punch + shake on every hit, beat breathing
     const hit = last(HITS, t) ?? -9, since = t - hit;
     const punch = dropped ? 0.07 * (1 - ease(since / 0.25)) : 0;
-    const shakeAmt = dropped ? 18 * Math.exp(-since / 0.06) : (t > DROP - BEAT ? 10 * ((t - (DROP - BEAT)) / BEAT) : 0);
+    const shakeAmt = CALM ? 0 : dropped ? 18 * Math.exp(-since / 0.06) : (t > DROP - BEAT ? 10 * ((t - (DROP - BEAT)) / BEAT) : 0);
     const sx = shakeAmt * Math.sin(frame * 12.9898), sy = shakeAmt * Math.cos(frame * 78.233);
-    $("cam").style.transform = `translate(${sx}px, ${sy}px) scale(${1 + punch})`;
+    $("cam").style.transform = CALM ? "none" : `translate(${sx}px, ${sy}px) scale(${1 + punch})`;
+    const corePunch = CALM ? 1 + punch * 0.6 : 1;
 
     let scale = dropped ? 0.95 + 0.04 * ((t - DROP) / (END - DROP)) : 0.55 + 0.12 * (t / DROP);
     scale += (0.68 - scale) * morph;
@@ -171,7 +174,7 @@
     let lift = t >= END ? -170 : 0;
     const coreOp = !dropped ? 0.12 + 0.25 * clamp(t / DROP) + (t > DROP - BEAT ? 0.4 * Math.sin(frame) ** 2 : 0) : (t >= END ? 0.55 : 1);
     $("core").style.opacity = coreOp;
-    $("core").style.transform = `translateY(${lift}px) scale(${scale * (1 + env * 0.03)})`;
+    $("core").style.transform = `translateY(${lift}px) scale(${scale * corePunch * (1 + env * 0.03)})`;
     // Grade: monochrome before the drop, colour after; glow rides the music
     const sat = !dropped ? 0 : 1.25, bright = (dropped ? 1.05 : 0.8) + 0.6 * morph + 0.35 * env;
     $("core").style.filter = `saturate(${sat}) brightness(${bright}) contrast(1.15)`;
@@ -194,8 +197,15 @@
       e.className = "slam" + (sl[2] ? " serif" : "");
       e.style.display = "inline-block"; e.style.left = "50%"; e.style.right = "auto"; e.style.whiteSpace = "nowrap";
       const fit = Math.min(1, 940 / (e.offsetWidth || 1));
-      e.style.transform = `translateX(-50%) scale(${fit * (1.25 - 0.25 * ease(k))})`;
-      e.style.textShadow = `${-split}px 0 rgb(255 30 90 / .85), ${split}px 0 rgb(30 220 255 / .85), 0 0 60px rgb(255 255 255 / .35)`;
+      if (CALM) {
+        const c = ease((t - sl[0]) / 0.16);
+        e.style.opacity = c;
+        e.style.transform = `translateX(-50%) scale(${fit * (1.05 - 0.05 * c)})`;
+        e.style.textShadow = "0 0 50px rgb(255 255 255 / .3)";
+      } else {
+        e.style.transform = `translateX(-50%) scale(${fit * (1.25 - 0.25 * ease(k))})`;
+        e.style.textShadow = `${-split}px 0 rgb(255 30 90 / .85), ${split}px 0 rgb(30 220 255 / .85), 0 0 60px rgb(255 255 255 / .35)`;
+      }
     }
 
     // State kickers through the slow-mo
@@ -214,7 +224,7 @@
       const k = ease((t - END) / 0.6), k2 = ease((t - END - 0.5) / 0.6), k3 = ease((t - END - 1.0) / 0.6);
       $("mark").style.opacity = k; $("mark").style.transform = `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -60}deg)`;
       const w = $("end").querySelector(".word"); w.style.opacity = k; w.style.letterSpacing = `${-0.04 + 0.25 * (1 - k)}em`;
-      w.style.textShadow = `${-10 * (1 - k)}px 0 rgb(255 30 90 / .8), ${10 * (1 - k)}px 0 rgb(30 220 255 / .8)`;
+      w.style.textShadow = CALM ? "none" : `${-10 * (1 - k)}px 0 rgb(255 30 90 / .8), ${10 * (1 - k)}px 0 rgb(30 220 255 / .8)`;
       $("end").querySelector(".tag").style.opacity = k2;
       $("end").querySelector(".url").style.opacity = k3;
     }
