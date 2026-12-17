@@ -6,7 +6,7 @@
 <!--
   9:16 (1080×1920) "aura" edit of the Orbital Core, cut to marketing/brand/audio/aura-beat.wav
   (140 BPM, drop at 3.429 s). Deterministic: seek(t) draws any moment.
-  Render: TIKTOK_PAGE=tiktok-aura.html node scripts/render-tiktok.cjs marketing/brand/audio/aura-beat.wav marketing/brand/orbital-tiktok-aura.mp4
+  Render: TIKTOK_PAGE=tiktok-aura.html [TIKTOK_QUERY=track=song] node scripts/render-tiktok.cjs marketing/brand/audio/aura-beat.wav marketing/brand/orbital-tiktok-aura.mp4
 -->
 <script>
   (() => {
@@ -73,17 +73,29 @@
 <script src="../../site/neural-core.js"></script>
 <script>
   // ── Beat grid (matches scripts/make-aura-beat.py) ─────────────────────────
-  const BEAT = 60 / 140, BAR = 4 * BEAT, DROP = 2 * BAR, END = DROP + 6 * BAR;
-  const DURATION = +(END + 1.6 * BAR).toFixed(2);
+  // Two tracks share one structure (2-bar build, 6-bar drop, end card):
+  //   default        the original beat, marketing/brand/audio/aura-beat.wav (140 BPM)
+  //   ?track=song    a 16 s cut of the user's track, starting 24.406 s in (beat grid 0.4332 s,
+  //                  drop downbeat at 27.872 s); camera hits are the track's own kicks, measured with librosa.
+  const SONG = location.search.includes("track=song");
+  const BEAT = SONG ? 0.4332 : 60 / 140, BAR = 4 * BEAT, DROP = 2 * BAR, END = DROP + 6 * BAR;
+  const DURATION = SONG ? 16.0 : +(END + 1.6 * BAR).toFixed(2);
   const b = (bar, beat) => DROP + bar * BAR + beat * BEAT;        // time of a beat in the drop
-  // Every hit that punches the camera: kicks and snares in the drop.
+  // Every hit that punches the camera.
   const HITS = [];
-  for (let bar = 0; bar < 6; bar++) {
-    [0, 1, 2.5, 3].forEach((k) => HITS.push(b(bar, k)));
-    if (bar % 2) HITS.push(b(bar, 3.25));
+  if (SONG) {
+    const kicks = [28.096, 28.561, 29.037, 29.559, 30.122, 30.494, 31.074, 31.573, 32.154, 32.589, 33.019, 33.466, 33.808, 34.278,
+      34.9, 35.196, 35.579, 35.857, 36.182, 36.618, 36.926, 37.506, 37.79, 38.261];
+    HITS.push(DROP, ...kicks.map((k) => k - 24.406).filter((k) => k > DROP + 0.1 && k < END - 0.1));
+  } else {
+    for (let bar = 0; bar < 6; bar++) {
+      [0, 1, 2.5, 3].forEach((k) => HITS.push(b(bar, k)));
+      if (bar % 2) HITS.push(b(bar, 3.25));
+    }
   }
   HITS.push(END);
-  const BIG = [DROP, b(2, 0), b(4, 0), END];                   // flashes
+  if (SONG) HITS.push(END + 4 * BEAT);                          // the bass drops out under the logo
+  const BIG = [DROP, b(2, 0), b(4, 0), END];
 
   // Word slams, one per beat: [time, word, serif?]
   const SLAMS = [

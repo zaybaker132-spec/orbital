@@ -1,6 +1,7 @@
 // Renders marketing/brand/tiktok.html frame by frame (1080×1920, 30 fps) and lays the audio under it:
 //   node scripts/render-tiktok.cjs <audio file> [output.mp4]
 // Optional: TIKTOK_PAGE=tiktok-aura.html renders another page in marketing/brand/.
+// Optional: TIKTOK_QUERY=track=song adds query options for the page.
 // Optional: TIKTOK_STILLS="1,3,5" saves only those moments as JPGs next to the output (for a quick look).
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -30,7 +31,7 @@ function envelope(file, seconds) {
 (async () => {
   const b = await chromium.launch();
   const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.goto("file://" + path.join(root, "marketing", "brand", process.env.TIKTOK_PAGE || "tiktok.html") + "?render=1");
+  await page.goto("file://" + path.join(root, "marketing", "brand", process.env.TIKTOK_PAGE || "tiktok.html") + "?render=1" + (process.env.TIKTOK_QUERY ? "&" + process.env.TIKTOK_QUERY : ""));
   await page.waitForFunction(() => window.ready === true, null, { timeout: 60000 });
   await page.evaluate(() => document.fonts.ready);
   const duration = await page.evaluate(() => window.DURATION);
