@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbital wallpaper</title>
+<!-- The white Orbital lockup (gathered mark + wordmark) on black, at a screen's native size.
+     Rendered by scripts/render-wallpapers.cjs: wallpaper.html?w=2560&h=1664 -->
+<style>
+  @font-face { font-family: "Outfit"; font-weight: 700; src: url("../../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; overflow: hidden; background: #000; }
+  #lock { position: absolute; left: 50%; display: flex; align-items: center; transform: translate(-50%, -50%); }
+  #lock img { display: block; }
+  #lock span { font-family: Outfit, sans-serif; font-weight: 700; color: #fff; letter-spacing: -0.035em; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="lock"><img src="gathered/orbital-gathered-mark-white.svg" alt=""><span>orbital</span></div></div>
+<script>
+  const q = new URLSearchParams(location.search), W = +q.get("w") || 2560, H = +q.get("h") || 1600, portrait = H > W;
+  const s = document.getElementById("stage"), lock = document.getElementById("lock"), img = lock.querySelector("img"), word = lock.querySelector("span");
+  s.style.width = W + "px"; s.style.height = H + "px";
+  // Proportions follow the brand lockup (orbital-gathered-wordmark-dark.png): mark ≈ 1.0 F, gap ≈ 0.3 F, word ≈ 2.7 F.
+  // Desktop: the lockup is ~30% of the width, dead centre. Phone: ~62% of the width, below the clock and widgets.
+  const F = portrait ? W * 0.155 : Math.min(W * 0.075, H * 0.13);
+  word.style.fontSize = F + "px";
+  word.style.marginTop = -F * 0.12 + "px";          // optical: centre the mark on the letters' x-height, not the em box
+  img.style.width = img.style.height = F * 1.02 + "px";
+  img.style.marginRight = F * 0.3 + "px";
+  lock.style.top = (portrait ? H * 0.6 : H * 0.5) + "px";
+  document.fonts.ready.then(() => { window.ready = true; });
+</script>
+</body>
+</html>
